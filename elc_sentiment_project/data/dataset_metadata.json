@@ -1,0 +1,92 @@
+{
+  "generated_at_utc": "2026-12-28T22:06:59.702559+00:00",
+  "dataset": {
+    "name": "Twitter US Airline Sentiment",
+    "official_source_url": "https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment",
+    "modality": "Textual Data",
+    "domain": "Social media brand & customer-feedback monitoring (aviation / airlines)",
+    "raw_file": "data\\Tweets.csv",
+    "raw_row_count": 14640,
+    "raw_columns": [
+      "tweet_id",
+      "airline_sentiment",
+      "airline_sentiment_confidence",
+      "negativereason",
+      "negativereason_confidence",
+      "airline",
+      "airline_sentiment_gold",
+      "name",
+      "negativereason_gold",
+      "retweet_count",
+      "text",
+      "tweet_coord",
+      "tweet_created",
+      "tweet_location",
+      "user_timezone"
+    ],
+    "dropped_invalid_rows": 0,
+    "duplicate_id_count": 155,
+    "duplicate_text_count": 213,
+    "removed_duplicate_rows": 213,
+    "clean_row_count": 14427,
+    "timestamps_are_real": true,
+    "sha256": "ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e",
+    "download_url": "https://raw.githubusercontent.com/satyajeetkrjha/kaggle-Twitter-US-Airline-Sentiment-/master/Tweets.csv"
+  },
+  "splits": {
+    "train": {
+      "rows": 10098,
+      "pct": 69.99,
+      "class_counts": {
+        "negative": 6356,
+        "neutral": 2139,
+        "positive": 1603
+      }
+    },
+    "val": {
+      "rows": 2164,
+      "pct": 15.0,
+      "class_counts": {
+        "negative": 1362,
+        "neutral": 459,
+        "positive": 343
+      }
+    },
+    "test": {
+      "rows": 2165,
+      "pct": 15.01,
+      "class_counts": {
+        "negative": 1363,
+        "neutral": 458,
+        "positive": 344
+      }
+    }
+  },
+  "module2_samples": {
+    "image": {
+      "file": "data\\samples\\sample_image.png",
+      "reference_file": "data\\samples\\sample_image_clean_ref.png",
+      "type": "Synthetic RGB benchmark image (256x256) with Gaussian + salt-and-pepper noise",
+      "shape": [
+        256,
+        256,
+        3
+      ]
+    },
+    "audio": {
+      "file": "data\\samples\\sample_audio.wav",
+      "type": "Synthetic stereo harmonic benchmark WAV (leading/trailing silence + noise)",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "duration_s": 3.0
+    },
+    "ecg": {
+      "file": "data\\samples\\sample_ecg.csv",
+      "type": "Synthetic PQRST ECG benchmark signal (~72 BPM) with 0.22 Hz drift, 50 Hz hum, and EMG noise",
+      "sample_rate_hz": 250,
+      "duration_s": 10.0,
+      "samples": 2500
+    },
+    "note": "Main textual dataset is real-world social media data. Image, Audio, and ECG assets are deterministic synthetic benchmark samples stored locally so Module 2 preprocessing demos run 100% offline with measurable reference SNR/PSNR."
+  }
+}
