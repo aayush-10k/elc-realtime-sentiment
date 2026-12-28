@@ -12,13 +12,13 @@
 ## 1. Current Status Snapshot
 
 - **Last Updated:** 2026-12-29
-- **Overall Completion:** **12.5% implemented (1 of 8 build phases done — Phase 0 & Phase 1 complete)**
+- **Overall Completion:** **37.5% implemented (3 of 8 build phases done — Phase 0, Phase 1, Phase 2 & Phase 3 complete)**
 - **Workspace Root:** `f:\Work\ELC\5th SEM`
 - **Existing Files in Workspace:**
   - `Assessment Module ELC.pdf` (9 pages — assignment specification; **keep untouched**)
   - `PROJECT_PLAN.md` (this file)
-  - `elc_sentiment_project\` (scaffolded; `data/` and `src/` Phase 1 files created)
-- **Next Phase:** **Phase 2 — Module 1 (Exploration & EDA)** (`src/module1_eda.py`)
+  - `elc_sentiment_project\` (`data/`, `src/` Phase 1–3 files, and `outputs/m1_*`, `outputs/m2_*` generated)
+- **Next Phase:** **Phase 4 — Module 3 (Feature Extraction & Model Training)** (`src/module3_train.py`)
 
 ### Phase Progress Tracker
 
@@ -26,8 +26,8 @@
 |---|---|---|---|---|---|
 | **0** | Environment & Planning | Overview | `[x] DONE` | 100% | `PROJECT_PLAN.md` created; Python 3.10 runtime verified |
 | **1** | Project Scaffold & Dataset Acquisition | Overview, M1 (Task 2), M2 samples | `[x] DONE` | 100% | `src/{__init__,config,preprocessing,download_data}.py`, `data/Tweets.csv`, `data/dataset_metadata.json`, `data/splits/{train,val,test}.csv`, `data/samples/*` |
-| **2** | Module 1 — Exploration & EDA | Module 1 (Tasks 1–4) | `[ ] NOT STARTED` | 0% | — |
-| **3** | Module 2 — Preprocessing (All 4 Modalities) | Module 2 (Tasks 1–4) | `[ ] NOT STARTED` | 0% | — |
+| **2** | Module 1 — Exploration & EDA | Module 1 (Tasks 1–4) | `[x] DONE` | 100% | `src/module1_eda.py`, `outputs/m1_{dataset,eda}_summary.json`, `outputs/m1_{class_dist,word_freq,stopwords,length_dist}.png` |
+| **3** | Module 2 — Preprocessing (All 4 Modalities) | Module 2 (Tasks 1–4) | `[x] DONE` | 100% | `src/module2_all_modalities.py`, `outputs/m2_{text_demo,summary}.json`, `outputs/m2_{image,audio,ecg}_preprocessing.png` |
 | **4** | Module 3 — Feature Extraction & Model Training | Module 3 (Option A: ML) | `[ ] NOT STARTED` | 0% | — |
 | **5** | Module 4 — Evaluation & Performance Analysis | Module 4 (Tasks 1–3) | `[ ] NOT STARTED` | 0% | — |
 | **6** | Module 5 — Deployment & Real-Time Dashboard | Module 5 (Tasks 1–4) + p.1 Concepts | `[ ] NOT STARTED` | 0% | — |
@@ -240,19 +240,19 @@ f:\Work\ELC\5th SEM\
 **Goal:** Fulfill all Module 1 requirements (PDF pp. 3–4) for the chosen `Textual Data` modality.
 
 - **Tasks:**
-  - [ ] Write `src/module1_eda.py` reading `data/Tweets.csv` (full raw dataset, not just train).
-  - [ ] Generate `outputs/m1_dataset_summary.json` containing: dataset name, source link, modality (`Textual Data`), total record count, missing value summary, class counts & percentages, key features/attributes, airline breakdown (if US Airline dataset), negative reason counts (if available), timestamp range (`event_time` span), problem domain (*Real-time brand & customer-feedback social media monitoring*).
-  - [ ] Perform all 4 required Text EDA analyses:
+  - [x] Write `src/module1_eda.py` reading `data/Tweets.csv` (full raw dataset, not just train).
+  - [x] Generate `outputs/m1_dataset_summary.json` containing: dataset name, source link, modality (`Textual Data`), total record count, missing value summary, class counts & percentages, key features/attributes, airline breakdown (if US Airline dataset), negative reason counts (if available), timestamp range (`event_time` span), problem domain (*Real-time brand & customer-feedback social media monitoring*).
+  - [x] Perform all 4 required Text EDA analyses:
     1. **Word frequency extraction:** top 20 tokens overall (cleaned, excluding stopwords) + top 10 per sentiment class (`negative`, `neutral`, `positive`).
     2. **Stopword identification:** top 20 stopwords found in raw tweets + % of total tokens that are stopwords.
     3. **Sample sentence analysis:** 2–3 representative tweets per class showing raw text, char/word counts, detected stopwords, URL/mention/hashtag counts, and cleaned version.
     4. **Text length distribution:** character length and word count stats (min, median, mean, p95, max) overall and per class.
-  - [ ] Save clean, publication-quality PNG charts (300 DPI or crisp 150 DPI, readable labels, titles, colorblind-friendly palette):
+  - [x] Save clean, publication-quality PNG charts (300 DPI or crisp 150 DPI, readable labels, titles, colorblind-friendly palette):
     - `outputs/m1_class_dist.png` (sentiment counts + negative reasons or airline breakdown subplot)
     - `outputs/m1_word_freq.png` (top 20 cleaned words overall + per-class highlights)
     - `outputs/m1_stopwords.png` (top 20 stopwords)
     - `outputs/m1_length_dist.png` (histogram + boxplot of word count & character count)
-  - [ ] Save structured summary to `outputs/m1_eda_summary.json`.
+  - [x] Save structured summary to `outputs/m1_eda_summary.json`.
 - **Exit Criteria:**
   - Script exits `0`; all 4 PNGs and 2 JSON files exist and are non-empty; visual inspection confirms no clipped text or overlapping labels.
 
@@ -262,32 +262,32 @@ f:\Work\ELC\5th SEM\
 **Goal:** Fulfill PDF p. 5 ("perform any two" for **all 4 modalities** — we will do 3–4 cleanly per modality).
 
 - **Tasks:**
-  - [ ] Write `src/module2_all_modalities.py` operating strictly on local files (`data/splits/train.csv` + `data/samples/`).
-  - [ ] **1. Textual Data** (using 5 real sample tweets from `train.csv`):
+  - [x] Write `src/module2_all_modalities.py` operating strictly on local files (`data/splits/train.csv` + `data/samples/`).
+  - [x] **1. Textual Data** (using 5 real sample tweets from `train.csv`):
     - Lowercasing, URL/mention/noise cleaning
     - Punctuation & stopword removal
     - Tokenization & rule-based lemmatization
     - Numerical conversion via `TfidfVectorizer` (report matrix shape, sparsity %, and top-weighted terms per sample)
     - Save before/after JSON → `outputs/m2_text_demo.json`
-  - [ ] **2. Image Data** (`data/samples/sample_image.png` using `cv2` / `PIL` / `numpy`):
+  - [x] **2. Image Data** (`data/samples/sample_image.png` using `cv2` / `PIL` / `numpy`):
     - Resizing to `128×128` & pixel normalization (`[0.0, 1.0]`)
     - Converting to grayscale
     - Noise removal using **both** Gaussian filter and Median filter (report MSE/PSNR or variance reduction if reference clean image is available)
     - Simple augmentation demo (horizontal flip + slight rotation + brightness shift)
     - Save multi-panel before/after grid → `outputs/m2_image_preprocessing.png`
-  - [ ] **3. Audio Data** (`data/samples/sample_audio.wav` using `librosa` / `scipy`):
+  - [x] **3. Audio Data** (`data/samples/sample_audio.wav` using `librosa` / `scipy`):
     - Stereo-to-mono conversion & resampling (44.1 kHz → 16 kHz)
     - Silence trimming (`librosa.effects.trim`) & fixed slicing
     - High-pass/bandpass noise filtering (`scipy.signal.butter` + `filtfilt`)
     - Extracting Mel-Spectrogram **and** MFCCs (`librosa.feature.mfcc`)
     - Save 4-panel waveform + trimmed + spectrogram + MFCC plot → `outputs/m2_audio_preprocessing.png`
-  - [ ] **4. EEG/ECG Signal Data** (`data/samples/sample_ecg.csv` using `scipy.signal`):
+  - [x] **4. EEG/ECG Signal Data** (`data/samples/sample_ecg.csv` using `scipy.signal`):
     - Bandpass filter (`0.5–40 Hz`) + `50 Hz` notch filter (`iirnotch` + `filtfilt`)
     - Z-score normalization (`mean ≈ 0`, `std ≈ 1`)
     - Moving-average smoothing
     - Fixed-length window segmentation (e.g., 2.0 s windows = 500 samples, 50% overlap; report window count & shape)
     - Save 4-panel raw → filtered → normalized+smoothed → segmented windows plot → `outputs/m2_ecg_preprocessing.png`
-  - [ ] Save quantitative stats for all 4 modalities (shapes, durations, sample rates, SNR improvement estimate, sparsity) → `outputs/m2_summary.json`.
+  - [x] Save quantitative stats for all 4 modalities (shapes, durations, sample rates, SNR improvement estimate, sparsity) → `outputs/m2_summary.json`.
 - **Exit Criteria:**
   - Script exits `0` with zero warnings/downloads; all 3 PNGs and 2 JSONs created and verified visually.
 
@@ -476,3 +476,5 @@ When the user says **"start building"** (or asks to build a specific phase):
 |---|---|---|---|
 | 2026-12-29 | 0 | Read all 9 pages of `Assessment Module ELC.pdf`; inspected local Python 3.9/3.10/3.12 runtimes; locked topic, dataset, model, and Streamlit architecture; created `PROJECT_PLAN.md`. No project code or data created yet. | Python 3.10.11 + `streamlit 1.61.1`, `flask 3.1.3`, `sklearn 1.5.1`, `cv2`, `librosa`, `scipy`, `seaborn` verified. |
 | 2026-12-29 | 1 | Created `elc_sentiment_project/` scaffold and `src/{__init__,config,preprocessing,download_data}.py`; downloaded `Tweets.csv` (3,421,431 bytes, SHA256 `ea94b23f...`, mirror `satyajeetkrjha/kaggle-Twitter-US-Airline-Sentiment-`, succeeded inside sandbox!); detected & removed 213 duplicate rows (155 duplicate `tweet_id`s + exact duplicate texts, keeping highest `sentiment_confidence`) to yield 14,427 clean unique tweets; built stratified splits (`train`: 10,098, `val`: 2,164, `test`: 2,165) and offline M2 synthetic benchmark samples (`sample_image.png`, `sample_image_clean_ref.png`, `sample_audio.wav`, `sample_ecg.csv`). | Exit code `0`; 0 NaNs, 0 shared texts & 0 shared `record_id`s across `train`/`val`/`test`; sample files readable; `preprocessing.py` smoke test passed (negation preserved). |
+| 2026-12-29 | 2 | Implemented `src/module1_eda.py` running 100% offline on full raw `Tweets.csv` (14,640 records, 15 columns; fallback CSV supported). Generated `outputs/m1_{dataset,eda}_summary.json` and 4 colorblind-friendly 200 DPI charts (`m1_class_dist.png`, `m1_word_freq.png`, `m1_stopwords.png`, `m1_length_dist.png`). Refined US Airways bar label threshold (8%), donut small-slice label clutter, boxplot annotation placement, `negation_stopwords_preserved_total` vs `preserved_negation_tokens_total` docs, fixed lemmatizer collisions (`noted`/`noting`→`note`, `willing`/`canned`/`boeing`/`spring`, `hope`/`care`/`face`/`hire`, `themed`→`theme`), and fixed pandas 3/4 `fillna("")` on all-NaN `float64` columns in `download_data.py` & `module1_eda.py`. | Exit code `0` with `-W error` (Python 3.12 `.venv`); all 6 outputs regenerated and visually inspected; `download_data.py` offline pipeline (normalize, NaN/all-NaN handling, disjoint splits, image/audio/ECG generation, cached fallback) passed with `-W error`. |
+| 2026-12-29 | 3 | Implemented `src/module2_all_modalities.py` running 100% offline on `train.csv` + `data/samples/`. Text: 5 real tweets step-by-step + corpus TF-IDF `[10098, 11914]` (sparsity `99.9026%`). Image: resize/norm `128×128`, grayscale, Gaussian (`28.34 dB`) & Median (`32.09 dB`, var reduction `85.31%`), flip+rot+brightness augmentations. Audio: 44.1 kHz stereo → 16 kHz mono, bandpass `100–2500 Hz` applied before trim/slice (eliminated boundary transient), trimmed `-27.47%`, SNR `24.4→29.85 dB`, Mel `[64, 63]` & MFCC `[13, 63]`. ECG: `0.5–40 Hz` bandpass + `50 Hz` notch (`-1.49→7.80 dB`, `+9.29 dB`), z-score (`μ=0.0, σ=1.0`), moving avg (`k=5`, `12.56 dB` z-scale), windows `[9, 500]`. | Exit code `0` with `-W error` (`librosa 1.0.1`, `opencv-python-headless 5.1.0`, `scipy 1.18.1`); all 5 outputs (`m2_{text_demo,summary}.json`, `m2_{image,audio,ecg}_preprocessing.png`) verified and visually inspected; `py_compile` passed on all 6 `src/*.py` files. |

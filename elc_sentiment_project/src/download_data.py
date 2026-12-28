@@ -146,6 +146,10 @@ def fetch_raw_dataset() -> Tuple[Path, Dict[str, object]]:
     raise RuntimeError("Could not download dataset from any source:\n  - " + "\n  - ".join(errors))
 
 
+def _to_str_series(series: pd.Series, default: str = "") -> pd.Series:
+    return series.astype(object).fillna(default).astype(str)
+
+
 def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]:
     """Normalize raw CSV into a consistent schema used across Modules 1-6."""
     df_raw = pd.read_csv(raw_path, encoding="utf-8", dtype={"tweet_id": str, "record_id": str})
@@ -155,12 +159,12 @@ def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]
     if "airline_sentiment" in df_raw.columns:
         df = pd.DataFrame(
             {
-                "record_id": df_raw["tweet_id"].fillna("").astype(str),
-                "text": df_raw["text"].fillna("").astype(str),
-                "label": df_raw["airline_sentiment"].fillna("").astype(str).str.strip().str.lower(),
-                "event_time": df_raw["tweet_created"].fillna("").astype(str),
-                "airline": df_raw["airline"].fillna("unknown").astype(str),
-                "negativereason": df_raw["negativereason"].fillna("").astype(str),
+                "record_id": _to_str_series(df_raw["tweet_id"]),
+                "text": _to_str_series(df_raw["text"]),
+                "label": _to_str_series(df_raw["airline_sentiment"]).str.strip().str.lower(),
+                "event_time": _to_str_series(df_raw["tweet_created"]),
+                "airline": _to_str_series(df_raw["airline"], "unknown"),
+                "negativereason": _to_str_series(df_raw["negativereason"]),
                 "sentiment_confidence": pd.to_numeric(
                     df_raw["airline_sentiment_confidence"], errors="coerce"
                 ),
@@ -173,18 +177,18 @@ def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]
         info = dict(PRIMARY_DATASET_INFO)
     elif {"text", "label"}.issubset(df_raw.columns):
         df = df_raw.copy()
-        df["text"] = df["text"].fillna("").astype(str)
+        df["text"] = _to_str_series(df["text"])
         if "record_id" not in df.columns:
             df["record_id"] = [f"rec_{i}" for i in range(len(df))]
         else:
-            df["record_id"] = df["record_id"].fillna("").astype(str)
+            df["record_id"] = _to_str_series(df["record_id"])
         if "tweet_created" in df.columns and "event_time" not in df.columns:
-            df["event_time"] = df["tweet_created"].fillna("").astype(str)
+            df["event_time"] = _to_str_series(df["tweet_created"])
         elif "event_time" not in df.columns:
             df["event_time"] = ""
         else:
-            df["event_time"] = df["event_time"].fillna("").astype(str)
-        df["label"] = df["label"].fillna("").astype(str).str.strip().str.lower()
+            df["event_time"] = _to_str_series(df["event_time"])
+        df["label"] = _to_str_series(df["label"]).str.strip().str.lower()
         for col, default in (
             ("airline", "general"),
             ("negativereason", ""),

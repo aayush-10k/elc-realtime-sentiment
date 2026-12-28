@@ -1,0 +1,881 @@
+{
+  "modality": "Textual Data",
+  "records_analyzed": 14640,
+  "word_frequency": {
+    "total_cleaned_tokens": 129190,
+    "unique_cleaned_vocab_size": 9101,
+    "empty_after_cleaning_count": 23,
+    "top_20_overall": [
+      {
+        "word": "flight",
+        "count": 4879,
+        "pct_of_cleaned_tokens": 3.78
+      },
+      {
+        "word": "not",
+        "count": 3714,
+        "pct_of_cleaned_tokens": 2.87
+      },
+      {
+        "word": "get",
+        "count": 1623,
+        "pct_of_cleaned_tokens": 1.26
+      },
+      {
+        "word": "no",
+        "count": 1509,
+        "pct_of_cleaned_tokens": 1.17
+      },
+      {
+        "word": "hour",
+        "count": 1170,
+        "pct_of_cleaned_tokens": 0.91
+      },
+      {
+        "word": "thanks",
+        "count": 1083,
+        "pct_of_cleaned_tokens": 0.84
+      },
+      {
+        "word": "cancel",
+        "count": 1065,
+        "pct_of_cleaned_tokens": 0.82
+      },
+      {
+        "word": "delay",
+        "count": 1012,
+        "pct_of_cleaned_tokens": 0.78
+      },
+      {
+        "word": "service",
+        "count": 1003,
+        "pct_of_cleaned_tokens": 0.78
+      },
+      {
+        "word": "time",
+        "count": 969,
+        "pct_of_cleaned_tokens": 0.75
+      },
+      {
+        "word": "help",
+        "count": 958,
+        "pct_of_cleaned_tokens": 0.74
+      },
+      {
+        "word": "customer",
+        "count": 942,
+        "pct_of_cleaned_tokens": 0.73
+      },
+      {
+        "word": "call",
+        "count": 791,
+        "pct_of_cleaned_tokens": 0.61
+      },
+      {
+        "word": "fly",
+        "count": 786,
+        "pct_of_cleaned_tokens": 0.61
+      },
+      {
+        "word": "bag",
+        "count": 771,
+        "pct_of_cleaned_tokens": 0.6
+      },
+      {
+        "word": "wait",
+        "count": 754,
+        "pct_of_cleaned_tokens": 0.58
+      },
+      {
+        "word": "go",
+        "count": 737,
+        "pct_of_cleaned_tokens": 0.57
+      },
+      {
+        "word": "plane",
+        "count": 734,
+        "pct_of_cleaned_tokens": 0.57
+      },
+      {
+        "word": "us",
+        "count": 704,
+        "pct_of_cleaned_tokens": 0.54
+      },
+      {
+        "word": "make",
+        "count": 696,
+        "pct_of_cleaned_tokens": 0.54
+      }
+    ],
+    "top_10_by_class": {
+      "negative": [
+        {
+          "word": "flight",
+          "count": 3620,
+          "pct_of_class_tokens": 3.98
+        },
+        {
+          "word": "not",
+          "count": 3163,
+          "pct_of_class_tokens": 3.48
+        },
+        {
+          "word": "no",
+          "count": 1327,
+          "pct_of_class_tokens": 1.46
+        },
+        {
+          "word": "get",
+          "count": 1199,
+          "pct_of_class_tokens": 1.32
+        },
+        {
+          "word": "hour",
+          "count": 1116,
+          "pct_of_class_tokens": 1.23
+        },
+        {
+          "word": "cancel",
+          "count": 926,
+          "pct_of_class_tokens": 1.02
+        },
+        {
+          "word": "delay",
+          "count": 918,
+          "pct_of_class_tokens": 1.01
+        },
+        {
+          "word": "customer",
+          "count": 783,
+          "pct_of_class_tokens": 0.86
+        },
+        {
+          "word": "service",
+          "count": 776,
+          "pct_of_class_tokens": 0.85
+        },
+        {
+          "word": "time",
+          "count": 749,
+          "pct_of_class_tokens": 0.82
+        }
+      ],
+      "neutral": [
+        {
+          "word": "flight",
+          "count": 809,
+          "pct_of_class_tokens": 3.78
+        },
+        {
+          "word": "not",
+          "count": 355,
+          "pct_of_class_tokens": 1.66
+        },
+        {
+          "word": "get",
+          "count": 272,
+          "pct_of_class_tokens": 1.27
+        },
+        {
+          "word": "need",
+          "count": 186,
+          "pct_of_class_tokens": 0.87
+        },
+        {
+          "word": "please",
+          "count": 182,
+          "pct_of_class_tokens": 0.85
+        },
+        {
+          "word": "help",
+          "count": 174,
+          "pct_of_class_tokens": 0.81
+        },
+        {
+          "word": "fly",
+          "count": 170,
+          "pct_of_class_tokens": 0.79
+        },
+        {
+          "word": "thanks",
+          "count": 157,
+          "pct_of_class_tokens": 0.73
+        },
+        {
+          "word": "go",
+          "count": 138,
+          "pct_of_class_tokens": 0.64
+        },
+        {
+          "word": "dm",
+          "count": 128,
+          "pct_of_class_tokens": 0.6
+        }
+      ],
+      "positive": [
+        {
+          "word": "thanks",
+          "count": 611,
+          "pct_of_class_tokens": 3.63
+        },
+        {
+          "word": "thank",
+          "count": 457,
+          "pct_of_class_tokens": 2.72
+        },
+        {
+          "word": "flight",
+          "count": 450,
+          "pct_of_class_tokens": 2.67
+        },
+        {
+          "word": "good",
+          "count": 252,
+          "pct_of_class_tokens": 1.5
+        },
+        {
+          "word": "great",
+          "count": 236,
+          "pct_of_class_tokens": 1.4
+        },
+        {
+          "word": "not",
+          "count": 196,
+          "pct_of_class_tokens": 1.17
+        },
+        {
+          "word": "service",
+          "count": 164,
+          "pct_of_class_tokens": 0.97
+        },
+        {
+          "word": "fly",
+          "count": 155,
+          "pct_of_class_tokens": 0.92
+        },
+        {
+          "word": "make",
+          "count": 154,
+          "pct_of_class_tokens": 0.92
+        },
+        {
+          "word": "love",
+          "count": 153,
+          "pct_of_class_tokens": 0.91
+        }
+      ]
+    }
+  },
+  "stopword_analysis": {
+    "total_raw_tokens": 238749,
+    "total_standard_stopwords": 113094,
+    "stopword_pct_of_raw_tokens": 47.37,
+    "unique_stopwords_found": 146,
+    "negation_stopwords_preserved_total": 5418,
+    "preserved_negation_tokens_total": 6066,
+    "preserved_negation_pct_of_raw_tokens": 2.54,
+    "note": "Standard stopwords are reported using the full STOPWORDS list for EDA. For modeling, negation terms (e.g., not, no, never) are preserved in MODEL_STOPWORDS so sentiment polarity is not inverted. negation_stopwords_preserved_total counts negations inside STOPWORDS (e.g., not, no, nor); preserved_negation_tokens_total also includes non-stopword negations (e.g., never, nothing, without).",
+    "top_20_stopwords": [
+      {
+        "word": "to",
+        "count": 8653,
+        "pct_of_all_tokens": 3.62,
+        "pct_of_stopwords": 7.65,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "i",
+        "count": 6703,
+        "pct_of_all_tokens": 2.81,
+        "pct_of_stopwords": 5.93,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "the",
+        "count": 6063,
+        "pct_of_all_tokens": 2.54,
+        "pct_of_stopwords": 5.36,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "a",
+        "count": 4590,
+        "pct_of_all_tokens": 1.92,
+        "pct_of_stopwords": 4.06,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "you",
+        "count": 4401,
+        "pct_of_all_tokens": 1.84,
+        "pct_of_stopwords": 3.89,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "for",
+        "count": 4001,
+        "pct_of_all_tokens": 1.68,
+        "pct_of_stopwords": 3.54,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "on",
+        "count": 3814,
+        "pct_of_all_tokens": 1.6,
+        "pct_of_stopwords": 3.37,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "and",
+        "count": 3733,
+        "pct_of_all_tokens": 1.56,
+        "pct_of_stopwords": 3.3,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "not",
+        "count": 3713,
+        "pct_of_all_tokens": 1.56,
+        "pct_of_stopwords": 3.28,
+        "kept_in_model_cleaner": true
+      },
+      {
+        "word": "my",
+        "count": 3288,
+        "pct_of_all_tokens": 1.38,
+        "pct_of_stopwords": 2.91,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "is",
+        "count": 2931,
+        "pct_of_all_tokens": 1.23,
+        "pct_of_stopwords": 2.59,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "in",
+        "count": 2588,
+        "pct_of_all_tokens": 1.08,
+        "pct_of_stopwords": 2.29,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "have",
+        "count": 2225,
+        "pct_of_all_tokens": 0.93,
+        "pct_of_stopwords": 1.97,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "of",
+        "count": 2123,
+        "pct_of_all_tokens": 0.89,
+        "pct_of_stopwords": 1.88,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "me",
+        "count": 1925,
+        "pct_of_all_tokens": 0.81,
+        "pct_of_stopwords": 1.7,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "it",
+        "count": 1906,
+        "pct_of_all_tokens": 0.8,
+        "pct_of_stopwords": 1.69,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "your",
+        "count": 1743,
+        "pct_of_all_tokens": 0.73,
+        "pct_of_stopwords": 1.54,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "was",
+        "count": 1697,
+        "pct_of_all_tokens": 0.71,
+        "pct_of_stopwords": 1.5,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "can",
+        "count": 1657,
+        "pct_of_all_tokens": 0.69,
+        "pct_of_stopwords": 1.47,
+        "kept_in_model_cleaner": false
+      },
+      {
+        "word": "with",
+        "count": 1523,
+        "pct_of_all_tokens": 0.64,
+        "pct_of_stopwords": 1.35,
+        "kept_in_model_cleaner": false
+      }
+    ],
+    "top_10_negations": [
+      {
+        "word": "not",
+        "count": 3713
+      },
+      {
+        "word": "no",
+        "count": 1509
+      },
+      {
+        "word": "never",
+        "count": 321
+      },
+      {
+        "word": "nothing",
+        "count": 157
+      },
+      {
+        "word": "without",
+        "count": 106
+      },
+      {
+        "word": "cannot",
+        "count": 51
+      },
+      {
+        "word": "cant",
+        "count": 44
+      },
+      {
+        "word": "dont",
+        "count": 35
+      },
+      {
+        "word": "none",
+        "count": 25
+      },
+      {
+        "word": "nobody",
+        "count": 16
+      }
+    ]
+  },
+  "sample_sentence_analysis": [
+    {
+      "record_id": "569591653121597440",
+      "label": "negative",
+      "airline": "American",
+      "raw_text": "@AmericanAir I used the \"call back\" feature with an operator regarding my flight, got a call 2 hours Late Flightr and got hung up on. #pleasehelp",
+      "char_count": 145,
+      "whitespace_word_count": 26,
+      "raw_token_count": 24,
+      "cleaned_token_count": 15,
+      "detected_stopwords": [
+        "i",
+        "the",
+        "with",
+        "an",
+        "my",
+        "a",
+        "and",
+        "up",
+        "on"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 1,
+        "hashtags": 1,
+        "digits": 1,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "used call back feature operator regard flight got call hour late flightr got hung pleasehelp"
+    },
+    {
+      "record_id": "569969447764566016",
+      "label": "negative",
+      "airline": "United",
+      "raw_text": "@united how can you not put my bag on plane to Seattle. Flight 1212. Waiting  in line to talk to someone about my bag. Status should matter.",
+      "char_count": 140,
+      "whitespace_word_count": 27,
+      "raw_token_count": 25,
+      "cleaned_token_count": 13,
+      "detected_stopwords": [
+        "how",
+        "can",
+        "you",
+        "not",
+        "my",
+        "on",
+        "to",
+        "in",
+        "to",
+        "to",
+        "about",
+        "my",
+        "should"
+      ],
+      "preserved_negations": [
+        "not"
+      ],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 1,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "not put bag plane seattle flight wait line talk someone bag status matter"
+    },
+    {
+      "record_id": "569310717393944577",
+      "label": "negative",
+      "airline": "United",
+      "raw_text": "@united...lies lies lies....still sitting at the gate, have not moved an inch http://t.co/LulGnwEfFH",
+      "char_count": 100,
+      "whitespace_word_count": 13,
+      "raw_token_count": 13,
+      "cleaned_token_count": 9,
+      "detected_stopwords": [
+        "at",
+        "the",
+        "have",
+        "not",
+        "an"
+      ],
+      "preserved_negations": [
+        "not"
+      ],
+      "social_artifacts": {
+        "urls": 1,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 0,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "lie lie lie still sit gate not move inch"
+    },
+    {
+      "record_id": "570019741806538752",
+      "label": "neutral",
+      "airline": "US Airways",
+      "raw_text": "@USAirways what's going on with US Airways flight 805?   Why diverted to Charlotte?",
+      "char_count": 83,
+      "whitespace_word_count": 13,
+      "raw_token_count": 11,
+      "cleaned_token_count": 6,
+      "detected_stopwords": [
+        "on",
+        "with",
+        "why",
+        "to"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 1,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "go us airway flight divert charlotte"
+    },
+    {
+      "record_id": "568760999194591232",
+      "label": "neutral",
+      "airline": "US Airways",
+      "raw_text": "@USAirways 1826 trying to make a connection to Punta Cana leave PHL at 9:50",
+      "char_count": 75,
+      "whitespace_word_count": 14,
+      "raw_token_count": 11,
+      "cleaned_token_count": 7,
+      "detected_stopwords": [
+        "to",
+        "a",
+        "to",
+        "at"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 3,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "try make connection punta cana leave phl"
+    },
+    {
+      "record_id": "570232676491202561",
+      "label": "neutral",
+      "airline": "Delta",
+      "raw_text": "@JetBlue I was returning from @FoodNetwork #SOBEWFF so I had limited carry on space in my tummy. Next flight I'll try that snack!",
+      "char_count": 129,
+      "whitespace_word_count": 23,
+      "raw_token_count": 22,
+      "cleaned_token_count": 10,
+      "detected_stopwords": [
+        "i",
+        "was",
+        "from",
+        "so",
+        "i",
+        "had",
+        "on",
+        "in",
+        "my",
+        "i",
+        "will",
+        "that"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 2,
+        "hashtags": 1,
+        "digits": 0,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "return sobewff limit carry space tummy next flight try snack"
+    },
+    {
+      "record_id": "568568593262231552",
+      "label": "positive",
+      "airline": "United",
+      "raw_text": "@united got it right with the safety demonstration! Corporate but funny, reserved but NOT CORNY  as a… http://t.co/lwOtKIEKGU",
+      "char_count": 125,
+      "whitespace_word_count": 18,
+      "raw_token_count": 16,
+      "cleaned_token_count": 9,
+      "detected_stopwords": [
+        "it",
+        "with",
+        "the",
+        "but",
+        "but",
+        "not",
+        "as",
+        "a"
+      ],
+      "preserved_negations": [
+        "not"
+      ],
+      "social_artifacts": {
+        "urls": 1,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 0,
+        "non_ascii_chars": 1
+      },
+      "cleaned_text": "got right safety demonstration corporate funny reserv not corny"
+    },
+    {
+      "record_id": "569962709057298432",
+      "label": "positive",
+      "airline": "US Airways",
+      "raw_text": "@USAirways - Huge props to Parizad at checkin in Sacramento for her help on Friday to get 3 of us home when other airlines were delayed",
+      "char_count": 135,
+      "whitespace_word_count": 26,
+      "raw_token_count": 23,
+      "cleaned_token_count": 12,
+      "detected_stopwords": [
+        "to",
+        "at",
+        "in",
+        "for",
+        "her",
+        "on",
+        "to",
+        "of",
+        "when",
+        "other",
+        "were"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 0,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 1,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "huge prop parizad checkin sacramento help friday get us home airline delay"
+    },
+    {
+      "record_id": "568964732981530624",
+      "label": "positive",
+      "airline": "Southwest",
+      "raw_text": "@SouthwestAir All's well. I got comped with multiple other bags which just made my day! http://t.co/1AAVvoREpH",
+      "char_count": 110,
+      "whitespace_word_count": 16,
+      "raw_token_count": 14,
+      "cleaned_token_count": 7,
+      "detected_stopwords": [
+        "i",
+        "with",
+        "other",
+        "which",
+        "just",
+        "my"
+      ],
+      "preserved_negations": [],
+      "social_artifacts": {
+        "urls": 1,
+        "mentions": 1,
+        "hashtags": 0,
+        "digits": 0,
+        "non_ascii_chars": 0
+      },
+      "cleaned_text": "well got comp multiple bag make day"
+    }
+  ],
+  "text_length_distribution": {
+    "raw_char_length": {
+      "overall": {
+        "min": 12,
+        "p25": 77.0,
+        "median": 114.0,
+        "mean": 103.82,
+        "std": 36.28,
+        "p95": 144.0,
+        "max": 186
+      },
+      "by_class": {
+        "negative": {
+          "min": 12,
+          "p25": 96.0,
+          "median": 126.0,
+          "mean": 113.95,
+          "std": 30.72,
+          "p95": 146.0,
+          "max": 176
+        },
+        "neutral": {
+          "min": 12,
+          "p25": 57.0,
+          "median": 87.0,
+          "mean": 87.36,
+          "std": 37.68,
+          "p95": 140.0,
+          "max": 167
+        },
+        "positive": {
+          "min": 12,
+          "p25": 52.0,
+          "median": 86.0,
+          "mean": 86.08,
+          "std": 39.47,
+          "p95": 140.0,
+          "max": 186
+        }
+      }
+    },
+    "raw_word_count": {
+      "overall": {
+        "min": 2,
+        "p25": 12.0,
+        "median": 19.0,
+        "mean": 17.65,
+        "std": 6.88,
+        "p95": 27.0,
+        "max": 36
+      },
+      "by_class": {
+        "negative": {
+          "min": 2,
+          "p25": 16.0,
+          "median": 21.0,
+          "mean": 19.69,
+          "std": 5.94,
+          "p95": 27.0,
+          "max": 36
+        },
+        "neutral": {
+          "min": 2,
+          "p25": 9.0,
+          "median": 14.0,
+          "mean": 14.41,
+          "std": 6.96,
+          "p95": 26.0,
+          "max": 31
+        },
+        "positive": {
+          "min": 2,
+          "p25": 8.0,
+          "median": 14.0,
+          "mean": 14.01,
+          "std": 7.04,
+          "p95": 25.0,
+          "max": 31
+        }
+      }
+    },
+    "cleaned_token_count": {
+      "overall": {
+        "min": 0,
+        "p25": 6.0,
+        "median": 9.0,
+        "mean": 8.82,
+        "std": 3.9,
+        "p95": 15.0,
+        "max": 21
+      },
+      "by_class": {
+        "negative": {
+          "min": 0,
+          "p25": 8.0,
+          "median": 10.0,
+          "mean": 9.91,
+          "std": 3.47,
+          "p95": 15.0,
+          "max": 21
+        },
+        "neutral": {
+          "min": 0,
+          "p25": 4.0,
+          "median": 6.0,
+          "mean": 6.91,
+          "std": 3.82,
+          "p95": 14.0,
+          "max": 18
+        },
+        "positive": {
+          "min": 0,
+          "p25": 4.0,
+          "median": 7.0,
+          "mean": 7.12,
+          "std": 3.99,
+          "p95": 14.0,
+          "max": 19
+        }
+      }
+    }
+  },
+  "social_artifacts": {
+    "urls": {
+      "total_occurrences": 1211,
+      "tweets_containing_count": 1173,
+      "tweets_containing_pct": 8.01
+    },
+    "mentions": {
+      "total_occurrences": 16507,
+      "tweets_containing_count": 14640,
+      "tweets_containing_pct": 100.0
+    },
+    "hashtags": {
+      "total_occurrences": 3502,
+      "tweets_containing_count": 2375,
+      "tweets_containing_pct": 16.22
+    },
+    "digits": {
+      "total_occurrences": 6387,
+      "tweets_containing_count": 4181,
+      "tweets_containing_pct": 28.56
+    },
+    "non_ascii_chars": {
+      "total_occurrences": 1762,
+      "tweets_containing_count": 836,
+      "tweets_containing_pct": 5.71
+    }
+  }
+}

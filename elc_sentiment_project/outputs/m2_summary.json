@@ -1,0 +1,129 @@
+{
+  "module": "Module 2 — Preprocessing Data for All Modalities",
+  "data_provenance_note": "Text uses real social media tweets from data/splits/train.csv. Image, Audio, and ECG use deterministic offline synthetic benchmark assets in data/samples/ so the entire module runs 100% offline with measurable reference SNR/PSNR.",
+  "text": {
+    "source": "data/splits/train.csv",
+    "samples_demonstrated": 5,
+    "corpus_tfidf_shape": [
+      10098,
+      11914
+    ],
+    "corpus_tfidf_nonzero": 117166,
+    "corpus_tfidf_sparsity_pct": 99.9026,
+    "demo_5_tfidf_shape": [
+      5,
+      93
+    ],
+    "demo_5_tfidf_sparsity_pct": 79.57,
+    "output_json": "outputs/m2_text_demo.json"
+  },
+  "image": {
+    "source": "data/samples/sample_image.png",
+    "reference_source": "data/samples/sample_image_clean_ref.png",
+    "original_shape": [
+      256,
+      256,
+      3
+    ],
+    "resized_shape": [
+      128,
+      128,
+      3
+    ],
+    "grayscale_shape": [
+      128,
+      128
+    ],
+    "normalized_range": [
+      0.0235,
+      1.0
+    ],
+    "noisy_vs_clean": {
+      "mse": 0.003361,
+      "psnr_db": 24.73
+    },
+    "gaussian_filter": {
+      "kernel": [
+        5,
+        5
+      ],
+      "sigma": 1.2,
+      "mse": 0.001466,
+      "psnr_db": 28.34
+    },
+    "median_filter": {
+      "kernel": 3,
+      "mse": 0.000618,
+      "psnr_db": 32.09
+    },
+    "grayscale_median_noise_var_reduction_pct": 85.31,
+    "augmentations": [
+      "horizontal_flip",
+      "rotation_+12deg",
+      "brightness_+0.20"
+    ],
+    "output_png": "outputs/m2_image_preprocessing.png"
+  },
+  "audio": {
+    "source": "data/samples/sample_audio.wav",
+    "original_sample_rate_hz": 44100,
+    "original_channels": 2,
+    "original_duration_s": 3.0,
+    "resampled_rate_hz": 16000,
+    "mono_samples_16k": 48000,
+    "trimmed_samples": 34816,
+    "trimmed_duration_s": 2.176,
+    "trim_reduction_pct": 27.47,
+    "sliced_duration_s": 2.0,
+    "bandpass_hz": [
+      100,
+      2500
+    ],
+    "silence_floor_snr_before_db": 24.4,
+    "silence_floor_snr_after_db": 29.85,
+    "snr_gain_db": 5.45,
+    "mel_spectrogram_shape": [
+      64,
+      63
+    ],
+    "mfcc_shape": [
+      13,
+      63
+    ],
+    "output_png": "outputs/m2_audio_preprocessing.png"
+  },
+  "ecg": {
+    "source": "data/samples/sample_ecg.csv",
+    "sample_rate_hz": 250,
+    "duration_s": 10.0,
+    "samples": 2500,
+    "filters": {
+      "bandpass_hz": [
+        0.5,
+        40.0
+      ],
+      "butter_order": 4,
+      "notch_hz": 50.0,
+      "notch_q": 30.0
+    },
+    "zscore_mean": 0.0,
+    "zscore_std": 1.0,
+    "moving_average_samples": 5,
+    "windowing": {
+      "window_duration_s": 2.0,
+      "window_samples": 500,
+      "overlap_pct": 50,
+      "step_samples": 250,
+      "window_count": 9,
+      "tensor_shape": [
+        9,
+        500
+      ]
+    },
+    "snr_raw_db": -1.49,
+    "snr_after_filter_db": 7.8,
+    "snr_gain_filter_db": 9.29,
+    "snr_after_smooth_z_db": 12.56,
+    "output_png": "outputs/m2_ecg_preprocessing.png"
+  }
+}

@@ -92,7 +92,18 @@ IRREGULAR_LEMMAS: Dict[str, str] = {
     "added": "add",
     "adding": "add",
     "adds": "add",
+    "cared": "care",
+    "caring": "care",
     "coming": "come",
+    "faced": "face",
+    "facing": "face",
+    "hired": "hire",
+    "hiring": "hire",
+    "hoped": "hope",
+    "hoping": "hope",
+    "noted": "note",
+    "noting": "note",
+    "themed": "theme",
     "bags": "bag",
     "tried": "try",
     "trying": "try",
@@ -126,8 +137,8 @@ IRREGULAR_LEMMAS: Dict[str, str] = {
 
 PROTECTED_WORDS = frozenset(
     {
-        "airline", "already", "always", "anything", "away", "bed", "bring",
-        "bus", "business", "class", "customer", "during", "evening", "ever",
+        "airline", "already", "always", "anything", "away", "bed", "boeing", "bring",
+        "bus", "business", "canned", "class", "customer", "during", "evening", "ever",
         "everything", "experience", "express", "fast", "feed", "first", "gas",
         "glass", "good", "great", "guess", "has", "his", "inconvenience",
         "indeed", "inside", "issue", "its", "king", "last", "late", "less",
@@ -135,9 +146,9 @@ PROTECTED_WORDS = frozenset(
         "need", "never", "news", "next", "nice", "nothing", "pass", "please",
         "plus", "possible", "press", "process", "progress", "promise", "red",
         "response", "ring", "seat", "seed", "series", "service", "side", "sing",
-        "something", "speed", "status", "stress", "success", "terrible",
+        "something", "speed", "spring", "status", "stress", "success", "terrible",
         "thanks", "thing", "this", "thus", "time", "today", "united", "unless",
-        "update", "us", "was", "yes", "yet",
+        "update", "us", "was", "willing", "yes", "yet",
     }
 )
 

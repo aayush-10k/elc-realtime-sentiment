@@ -1,0 +1,506 @@
+{
+  "modality": "Textual Data",
+  "source_file": "data/splits/train.csv",
+  "techniques_applied": [
+    "Lowercasing, HTML unescaping, URL/@mention removal, hashtag '#' stripping, contraction expansion (incl. curly apostrophes)",
+    "Punctuation, digit, emoji, and English stopword removal (negations preserved in MODEL_STOPWORDS)",
+    "Alphabetic tokenization and rule-based lemmatization",
+    "Numerical conversion via TF-IDF (unigrams + bigrams, sublinear_tf=True)"
+  ],
+  "corpus_tfidf_stats": {
+    "documents": 10098,
+    "vocabulary_size": 11914,
+    "nonzero_entries": 117166,
+    "sparsity_pct": 99.9026
+  },
+  "demo_5_matrix_stats": {
+    "shape": [
+      5,
+      93
+    ],
+    "nonzero_entries": 95,
+    "sparsity_pct": 79.57
+  },
+  "samples": [
+    {
+      "record_id": "568076483664568320",
+      "label": "negative",
+      "airline": "US Airways",
+      "step1_raw": "@USAirways flight is delayed 5 hours. No reason given. Sure love flying with your airline. #whatajoke",
+      "step2_lowercased_noise_removed": "flight is delayed 5 hours. no reason given. sure love flying with your airline. whatajoke",
+      "step3a_tokens": [
+        "flight",
+        "is",
+        "delayed",
+        "hours",
+        "no",
+        "reason",
+        "given",
+        "sure",
+        "love",
+        "flying",
+        "with",
+        "your",
+        "airline",
+        "whatajoke"
+      ],
+      "step3b_removed_stopwords": [
+        "is",
+        "with",
+        "your"
+      ],
+      "step3c_after_stopword_removal": [
+        "flight",
+        "delayed",
+        "hours",
+        "no",
+        "reason",
+        "given",
+        "sure",
+        "love",
+        "flying",
+        "airline",
+        "whatajoke"
+      ],
+      "step3d_lemmatized_tokens": [
+        "flight",
+        "delay",
+        "hour",
+        "no",
+        "reason",
+        "given",
+        "sure",
+        "love",
+        "fly",
+        "airline",
+        "whatajoke"
+      ],
+      "step4_cleaned_text": "flight delay hour no reason given sure love fly airline whatajoke",
+      "step5_tfidf": {
+        "vector_length": 11914,
+        "nonzero_features": 17,
+        "top_weighted_terms": [
+          {
+            "term": "sure love",
+            "tfidf_weight": 0.3765
+          },
+          {
+            "term": "love fly",
+            "tfidf_weight": 0.3129
+          },
+          {
+            "term": "no reason",
+            "tfidf_weight": 0.3049
+          },
+          {
+            "term": "fly airline",
+            "tfidf_weight": 0.3049
+          },
+          {
+            "term": "hour no",
+            "tfidf_weight": 0.2962
+          },
+          {
+            "term": "given",
+            "tfidf_weight": 0.2706
+          },
+          {
+            "term": "delay hour",
+            "tfidf_weight": 0.2666
+          },
+          {
+            "term": "reason",
+            "tfidf_weight": 0.2557
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "568942331921092608",
+      "label": "negative",
+      "airline": "Virgin America",
+      "step1_raw": "@VirginAmerica #wtf I paid for direct flight on purpose not to have to stop for fuel exhausted frequent flier and nothing for inconvenience!",
+      "step2_lowercased_noise_removed": "wtf i paid for direct flight on purpose not to have to stop for fuel exhausted frequent flier and nothing for inconvenience!",
+      "step3a_tokens": [
+        "wtf",
+        "i",
+        "paid",
+        "for",
+        "direct",
+        "flight",
+        "on",
+        "purpose",
+        "not",
+        "to",
+        "have",
+        "to",
+        "stop",
+        "for",
+        "fuel",
+        "exhausted",
+        "frequent",
+        "flier",
+        "and",
+        "nothing",
+        "for",
+        "inconvenience"
+      ],
+      "step3b_removed_stopwords": [
+        "i",
+        "for",
+        "on",
+        "to",
+        "have",
+        "to",
+        "for",
+        "and",
+        "for"
+      ],
+      "step3c_after_stopword_removal": [
+        "wtf",
+        "paid",
+        "direct",
+        "flight",
+        "purpose",
+        "not",
+        "stop",
+        "fuel",
+        "exhausted",
+        "frequent",
+        "flier",
+        "nothing",
+        "inconvenience"
+      ],
+      "step3d_lemmatized_tokens": [
+        "wtf",
+        "pay",
+        "direct",
+        "flight",
+        "purpose",
+        "not",
+        "stop",
+        "fuel",
+        "exhaust",
+        "frequent",
+        "flier",
+        "nothing",
+        "inconvenience"
+      ],
+      "step4_cleaned_text": "wtf pay direct flight purpose not stop fuel exhaust frequent flier nothing inconvenience",
+      "step5_tfidf": {
+        "vector_length": 11914,
+        "nonzero_features": 18,
+        "top_weighted_terms": [
+          {
+            "term": "nothing inconvenience",
+            "tfidf_weight": 0.3014
+          },
+          {
+            "term": "pay direct",
+            "tfidf_weight": 0.3014
+          },
+          {
+            "term": "not stop",
+            "tfidf_weight": 0.2918
+          },
+          {
+            "term": "frequent flier",
+            "tfidf_weight": 0.2845
+          },
+          {
+            "term": "exhaust",
+            "tfidf_weight": 0.2845
+          },
+          {
+            "term": "purpose",
+            "tfidf_weight": 0.269
+          },
+          {
+            "term": "fuel",
+            "tfidf_weight": 0.2556
+          },
+          {
+            "term": "flier",
+            "tfidf_weight": 0.2482
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "570279050276704257",
+      "label": "neutral",
+      "airline": "US Airways",
+      "step1_raw": "@USAirways \"Airport snow removal method #22...\"\nKeep up the good work folks, this is where Cessna's become 747's! http://t.co/0JJT4X3YxG",
+      "step2_lowercased_noise_removed": "\"airport snow removal method 22 ...\" keep up the good work folks, this is where cessna's become 747's!",
+      "step3a_tokens": [
+        "airport",
+        "snow",
+        "removal",
+        "method",
+        "keep",
+        "up",
+        "the",
+        "good",
+        "work",
+        "folks",
+        "this",
+        "is",
+        "where",
+        "cessnas",
+        "become",
+        "s"
+      ],
+      "step3b_removed_stopwords": [
+        "up",
+        "the",
+        "this",
+        "is",
+        "where",
+        "s"
+      ],
+      "step3c_after_stopword_removal": [
+        "airport",
+        "snow",
+        "removal",
+        "method",
+        "keep",
+        "good",
+        "work",
+        "folks",
+        "cessnas",
+        "become"
+      ],
+      "step3d_lemmatized_tokens": [
+        "airport",
+        "snow",
+        "removal",
+        "method",
+        "keep",
+        "good",
+        "work",
+        "folk",
+        "cessnas",
+        "become"
+      ],
+      "step4_cleaned_text": "airport snow removal method keep good work folk cessnas become",
+      "step5_tfidf": {
+        "vector_length": 11914,
+        "nonzero_features": 19,
+        "top_weighted_terms": [
+          {
+            "term": "work folk",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "snow removal",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "removal method",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "cessnas",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "removal",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "method keep",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "folk cessnas",
+            "tfidf_weight": 0.2636
+          },
+          {
+            "term": "cessnas become",
+            "tfidf_weight": 0.2636
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "568568593262231552",
+      "label": "positive",
+      "airline": "United",
+      "step1_raw": "@united got it right with the safety demonstration! Corporate but funny, reserved but NOT CORNY  as a… http://t.co/lwOtKIEKGU",
+      "step2_lowercased_noise_removed": "got it right with the safety demonstration! corporate but funny, reserved but not corny as a…",
+      "step3a_tokens": [
+        "got",
+        "it",
+        "right",
+        "with",
+        "the",
+        "safety",
+        "demonstration",
+        "corporate",
+        "but",
+        "funny",
+        "reserved",
+        "but",
+        "not",
+        "corny",
+        "as",
+        "a"
+      ],
+      "step3b_removed_stopwords": [
+        "it",
+        "with",
+        "the",
+        "but",
+        "but",
+        "as",
+        "a"
+      ],
+      "step3c_after_stopword_removal": [
+        "got",
+        "right",
+        "safety",
+        "demonstration",
+        "corporate",
+        "funny",
+        "reserved",
+        "not",
+        "corny"
+      ],
+      "step3d_lemmatized_tokens": [
+        "got",
+        "right",
+        "safety",
+        "demonstration",
+        "corporate",
+        "funny",
+        "reserv",
+        "not",
+        "corny"
+      ],
+      "step4_cleaned_text": "got right safety demonstration corporate funny reserv not corny",
+      "step5_tfidf": {
+        "vector_length": 11914,
+        "nonzero_features": 8,
+        "top_weighted_terms": [
+          {
+            "term": "got right",
+            "tfidf_weight": 0.4772
+          },
+          {
+            "term": "reserv",
+            "tfidf_weight": 0.4259
+          },
+          {
+            "term": "corporate",
+            "tfidf_weight": 0.4093
+          },
+          {
+            "term": "funny",
+            "tfidf_weight": 0.3897
+          },
+          {
+            "term": "safety",
+            "tfidf_weight": 0.3518
+          },
+          {
+            "term": "right",
+            "tfidf_weight": 0.2754
+          },
+          {
+            "term": "got",
+            "tfidf_weight": 0.2346
+          },
+          {
+            "term": "not",
+            "tfidf_weight": 0.1298
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "569296707982221312",
+      "label": "positive",
+      "airline": "Southwest",
+      "step1_raw": "@SouthwestAir Thanks for sending my kid to the #DestinationDragons concert Vegas @Imaginedragons So awesome! http://t.co/G9b6e0a2sZ",
+      "step2_lowercased_noise_removed": "thanks for sending my kid to the destinationdragons concert vegas so awesome!",
+      "step3a_tokens": [
+        "thanks",
+        "for",
+        "sending",
+        "my",
+        "kid",
+        "to",
+        "the",
+        "destinationdragons",
+        "concert",
+        "vegas",
+        "so",
+        "awesome"
+      ],
+      "step3b_removed_stopwords": [
+        "for",
+        "my",
+        "to",
+        "the",
+        "so"
+      ],
+      "step3c_after_stopword_removal": [
+        "thanks",
+        "sending",
+        "kid",
+        "destinationdragons",
+        "concert",
+        "vegas",
+        "awesome"
+      ],
+      "step3d_lemmatized_tokens": [
+        "thanks",
+        "send",
+        "kid",
+        "destinationdragon",
+        "concert",
+        "vegas",
+        "awesome"
+      ],
+      "step4_cleaned_text": "thanks send kid destinationdragon concert vegas awesome",
+      "step5_tfidf": {
+        "vector_length": 11914,
+        "nonzero_features": 8,
+        "top_weighted_terms": [
+          {
+            "term": "thanks send",
+            "tfidf_weight": 0.4876
+          },
+          {
+            "term": "concert",
+            "tfidf_weight": 0.4603
+          },
+          {
+            "term": "vegas",
+            "tfidf_weight": 0.3293
+          },
+          {
+            "term": "kid",
+            "tfidf_weight": 0.3257
+          },
+          {
+            "term": "destinationdragon",
+            "tfidf_weight": 0.3232
+          },
+          {
+            "term": "send",
+            "tfidf_weight": 0.3134
+          },
+          {
+            "term": "awesome",
+            "tfidf_weight": 0.3088
+          },
+          {
+            "term": "thanks",
+            "tfidf_weight": 0.1944
+          }
+        ]
+      }
+    }
+  ]
+}

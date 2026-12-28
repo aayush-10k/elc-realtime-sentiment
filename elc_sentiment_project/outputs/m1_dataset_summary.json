@@ -1,0 +1,221 @@
+{
+  "dataset_name": "Twitter US Airline Sentiment",
+  "source_url": "https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment",
+  "download_url": "https://raw.githubusercontent.com/satyajeetkrjha/kaggle-Twitter-US-Airline-Sentiment-/master/Tweets.csv",
+  "raw_file": "data/Tweets.csv",
+  "sha256": "ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e",
+  "modality": "Textual Data",
+  "problem_domain": "Real-time brand & customer-feedback social media monitoring",
+  "dataset_domain": "Social media brand & customer-feedback monitoring (aviation / airlines)",
+  "total_records_raw": 14640,
+  "clean_unique_records_in_splits": 14427,
+  "duplicate_id_count_raw": 155,
+  "duplicate_text_count_raw": 213,
+  "removed_duplicate_rows_for_splits": 213,
+  "column_count": 15,
+  "key_features": {
+    "tweet_id": "Unique identifier for the tweet (string to preserve 64-bit integer precision).",
+    "airline_sentiment": "Target sentiment label: negative, neutral, or positive.",
+    "airline_sentiment_confidence": "Crowdflower annotator agreement confidence score in [0, 1].",
+    "negativereason": "Fine-grained complaint category for negative tweets (e.g., Late Flight).",
+    "negativereason_confidence": "Annotator confidence for the assigned negative reason.",
+    "airline": "US airline mentioned in the tweet (6 airlines).",
+    "airline_sentiment_gold": "Gold-standard sentiment label used for annotator QA (mostly sparse).",
+    "name": "Twitter handle of the tweet author.",
+    "negativereason_gold": "Gold-standard negative reason (mostly sparse).",
+    "retweet_count": "Number of times the tweet was retweeted.",
+    "text": "Raw tweet text content (primary textual input feature).",
+    "tweet_coord": "Latitude/longitude coordinates when geotagged (mostly sparse).",
+    "tweet_created": "Original post timestamp used as event-time during stream replay.",
+    "tweet_location": "Free-text user profile location (partially missing/noisy).",
+    "user_timezone": "User-reported timezone (partially missing)."
+  },
+  "missing_values": {
+    "tweet_id": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "airline_sentiment": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "airline_sentiment_confidence": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "negativereason": {
+      "missing_count": 5462,
+      "missing_pct": 37.31
+    },
+    "negativereason_confidence": {
+      "missing_count": 4118,
+      "missing_pct": 28.13
+    },
+    "airline": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "airline_sentiment_gold": {
+      "missing_count": 14600,
+      "missing_pct": 99.73
+    },
+    "name": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "negativereason_gold": {
+      "missing_count": 14608,
+      "missing_pct": 99.78
+    },
+    "retweet_count": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "text": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "tweet_coord": {
+      "missing_count": 13621,
+      "missing_pct": 93.04
+    },
+    "tweet_created": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "tweet_location": {
+      "missing_count": 4733,
+      "missing_pct": 32.33
+    },
+    "user_timezone": {
+      "missing_count": 4820,
+      "missing_pct": 32.92
+    }
+  },
+  "class_distribution": {
+    "negative": {
+      "count": 9178,
+      "pct": 62.69
+    },
+    "neutral": {
+      "count": 3099,
+      "pct": 21.17
+    },
+    "positive": {
+      "count": 2363,
+      "pct": 16.14
+    }
+  },
+  "airline_breakdown": {
+    "United": {
+      "total": 3822,
+      "negative": 2633,
+      "neutral": 697,
+      "positive": 492,
+      "negative_pct": 68.89
+    },
+    "US Airways": {
+      "total": 2913,
+      "negative": 2263,
+      "neutral": 381,
+      "positive": 269,
+      "negative_pct": 77.69
+    },
+    "American": {
+      "total": 2759,
+      "negative": 1960,
+      "neutral": 463,
+      "positive": 336,
+      "negative_pct": 71.04
+    },
+    "Southwest": {
+      "total": 2420,
+      "negative": 1186,
+      "neutral": 664,
+      "positive": 570,
+      "negative_pct": 49.01
+    },
+    "Delta": {
+      "total": 2222,
+      "negative": 955,
+      "neutral": 723,
+      "positive": 544,
+      "negative_pct": 42.98
+    },
+    "Virgin America": {
+      "total": 504,
+      "negative": 181,
+      "neutral": 171,
+      "positive": 152,
+      "negative_pct": 35.91
+    }
+  },
+  "negative_reason_counts": {
+    "Customer Service Issue": {
+      "count": 2910,
+      "pct_of_negative": 31.71
+    },
+    "Late Flight": {
+      "count": 1665,
+      "pct_of_negative": 18.14
+    },
+    "Can't Tell": {
+      "count": 1190,
+      "pct_of_negative": 12.97
+    },
+    "Cancelled Flight": {
+      "count": 847,
+      "pct_of_negative": 9.23
+    },
+    "Lost Luggage": {
+      "count": 724,
+      "pct_of_negative": 7.89
+    },
+    "Bad Flight": {
+      "count": 580,
+      "pct_of_negative": 6.32
+    },
+    "Flight Booking Problems": {
+      "count": 529,
+      "pct_of_negative": 5.76
+    },
+    "Flight Attendant Complaints": {
+      "count": 481,
+      "pct_of_negative": 5.24
+    },
+    "longlines": {
+      "count": 178,
+      "pct_of_negative": 1.94
+    },
+    "Damaged Luggage": {
+      "count": 74,
+      "pct_of_negative": 0.81
+    }
+  },
+  "timestamp_range": {
+    "timestamps_are_real": true,
+    "valid_count": 14640,
+    "unparseable_count": 0,
+    "min_utc": "2015-02-17T07:36:05+00:00",
+    "max_utc": "2015-02-24T19:53:37+00:00",
+    "span_days": 7.51
+  },
+  "retweet_stats": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 0.08,
+    "p95": 1.0,
+    "max": 44,
+    "nonzero_count": 767,
+    "nonzero_pct": 5.24
+  },
+  "annotator_confidence_stats": {
+    "mean": 0.9002,
+    "median": 1.0,
+    "min": 0.335,
+    "max": 1.0,
+    "exact_1_0_count": 10445,
+    "exact_1_0_pct": 71.35
+  },
+  "note": "Module 1 EDA runs on the full raw dataset to capture real-world noise, missingness, and duplicates before the deduplicated train/val/test splits."
+}
