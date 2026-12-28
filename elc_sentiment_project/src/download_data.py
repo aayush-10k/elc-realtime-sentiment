@@ -61,19 +61,23 @@ def sha256_file(path: Path) -> str:
 def fetch_raw_dataset() -> Tuple[Path, Dict[str, object]]:
     """Download Twitter US Airline Sentiment CSV; fallback to TweetEval if needed."""
     ensure_dirs()
-    if RAW_DATA_PATH.exists() and RAW_DATA_PATH.stat().st_size > 100_000:
-        existing_url = "existing local file"
-        if METADATA_PATH.exists():
-            try:
-                existing_meta = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
-                existing_url = existing_meta.get("dataset", {}).get("download_url", existing_url)
-            except Exception:
-                pass
-        return RAW_DATA_PATH, {
-            **PRIMARY_DATASET_INFO,
-            "download_url": existing_url,
-            "timestamps_are_real": True,
-        }
+    for candidate, base_info, real_ts in (
+        (RAW_DATA_PATH, PRIMARY_DATASET_INFO, True),
+        (FALLBACK_DATA_PATH, FALLBACK_DATASET_INFO, False),
+    ):
+        if candidate.exists() and candidate.stat().st_size > 100_000:
+            existing_url = "existing local file"
+            if METADATA_PATH.exists():
+                try:
+                    existing_meta = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+                    existing_url = existing_meta.get("dataset", {}).get("download_url", existing_url)
+                except Exception:
+                    pass
+            return candidate, {
+                **base_info,
+                "download_url": existing_url,
+                "timestamps_are_real": real_ts,
+            }
 
     errors = []
     for url in PRIMARY_DOWNLOAD_URLS:
@@ -112,11 +116,11 @@ def fetch_raw_dataset() -> Tuple[Path, Dict[str, object]]:
                 batch = r.json().get("rows", [])
                 if not batch:
                     break
-                for item in batch:
+                for idx, item in enumerate(batch):
                     row = item["row"]
                     rows.append(
                         {
-                            "record_id": f"{split}_{offset + len(rows)}",
+                            "record_id": f"{split}_{offset + idx}",
                             "text": row["text"],
                             "label": label_map[int(row["label"])],
                             "tweet_created": "",
@@ -144,17 +148,17 @@ def fetch_raw_dataset() -> Tuple[Path, Dict[str, object]]:
 
 def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]:
     """Normalize raw CSV into a consistent schema used across Modules 1-6."""
-    df_raw = pd.read_csv(raw_path, encoding="utf-8")
+    df_raw = pd.read_csv(raw_path, encoding="utf-8", dtype={"tweet_id": str, "record_id": str})
     raw_row_count = int(len(df_raw))
     raw_columns = list(df_raw.columns)
 
     if "airline_sentiment" in df_raw.columns:
         df = pd.DataFrame(
             {
-                "record_id": df_raw["tweet_id"].astype(str),
-                "text": df_raw["text"].astype(str),
-                "label": df_raw["airline_sentiment"].astype(str).str.strip().str.lower(),
-                "event_time": df_raw["tweet_created"].astype(str),
+                "record_id": df_raw["tweet_id"].fillna("").astype(str),
+                "text": df_raw["text"].fillna("").astype(str),
+                "label": df_raw["airline_sentiment"].fillna("").astype(str).str.strip().str.lower(),
+                "event_time": df_raw["tweet_created"].fillna("").astype(str),
                 "airline": df_raw["airline"].fillna("unknown").astype(str),
                 "negativereason": df_raw["negativereason"].fillna("").astype(str),
                 "sentiment_confidence": pd.to_numeric(
@@ -169,13 +173,18 @@ def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]
         info = dict(PRIMARY_DATASET_INFO)
     elif {"text", "label"}.issubset(df_raw.columns):
         df = df_raw.copy()
+        df["text"] = df["text"].fillna("").astype(str)
         if "record_id" not in df.columns:
             df["record_id"] = [f"rec_{i}" for i in range(len(df))]
+        else:
+            df["record_id"] = df["record_id"].fillna("").astype(str)
         if "tweet_created" in df.columns and "event_time" not in df.columns:
             df["event_time"] = df["tweet_created"].fillna("").astype(str)
         elif "event_time" not in df.columns:
             df["event_time"] = ""
-        df["label"] = df["label"].astype(str).str.strip().str.lower()
+        else:
+            df["event_time"] = df["event_time"].fillna("").astype(str)
+        df["label"] = df["label"].fillna("").astype(str).str.strip().str.lower()
         for col, default in (
             ("airline", "general"),
             ("negativereason", ""),
@@ -216,7 +225,7 @@ def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]
 
     meta = {
         **info,
-        "raw_file": str(raw_path.relative_to(PROJECT_ROOT)),
+        "raw_file": raw_path.relative_to(PROJECT_ROOT).as_posix(),
         "raw_row_count": raw_row_count,
         "raw_columns": raw_columns,
         "dropped_invalid_rows": dropped_invalid,
@@ -250,8 +259,15 @@ def create_stratified_splits(df: pd.DataFrame) -> Dict[str, Dict[str, object]]:
     val_df = val_df.reset_index(drop=True)
     test_df = test_df.reset_index(drop=True)
 
-    # Disjointness assertion using positional row signatures
+    # Disjointness assertions across splits
     assert len(train_df) + len(val_df) + len(test_df) == len(df)
+    for name_a, df_a, name_b, df_b in (
+        ("train", train_df, "val", val_df),
+        ("train", train_df, "test", test_df),
+        ("val", val_df, "test", test_df),
+    ):
+        assert set(df_a["record_id"]).isdisjoint(df_b["record_id"]), f"Shared record_id: {name_a}/{name_b}"
+        assert set(df_a["text"]).isdisjoint(df_b["text"]), f"Shared text: {name_a}/{name_b}"
 
     train_df.to_csv(TRAIN_PATH, index=False, encoding="utf-8")
     val_df.to_csv(VAL_PATH, index=False, encoding="utf-8")
@@ -299,8 +315,8 @@ def generate_sample_image() -> Dict[str, object]:
     cv2.imwrite(str(SAMPLE_IMAGE_REF_PATH), clean)
     cv2.imwrite(str(SAMPLE_IMAGE_PATH), noisy_u8)
     return {
-        "file": str(SAMPLE_IMAGE_PATH.relative_to(PROJECT_ROOT)),
-        "reference_file": str(SAMPLE_IMAGE_REF_PATH.relative_to(PROJECT_ROOT)),
+        "file": SAMPLE_IMAGE_PATH.relative_to(PROJECT_ROOT).as_posix(),
+        "reference_file": SAMPLE_IMAGE_REF_PATH.relative_to(PROJECT_ROOT).as_posix(),
         "type": "Synthetic RGB benchmark image (256x256) with Gaussian + salt-and-pepper noise",
         "shape": [h, w, 3],
     }
@@ -345,7 +361,7 @@ def generate_sample_audio() -> Dict[str, object]:
         wf.writeframes(pcm16.tobytes())
 
     return {
-        "file": str(SAMPLE_AUDIO_PATH.relative_to(PROJECT_ROOT)),
+        "file": SAMPLE_AUDIO_PATH.relative_to(PROJECT_ROOT).as_posix(),
         "type": "Synthetic stereo harmonic benchmark WAV (leading/trailing silence + noise)",
         "sample_rate_hz": sr,
         "channels": 2,
@@ -391,7 +407,7 @@ def generate_sample_ecg() -> Dict[str, object]:
     )
     ecg_df.to_csv(SAMPLE_ECG_PATH, index=False, encoding="utf-8")
     return {
-        "file": str(SAMPLE_ECG_PATH.relative_to(PROJECT_ROOT)),
+        "file": SAMPLE_ECG_PATH.relative_to(PROJECT_ROOT).as_posix(),
         "type": "Synthetic PQRST ECG benchmark signal (~72 BPM) with 0.22 Hz drift, 50 Hz hum, and EMG noise",
         "sample_rate_hz": fs,
         "duration_s": duration_s,

@@ -5,7 +5,7 @@
     "official_source_url": "https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment",
     "modality": "Textual Data",
     "domain": "Social media brand & customer-feedback monitoring (aviation / airlines)",
-    "raw_file": "data\\Tweets.csv",
+    "raw_file": "data/Tweets.csv",
     "raw_row_count": 14640,
     "raw_columns": [
       "tweet_id",
@@ -64,8 +64,8 @@
   },
   "module2_samples": {
     "image": {
-      "file": "data\\samples\\sample_image.png",
-      "reference_file": "data\\samples\\sample_image_clean_ref.png",
+      "file": "data/samples/sample_image.png",
+      "reference_file": "data/samples/sample_image_clean_ref.png",
       "type": "Synthetic RGB benchmark image (256x256) with Gaussian + salt-and-pepper noise",
       "shape": [
         256,
@@ -74,14 +74,14 @@
       ]
     },
     "audio": {
-      "file": "data\\samples\\sample_audio.wav",
+      "file": "data/samples/sample_audio.wav",
       "type": "Synthetic stereo harmonic benchmark WAV (leading/trailing silence + noise)",
       "sample_rate_hz": 44100,
       "channels": 2,
       "duration_s": 3.0
     },
     "ecg": {
-      "file": "data\\samples\\sample_ecg.csv",
+      "file": "data/samples/sample_ecg.csv",
       "type": "Synthetic PQRST ECG benchmark signal (~72 BPM) with 0.22 Hz drift, 50 Hz hum, and EMG noise",
       "sample_rate_hz": 250,
       "duration_s": 10.0,

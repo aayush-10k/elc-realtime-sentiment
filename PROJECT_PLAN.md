@@ -158,6 +158,7 @@ f:\Work\ELC\5th SEM\
     │   │   └── test.csv                   # 15% stratified unseen test split
     │   └── samples\                       # Offline tiny samples for Module 2 (Image/Audio/ECG)
     │       ├── sample_image.png
+    │       ├── sample_image_clean_ref.png
     │       ├── sample_audio.wav
     │       └── sample_ecg.csv
     ├── models\
@@ -218,7 +219,7 @@ f:\Work\ELC\5th SEM\
   - [x] Create `elc_sentiment_project/` and subdirectories (`data/splits/`, `data/samples/`, `models/`, `outputs/`, `src/`).
   - [x] Write `src/__init__.py` and `src/config.py` (paths via `pathlib.Path(__file__).resolve().parent.parent`, `RANDOM_STATE = 42`, `LABEL_ORDER = ["negative", "neutral", "positive"]`, `TEST_SIZE = 0.15`, `VAL_SIZE = 0.15`, emergency keywords list, default alert threshold).
   - [x] Write `src/preprocessing.py` (single source of truth for text cleaning):
-    - Built-in English stopword set (~150–180 words, keeping negation clues optional — **document explicitly** whether negations like `"not"`, `"no"`, `"never"` are kept or stripped for modeling vs. EDA! Best practice: report full stopwords in M1 EDA, and keep negation words `"not"`, `"no"`, `"nor"`, `"never"`, `"n't"` in the model cleaner so `"not good"` doesn't collapse to `"good"`).
+    - Built-in English stopword set (~150–180 words, keeping negation clues optional — **document explicitly** whether negations like `"not"`, `"no"`, `"never"` are kept or stripped for modeling vs. EDA! Best practice: report full stopwords in M1 EDA, expand contractions such as `"n't"` → `" not"`, and keep negation words `"not"`, `"no"`, `"nor"`, `"never"` in the model cleaner so `"not good"` doesn't collapse to `"good"`).
     - Strip URLs (`http\S+`, `www\.\S+`), user mentions (`@\w+`), strip `#` symbol while keeping hashtag word, lowercase, clean punctuation/extra whitespace, tokenize, lightweight rule-based lemmatization (e.g., simple suffix rules preserving valid stems without mangling short words).
     - Provide two helpers: `extract_stopwords(text)` (for M1 EDA) and `clean_text(text)` (for M2/M3/M4/M5/M6 — keeping negations!).
   - [x] Write `src/download_data.py`:

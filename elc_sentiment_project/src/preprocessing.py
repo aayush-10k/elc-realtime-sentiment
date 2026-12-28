@@ -18,9 +18,11 @@ DIGIT_RE = re.compile(r"\b\d+\b")
 NON_ASCII_RE = re.compile(r"[^\x00-\x7F]")
 ALPHA_TOKEN_RE = re.compile(r"[a-z']+")
 MULTI_SPACE_RE = re.compile(r"\s+")
+APOSTROPHE_RE = re.compile(r"[\u2018\u2019\u02bc\u2032]")
 
 # Common English contraction expansions (applied before stripping punctuation)
 CONTRACTIONS: Dict[str, str] = {
+    "ain't": "is not",
     "can't": "can not",
     "won't": "will not",
     "shan't": "shall not",
@@ -87,6 +89,10 @@ IRREGULAR_LEMMAS: Dict[str, str] = {
     "delayed": "delay",
     "delays": "delay",
     "delaying": "delay",
+    "added": "add",
+    "adding": "add",
+    "adds": "add",
+    "coming": "come",
     "bags": "bag",
     "tried": "try",
     "trying": "try",
@@ -137,9 +143,21 @@ PROTECTED_WORDS = frozenset(
 
 
 def _expand_contractions(text: str) -> str:
+    text = APOSTROPHE_RE.sub("'", text)
     for pattern, replacement in CONTRACTIONS.items():
         text = text.replace(pattern, replacement)
     return text
+
+
+def _should_restore_e(base: str, endings: tuple[str, ...]) -> bool:
+    if not base.endswith(endings):
+        return False
+    # Vowel-digraph stems like eat/seat/treat/break/speak/soak/avoid do not take silent 'e'
+    if base.endswith(("eat", "oat", "eak", "oak", "oid")) and not base.endswith(
+        ("creat", "permeat", "delineat", "nauseat", "ideat")
+    ):
+        return False
+    return True
 
 
 def lemmatize_token(token: str) -> str:
@@ -156,20 +174,20 @@ def lemmatize_token(token: str) -> str:
     # Present participle -ing (e.g., waiting -> wait, booking -> book)
     if len(token) > 5 and token.endswith("ing"):
         base = token[:-3]
-        if len(base) >= 3 and base[-1] == base[-2] and base[-1] not in "lsz":
+        if len(base) >= 3 and base[-1] == base[-2] and base[-1] not in "aeiouflsz":
             return base[:-1]
-        if base.endswith(("at", "iz", "iv", "ak", "av", "ov", "ur", "id", "ic")):
+        if _should_restore_e(base, ("at", "iz", "iv", "ak", "av", "ov", "ur", "id", "ic")):
             return base + "e"
         return base
 
     # Past tense -ed (e.g., booked -> book, upgraded -> upgrade)
     if len(token) > 4 and token.endswith("ed"):
         base = token[:-2]
-        if len(base) >= 3 and base[-1] == base[-2] and base[-1] not in "lsz":
+        if len(base) >= 3 and base[-1] == base[-2] and base[-1] not in "aeiouflsz":
             return base[:-1]
         if base.endswith("i") and len(base) > 2:
             return base[:-1] + "y"
-        if base.endswith(("at", "iz", "iv", "ov", "ur", "ag", "ac", "ud")):
+        if _should_restore_e(base, ("at", "iz", "iv", "ov", "ur", "ag", "ac", "ud")):
             return base + "e"
         return base
 
@@ -273,5 +291,5 @@ def preprocess_steps(text: str) -> Dict[str, object]:
         "stopwords_removed": no_stopwords,
         "lemmatized": final_tokens,
         "cleaned_text": " ".join(final_tokens),
-        "removed_stopwords": [tok for tok in tokens if tok in STOPWORDS],
+        "removed_stopwords": [tok for tok in tokens if tok in MODEL_STOPWORDS],
     }
