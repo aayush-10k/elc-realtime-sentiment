@@ -1,0 +1,96 @@
+{
+  "module": "Module 5 — Deployment & Real-Time Inference Benchmark",
+  "benchmarked_at_utc": "2026-12-29T04:23:37.332592+00:00",
+  "environment": {
+    "python_version": "3.12.16",
+    "sklearn_version": "1.10.0",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39"
+  },
+  "model_path": "models/sentiment_pipeline.joblib",
+  "feature_count": 11914,
+  "cold_start_load_ms": 1165.76,
+  "warmup_calls": 50,
+  "single_record_benchmark": {
+    "records_benchmarked": 500,
+    "wall_time_s": 0.6451,
+    "throughput_posts_per_sec": 775.1,
+    "clean_text_ms": {
+      "min": 0.0184,
+      "mean": 0.0588,
+      "p50": 0.0572,
+      "p95": 0.1073,
+      "p99": 0.1388,
+      "max": 0.2743
+    },
+    "predict_proba_ms": {
+      "min": 1.0746,
+      "mean": 1.2283,
+      "p50": 1.1669,
+      "p95": 1.496,
+      "p99": 2.2116,
+      "max": 4.4899
+    },
+    "total_ms": {
+      "min": 1.0969,
+      "mean": 1.2871,
+      "p50": 1.2272,
+      "p95": 1.5524,
+      "p99": 2.2647,
+      "max": 4.7364
+    },
+    "clean_time_share_pct": 4.57,
+    "model_time_share_pct": 95.43
+  },
+  "micro_batch_benchmark": [
+    {
+      "batch_size": 1,
+      "repeats": 200,
+      "mean_batch_ms": 1.2438,
+      "p95_batch_ms": 1.403,
+      "mean_per_record_ms": 1.2438,
+      "throughput_posts_per_sec": 804.0
+    },
+    {
+      "batch_size": 16,
+      "repeats": 60,
+      "mean_batch_ms": 2.3843,
+      "p95_batch_ms": 2.6544,
+      "mean_per_record_ms": 0.149,
+      "throughput_posts_per_sec": 6710.6
+    },
+    {
+      "batch_size": 64,
+      "repeats": 30,
+      "mean_batch_ms": 5.5211,
+      "p95_batch_ms": 6.2146,
+      "mean_per_record_ms": 0.0863,
+      "throughput_posts_per_sec": 11591.9
+    },
+    {
+      "batch_size": 256,
+      "repeats": 15,
+      "mean_batch_ms": 17.1187,
+      "p95_batch_ms": 18.8533,
+      "mean_per_record_ms": 0.0669,
+      "throughput_posts_per_sec": 14954.4
+    }
+  ],
+  "data_flow_pipeline": [
+    "1. Ingestion: User text input (Tab 1) or event-time replay from data/splits/test.csv sorted by tweet_created (Tab 2).",
+    "2. Filtering & Cleaning: src.preprocessing.clean_text() strips URLs, @mentions, punctuation, and non-negation stopwords, expands contractions (incl. curly apostrophes), and applies rule-based lemmatization.",
+    "3. Transformation: Serialized TfidfVectorizer transforms cleaned text into a sparse 11,914-feature unigram/bigram vector.",
+    "4. Classification: Serialized LogisticRegression computes calibrated probabilities for negative, neutral, and positive classes.",
+    "5. Windowed Aggregation & Alerting: Sliding window over the last N posts tracks rolling negative sentiment rate and checks urgent keywords; triggers spike/emergency banners.",
+    "6. Visualization: Streamlit UI renders sentiment badges, probability bars, latency trace (ms), throughput (posts/sec), event-time vs processing-time feed, and Module 1/4/6 insights."
+  ],
+  "module5_note_line_count": 7,
+  "module5_note_lines": [
+    "Deployed as a Streamlit web app and live dashboard (app.py) with @st.cache_resource, cold-start model loading takes 1165.8 ms once per server process.",
+    "Over 500 unseen test tweets (after 50 warm-up calls), single-record end-to-end latency averages 1.287 ms (p50=1.227 ms, p95=1.552 ms, p99=2.265 ms).",
+    "Steady-state streaming throughput reaches 775 posts/sec per single tweet and scales to 14,954 posts/sec at batch size 256 via vectorized TF-IDF.",
+    "Pure-Python text cleaning accounts for 4.6% of per-tweet latency, keeping end-to-end processing well below interactive human perception thresholds.",
+    "Model predictions are deterministic and stable in real time, with calibrated probabilities driving confidence bars, sliding-window negative-% charts, and alert banners.",
+    "Measured lag during live simulation comes intentionally from the UI sleep pacing and Streamlit's full-script rerun cycle rather than model inference itself.",
+    "Key deployment challenges include matching sklearn/Python versions for joblib loading, handling empty/emoji-only inputs gracefully, and migrating to FastAPI + Kafka for multi-user scale."
+  ]
+}

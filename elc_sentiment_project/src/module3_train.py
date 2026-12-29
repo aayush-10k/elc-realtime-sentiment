@@ -166,7 +166,9 @@ def _make_logreg(c_val: float, class_weight: str | None) -> tuple[Dict[str, Any]
     return params, LogisticRegression(**params)
 
 
-def _build_module3_note(best_entry: Dict[str, Any], vocab_size: int) -> List[str]:
+def _build_module3_note(
+    best_entry: Dict[str, Any], vocab_size: int, train_rows: int, val_rows: int
+) -> List[str]:
     """Draft a strictly 7-line Module 3 note citing exact measured metrics."""
     hp = best_entry["hyperparams"]
     cw = hp.get("class_weight")
@@ -177,8 +179,8 @@ def _build_module3_note(best_entry: Dict[str, Any], vocab_size: int) -> List[str
         "Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct.",
         "TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams.",
         f"We trained a lightweight Logistic Regression classifier ({reg_label}, class_weight={cw_label}) alongside LinearSVC and Decision Tree benchmarks.",
-        f"Selected via an equal accuracy/macro-F1 validation criterion, the model trained in {best_entry['train_time_s']:.3f}s on 10,098 tweets with calibrated probabilities.",
-        f"On the 2,164-tweet validation split, it achieved {best_entry['val_accuracy'] * 100:.2f}% accuracy, {best_entry['val_macro_f1'] * 100:.2f}% macro-F1, and {best_entry['val_log_loss']:.4f} log-loss.",
+        f"Selected via an equal accuracy/macro-F1 validation criterion, the model trained in {best_entry['train_time_s']:.3f}s on {train_rows:,} tweets with calibrated probabilities.",
+        f"On the {val_rows:,}-tweet validation split, it achieved {best_entry['val_accuracy'] * 100:.2f}% accuracy, {best_entry['val_macro_f1'] * 100:.2f}% macro-F1, and {best_entry['val_log_loss']:.4f} log-loss.",
         "Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4.",
     ]
 
@@ -259,7 +261,7 @@ def main() -> None:
 
     top_ngrams = _extract_top_ngrams(final_pipe, top_k=10)
     vocab_size = int(len(final_pipe.named_steps["tfidf"].vocabulary_))
-    note_lines = _build_module3_note(best_entry, vocab_size)
+    note_lines = _build_module3_note(best_entry, vocab_size, len(train_df), len(val_df))
 
     # Save pickle-safe pipeline
     joblib.dump(final_pipe, MODEL_PATH, compress=3)

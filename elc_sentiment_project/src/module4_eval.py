@@ -260,21 +260,31 @@ def _explain_prediction(
 
     # Error diagnosis heuristics grounded in the actual TF-IDF + LogisticRegression behavior
     lower = raw_text.lower()
+    has_emoticon = any(em in raw_text for em in (":(", ":-(", ":)", ":-)", ";)", ":D", ":/", ":'("))
+    has_emoji = any(ord(ch) > 0x2000 for ch in raw_text)
+    dropped_cue = ""
+    if has_emoji and has_emoticon:
+        dropped_cue = " (emoji/emoticon stripped)"
+    elif has_emoji:
+        dropped_cue = " (emoji stripped)"
+    elif has_emoticon:
+        dropped_cue = " (emoticon stripped)"
+
     if not toks:
-        return "Misclassified: cleaned text is empty (only mention/URL/punctuation)"
+        return f"Misclassified: cleaned text is empty (only mention/URL/punctuation){dropped_cue}"
     if any(cue in lower for cue in ("thanks for nothing", "great job", "love waiting", "sure love", "yeah right", "awesome delay")):
-        return "Misclassified: likely sarcasm / ironic positive phrasing"
+        return f"Misclassified: likely sarcasm / ironic positive phrasing{dropped_cue}"
     if margin < 0.15:
-        return f"Misclassified: borderline {actual} vs {pred} (margin {margin:.2f})"
+        return f"Misclassified: borderline {actual} vs {pred} (margin {margin:.2f}){dropped_cue}"
     if len(toks) <= 5:
-        return f"Misclassified: very short tweet ({len(toks)} cleaned tokens) lacks context"
+        return f"Misclassified: very short tweet ({len(toks)} cleaned tokens) lacks context{dropped_cue}"
     if any(tok in NEGATION_WORDS for tok in toks):
-        return f"Misclassified: negation wording with mixed {actual}/{pred} cues"
+        return f"Misclassified: negation wording with mixed {actual}/{pred} cues{dropped_cue}"
     if {actual, pred} == {"neutral", "negative"}:
-        return "Misclassified: neutral/negative boundary ambiguity (e.g., complaint phrased as question)"
+        return f"Misclassified: neutral/negative boundary ambiguity (e.g., complaint phrased as question){dropped_cue}"
     if {actual, pred} == {"neutral", "positive"}:
-        return "Misclassified: subtle polite/positive wording overlapped with neutral"
-    return f"Misclassified: {actual} confused with {pred} (conf {top_conf:.2f})"
+        return f"Misclassified: subtle polite/positive wording overlapped with neutral{dropped_cue}"
+    return f"Misclassified: {actual} confused with {pred} (conf {top_conf:.2f}){dropped_cue}"
 
 
 def _build_unseen_slice(
@@ -603,8 +613,9 @@ def main() -> None:
             "correct_rows": int(slice_df["is_correct"].sum()),
             "error_rows": int((~slice_df["is_correct"]).sum()),
             "note": (
-                "Diagnostic slice deliberately mixes 15 correct and 5 misclassified unseen "
-                "tweets; full generalization metrics come from all 2,165 test.csv tweets."
+                f"Diagnostic slice deliberately mixes {int(slice_df['is_correct'].sum())} correct and "
+                f"{int((~slice_df['is_correct']).sum())} misclassified unseen tweets; full generalization "
+                f"metrics come from all {len(test_df):,} test.csv tweets."
             ),
         },
     }

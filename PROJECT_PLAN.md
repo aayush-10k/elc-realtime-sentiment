@@ -12,13 +12,13 @@
 ## 1. Current Status Snapshot
 
 - **Last Updated:** 2026-12-29
-- **Overall Completion:** **62.5% implemented (5 of 8 build phases done — Phases 0–5 complete)**
+- **Overall Completion:** **75.0% implemented (6 of 8 build phases done — Phases 0–6 complete)**
 - **Workspace Root:** `f:\Work\ELC\5th SEM`
 - **Existing Files in Workspace:**
   - `Assessment Module ELC.pdf` (9 pages — assignment specification; **keep untouched**)
   - `PROJECT_PLAN.md` (this file)
-  - `elc_sentiment_project\` (`data/`, `src/` Phase 1–5 files, `models/`, and `outputs/m1_*`–`m4_*` generated)
-- **Next Phase:** **Phase 6 — Module 5 (Deployment, Benchmarking & Real-Time Dashboard)** (`src/benchmark_inference.py`, `app.py`)
+  - `elc_sentiment_project\` (`data/`, `src/` Phase 1–6 files, `models/`, `app.py`, and `outputs/m1_*`–`m5_*` generated)
+- **Next Phase:** **Phase 7 — Module 6 (AI Exploration Experiments)** (`src/module6_experiments.py`)
 
 ### Phase Progress Tracker
 
@@ -30,7 +30,7 @@
 | **3** | Module 2 — Preprocessing (All 4 Modalities) | Module 2 (Tasks 1–4) | `[x] DONE` | 100% | `src/module2_all_modalities.py`, `outputs/m2_{text_demo,summary}.json`, `outputs/m2_{image,audio,ecg}_preprocessing.png` |
 | **4** | Module 3 — Feature Extraction & Model Training | Module 3 (Option A: ML) | `[x] DONE` | 100% | `src/module3_train.py`, `models/{sentiment_pipeline.joblib,model_metadata.json}`, `outputs/m3_model_comparison.json` |
 | **5** | Module 4 — Evaluation & Performance Analysis | Module 4 (Tasks 1–3) | `[x] DONE` | 100% | `src/module4_eval.py`, `outputs/m4_{metrics.json,confusion_matrix.png,learning_curve.png,unseen_samples.csv}` |
-| **6** | Module 5 — Deployment & Real-Time Dashboard | Module 5 (Tasks 1–4) + p.1 Concepts | `[ ] NOT STARTED` | 0% | — |
+| **6** | Module 5 — Deployment & Real-Time Dashboard | Module 5 (Tasks 1–4) + p.1 Concepts | `[x] DONE` | 100% | `src/benchmark_inference.py`, `app.py`, `outputs/m5_latency_benchmark.json` |
 | **7** | Module 6 — AI Exploration Experiments | Module 6 (Tasks 1–3) | `[ ] NOT STARTED` | 0% | — |
 | **8** | Final Report, Runner, README & Verification | Full Submission | `[ ] NOT STARTED` | 0% | — |
 
@@ -352,12 +352,12 @@ f:\Work\ELC\5th SEM\
 **Goal:** Fulfill all 4 tasks of Module 5 (PDF p. 8) plus real-time engineering concepts from PDF p. 1.
 
 - **Tasks:**
-  - [ ] Write `src/benchmark_inference.py` (headless, reproducible latency & throughput test using `time.perf_counter()`):
+  - [x] Write `src/benchmark_inference.py` (headless, reproducible latency & throughput test using `time.perf_counter()`):
     - Warm-up pass (50 calls) so cold-start overhead is separated from steady-state.
     - Single-record latency over 500 unseen tweets from `test.csv`: report `min`, `mean`, `p50`, `p95`, `p99`, `max` (ms) + breakdown (`clean_text_ms` vs `predict_proba_ms`) and steady-state `throughput` (posts/sec).
     - Micro-batch latency (batch sizes `1`, `16`, `64`, `256`) to show batch vs. streaming latency trade-off.
     - Save → `outputs/m5_latency_benchmark.json`.
-  - [ ] Write `app.py` — clean, modern, responsive **Streamlit** real-time sentiment analyzer & monitoring dashboard:
+  - [x] Write `app.py` — clean, modern, responsive **Streamlit** real-time sentiment analyzer & monitoring dashboard:
     - Load `models/sentiment_pipeline.joblib` + `model_metadata.json` via `@st.cache_resource` (loaded once, zero reload delay per request).
     - Sidebar: model summary card (dataset, accuracy, macro-F1, pipeline info), emergency keywords & alert threshold slider (default: `≥ 70%` negative in last `N` window), sliding window size slider (`10`–`50` posts), stream speed slider (`0.05`–`1.0 s/post`).
     - **Tab 1 — Live Text Analyzer:**
@@ -372,7 +372,7 @@ f:\Work\ELC\5th SEM\
       - Live feed table showing last 15 processed posts with `event_time`, `processing_time`, `text`, `predicted`, `confidence`, `latency_ms`, and `alert_flag`.
     - **Tab 3 — Model Insights & Module Reports (lightweight bonus):**
       - Displays key pre-generated plots from `outputs/` (`m1_class_dist.png`, `m4_confusion_matrix.png`, `m4_learning_curve.png`, `m6_perturbation_shifts.png`) and benchmark summary JSON so a teacher can inspect everything from one browser window!
-  - [ ] Draft data-flow explanation (`User/Stream → Ingestion → clean_text Filtering → TfidfVectorizer → LogisticRegression → Windowed Aggregator & Alert Engine → Streamlit UI`) + **6–8 line Module 5 deployment analysis** (speed, lag/delay, stability, deployment challenges such as cold-start model load, Streamlit rerun overhead vs. FastAPI/Kafka at scale) for Phase 8 `REPORT.md`.
+  - [x] Draft data-flow explanation (`User/Stream → Ingestion → clean_text Filtering → TfidfVectorizer → LogisticRegression → Windowed Aggregator & Alert Engine → Streamlit UI`) + **6–8 line Module 5 deployment analysis** (speed, lag/delay, stability, deployment challenges such as cold-start model load, Streamlit rerun overhead vs. FastAPI/Kafka at scale) for Phase 8 `REPORT.md`.
 - **Exit Criteria:**
   - `src/benchmark_inference.py` exits `0` and produces realistic sub-5 ms single-tweet steady-state latency.
   - `streamlit run app.py --server.headless true --server.port 8501` boots cleanly with zero Python tracebacks; HTTP GET `http://127.0.0.1:8501/_stcore/health` returns `200 ok` (started and probed inside the same command in the sandbox, then cleanly terminated).
@@ -479,3 +479,5 @@ When the user says **"start building"** (or asks to build a specific phase):
 | 2026-12-29 | 2 | Implemented `src/module1_eda.py` running 100% offline on full raw `Tweets.csv` (14,640 records, 15 columns; fallback CSV supported). Generated `outputs/m1_{dataset,eda}_summary.json` and 4 colorblind-friendly 200 DPI charts (`m1_class_dist.png`, `m1_word_freq.png`, `m1_stopwords.png`, `m1_length_dist.png`). Refined US Airways bar label threshold (8%), donut small-slice label clutter, boxplot annotation placement, `negation_stopwords_preserved_total` vs `preserved_negation_tokens_total` docs, fixed lemmatizer collisions (`noted`/`noting`→`note`, `willing`/`canned`/`boeing`/`spring`, `hope`/`care`/`face`/`hire`, `themed`→`theme`), and fixed pandas 3/4 `fillna("")` on all-NaN `float64` columns in `download_data.py` & `module1_eda.py`. | Exit code `0` with `-W error` (Python 3.12 `.venv`); all 6 outputs regenerated and visually inspected; `download_data.py` offline pipeline (normalize, NaN/all-NaN handling, disjoint splits, image/audio/ECG generation, cached fallback) passed with `-W error`. |
 | 2026-12-29 | 3 | Implemented `src/module2_all_modalities.py` running 100% offline on `train.csv` + `data/samples/`. Text: 5 real tweets step-by-step + corpus TF-IDF `[10098, 11914]` (sparsity `99.9026%`). Image: resize/norm `128×128`, grayscale, Gaussian (`28.34 dB`) & Median (`32.09 dB`, var reduction `85.31%`), flip+rot+brightness augmentations. Audio: 44.1 kHz stereo → 16 kHz mono, bandpass `100–2500 Hz` applied before trim/slice (eliminated boundary transient), trimmed `-27.47%`, SNR `24.4→29.85 dB`, Mel `[64, 63]` & MFCC `[13, 63]`. ECG: `0.5–40 Hz` bandpass + `50 Hz` notch (DC-removed AC SNR `-2.11→13.31 dB`, `+15.42 dB`), z-score (`μ=0.0, σ=1.0`), moving avg (`k=3`, z-scale `13.39→13.58 dB`, `+0.19 dB`), windows `[9, 500]`. Also fixed read-only `RangeIndex` `ValueError` in `rng.permutation` + added full-class fallback in `module1_eda.py` & `module2_all_modalities.py`. | Exit code `0` with `-W error` (`librosa 1.0.1`, `opencv-python-headless 5.1.0`, `scipy 1.18.1`); all 5 outputs verified & visually inspected; read-only/tiny-data tests, strict JSON/PIL checks, and `py_compile` passed on all 6 `src/*.py` files. |
 | 2026-12-29 | 4 | Implemented `src/module3_train.py` with cross-version `LogisticRegression` helper (`alpha=1/C` on sklearn 1.10+, `C` on older versions like 1.5.1). Compared 3 LogisticRegression configs + `LinearSVC` & `DecisionTreeClassifier` references on `val.csv` (`test.csv` untouched). Selected `logreg_c2_default` (`alpha=0.5`, `class_weight=None`): `val_acc=0.7902`, `macro_f1=0.7105`, `weighted_f1=0.7792`, `log_loss=0.5292`, `11,914` TF-IDF features. Saved pickle-safe `models/sentiment_pipeline.joblib` (397 KB, zero custom callables), `models/model_metadata.json`, and `outputs/m3_model_comparison.json` (incl. 7-line Module 3 note). | Exit code `0` with `-W error` (`sklearn 1.10.0`, Python 3.12); fresh-process load from `/tmp` without importing `module3_train` passed `predict_proba` checks on positive, negative, neutral, negation, curly-apostrophe, emoji-only, and empty inputs. |
+| 2026-12-29 | 5 | Implemented `src/module4_eval.py` evaluating `sentiment_pipeline.joblib` on `train`/`val`/`test` (`test.csv`: 2,165 unseen tweets), 5-fold stratified learning curves (8 fractions, accuracy + log-loss), automated fit diagnosis (`mild_overfitting`), and 20-tweet diagnostic slice (`15` correct, `5` errors). Test accuracy `0.7917`, macro-F1 `0.7145`, log-loss `0.5245`, val-test gap `-0.0015`, top confusion `neutral→negative` (`196/451`, `43.46%`). | Exit code `0` with `-W error`; all 4 outputs (`m4_{metrics.json,confusion_matrix.png,learning_curve.png,unseen_samples.csv}`) verified mathematically and visually inspected (zero clipping/overlap). |
+| 2026-12-29 | 6 | Implemented `src/benchmark_inference.py` (50 warm-up, 500 single-record, micro-batch `1/16/64/256`) and `app.py` (Streamlit 3-tab real-time dashboard with `@st.cache_resource`, event-time `test.csv` replay, word-boundary emergency keywords, sliding-window spike alerts, Altair live charts, latency trace, and report gallery). Cold-start load `1,165.76 ms`; single-record mean `1.287 ms` (`p95=1.552 ms`, `775.1 posts/sec`); batch-256 `14,954.4 posts/sec`. Fixed window-slider chart sync, Markdown/LaTeX escaping + `st.code`, 1-point `mark_line(point=True)`, dynamic feature/row counts (`module3_train.py`, `module4_eval.py`, `benchmark_inference.py`), actual batch-chunk sizing, and stripped emoji/emoticon notes in `m4_unseen_samples.csv`. | `benchmark_inference.py` exit `0` with `-W error`; `py_compile`, helper tests, dynamic count checks, and Streamlit `AppTest` (`window_size` sync `0.00 pt diff`, escaping, edge cases, reset) passed; headless `/_stcore/health` returned `200 ok`. |
