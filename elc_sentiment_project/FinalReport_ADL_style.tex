@@ -1,0 +1,721 @@
+% Clean academic report formatted strictly after ADL_project_2.pdf.
+% Generated programmatically from live project JSON/CSV artifacts.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[left=0.72in,right=0.72in,top=0.68in,bottom=0.70in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tocloft}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Match ADL_project_2.pdf caption styling: bold label, compact spacing
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=5pt}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=5pt}
+
+% Match ADL_project_2.pdf Front Matter headings with thin horizontal rule underneath
+\renewcommand{\contentsname}{Index}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+
+\renewcommand{\cfttoctitlefont}{\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{3pt}\hrule height 0.6pt\vspace{5pt}}
+\renewcommand{\cftloftitlefont}{\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\par\vspace{3pt}\hrule height 0.6pt\vspace{5pt}}
+\renewcommand{\cftlottitlefont}{\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\par\vspace{3pt}\hrule height 0.6pt\vspace{5pt}}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{3pt}
+\setlength{\cftbeforeloftitleskip}{14pt}
+\setlength{\cftafterloftitleskip}{3pt}
+\setlength{\cftbeforelottitleskip}{14pt}
+\setlength{\cftafterlottitleskip}{3pt}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforefigskip}{2pt}
+\setlength{\cftbeforetabskip}{2pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftfignumwidth}{2.0em}
+\setlength{\cfttabnumwidth}{2.0em}
+
+% Section heading rule matching ADL_project_2.pdf style
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.9ex \@plus .2ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.3ex \@plus -0.3ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+
+% Compact vertical rhythm
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt,partopsep=0pt}
+\renewcommand{\arraystretch}{1.10}
+\emergencystretch=2.5em
+
+% Subtle pastel fills used solely in Figure 1 pipeline diagram (matching reference)
+\definecolor{pblue}{RGB}{232,240,250}
+\definecolor{pteal}{RGB}{228,244,240}
+\definecolor{pamber}{RGB}{252,243,225}
+\definecolor{plav}{RGB}{240,236,248}
+\definecolor{prose}{RGB}{250,234,234}
+\definecolor{pgray}{RGB}{238,241,244}
+\definecolor{pborder}{RGB}{95,112,130}
+
+\begin{document}
+
+% ============================================================
+% COVER PAGE (Unnumbered — matches attached reference design)
+% ============================================================
+\pagenumbering{gobble}
+\pagestyle{empty}
+
+\vspace*{1.5cm}
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\bfseries ELC -- REAL-TIME DATA ANALYSIS: PROJECT REPORT}\\[18pt]
+{\fontsize{12.5}{16.5}\selectfont\bfseries
+Real-Time Social Media Sentiment Analyzer\\[2pt]
+Across Multimodal Preprocessing, Calibrated Classification,\\[2pt]
+and Live Streaming Alerting (Modules 1--6)
+}\\[22pt]
+\rule{0.84\textwidth}{0.75pt}\\[52pt]
+
+\includegraphics[width=3.8cm]{report_assets/thapar_logo.png}\\[58pt]
+
+{\normalsize\itshape Submitted by:}\\[14pt]
+{\normalsize
+\begin{tabular}{@{} l @{\hspace{1.1em}} l @{}}
+\textbf{Aayushmaan Singh Meyan} & (Roll No: 1024240142) \\[5pt]
+\textbf{Divyansh Jasrotia} & (Roll No: 1024240008) \\[5pt]
+\textbf{Prakhar Saxena} & (Roll No: 1024240019)
+\end{tabular}
+}\\[10pt]
+{\small Branch: Artificial Intelligence and Machine Learning}
+
+\vfill
+
+{\small
+\textbf{Department of Computer Science and Engineering}\\[2pt]
+Thapar Institute of Engineering \& Technology (Deemed to be University)\\[2pt]
+Patiala, Punjab - 147004\\[5pt]
+December 2026
+}
+\vspace*{0.9cm}
+\end{center}
+
+\newpage
+
+% ============================================================
+% FRONT MATTER (Unnumbered Index / LoF / LoT — matches ADL_project_2.pdf)
+% ============================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{plain}
+
+% ============================================================
+% SECTION 1: METHODOLOGY
+% ============================================================
+\section{Methodology}
+\vspace{-3pt}\hrule height 0.5pt\vspace{6pt}
+
+In this project, we designed, evaluated, and deployed a real-time social media sentiment analyzer grounded in the Twitter US Airline Sentiment corpus (14,640 raw posts; 14,427 unique posts after deduplication) [1]. Whereas offline batch sentiment jobs process historical archives asynchronously, real-time monitoring classifies arriving posts sequentially under strict latency budgets and tracks rolling brand health across a sliding event-time window. Because social media platforms ingest heterogeneous media streams, Module~2 additionally demonstrates deterministic offline preprocessing across four modalities---textual, image, audio, and ECG physiological signals---using verifiable local benchmark samples with reference PSNR and SNR measurements. For live deployment, a compact sublinear TF--IDF unigram/bigram vectorizer paired with an $L_2$-regularized multinomial Logistic Regression classifier [2, 3] provides calibrated three-class probabilities (\textit{negative}, \textit{neutral}, \textit{positive}) suitable for millisecond CPU inference, confidence bars, negative-spike alerting, and urgent-keyword flagging inside an interactive Streamlit dashboard [6].
+
+\subsection{End-to-End Pipeline Diagram of Real-Time Sentiment Analyzer}
+
+Figure~1 illustrates the six-stage end-to-end processing pipeline spanning post ingestion, negation-preserving text normalization, sparse TF--IDF vectorization, calibrated linear classification, sliding-window aggregation with rule-based alerting, and real-time visualization.
+
+\begin{figure}[H]
+\centering
+{\small\textbf{End-to-End Real-Time Social Media Sentiment Analysis Pipeline}}\\[5pt]
+\begin{tikzpicture}[
+  node distance=0.22cm,
+  box/.style={
+    draw=pborder, line width=0.65pt, rounded corners=3pt,
+    minimum height=1.82cm, text width=2.28cm,
+    align=center, inner sep=3pt, font=\scriptsize
+  },
+  arr/.style={-{Stealth[length=4.5pt,width=4pt]}, draw=pborder, line width=0.8pt}
+]
+\node[box, fill=pblue] (b1) {\textbf{1. Ingestion}\\[3pt]
+  User input (Tab~1)\\
+  or \texttt{test.csv} replay\\
+  sorted by \texttt{event\_time}\\
+  (2,165 unseen posts)};
+
+\node[box, fill=pteal, right=of b1] (b2) {\textbf{2. Filtering}\\[3pt]
+  \texttt{clean\_text()}\\
+  Strip URLs, @, \#\\
+  Expand contractions\\
+  Keep negations};
+
+\node[box, fill=pamber, right=of b2] (b3) {\textbf{3. Transform}\\[3pt]
+  \texttt{TfidfVectorizer}\\
+  Unigrams + bigrams\\
+  \texttt{min\_df=2}, sublinear\\
+  11,904 sparse terms};
+
+\node[box, fill=plav, right=of b3] (b4) {\textbf{4. Classify}\\[3pt]
+  \texttt{LogisticRegression}\\
+  $L_2$ ($\alpha=0.5$, $C=2$)\\
+  Calibrated $p_c$ probs\\
+  1.31~ms mean/post};
+
+\node[box, fill=prose, right=of b4] (b5) {\textbf{5. Window/Alert}\\[3pt]
+  Sliding $N=20$ posts\\
+  \texttt{SpikeAlert}: $\ge$70\% neg\\
+  \texttt{EmergencyFlag}:\\
+  14 urgent keywords};
+
+\node[box, fill=pgray, right=of b5] (b6) {\textbf{6. Visualize}\\[3pt]
+  Streamlit (3 tabs)\\
+  Badges \& prob bars\\
+  Latency / throughput\\
+  M1/M4/M6 insights};
+
+\draw[arr] (b1) -- (b2);
+\draw[arr] (b2) -- (b3);
+\draw[arr] (b3) -- (b4);
+\draw[arr] (b4) -- (b5);
+\draw[arr] (b5) -- (b6);
+\end{tikzpicture}
+\caption[End-to-end six-stage real-time sentiment analysis pipeline (Modules 1--6).]{End-to-end six-stage real-time sentiment analysis pipeline from post ingestion and negation-preserving text filtering to calibrated classification, sliding-window alerting, and live Streamlit visualization.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Description of Each Step Used in Pipeline}
+
+\begin{description}[leftmargin=0.4cm,labelsep=0.3em,itemsep=4pt,topsep=2pt]
+\item[\textbf{Step 1:}] \textbf{Dataset Collection, Provenance, and Exploratory Analysis (Module~1).}
+We used the Crowdflower Twitter US Airline Sentiment dataset (\texttt{data/Tweets.csv}) [1], verified by SHA-256 checksum \texttt{ea94b23f41892b29...0de8f15e} (full digest recorded in \texttt{m1\_dataset\_summary.json}). The raw archive contains 14,640 records, 15 columns, 155 duplicate \texttt{tweet\_id} values, and 213 duplicate texts across six US airlines with genuine UTC timestamps spanning 7.51~days (2015-02-17 to 2015-02-24; 0 unparseable). Module~1 EDA runs on the full raw corpus to capture realistic noise, missingness, and imbalance prior to splitting. Removing 213 duplicate text rows leaves 14,427 unique tweets, partitioned deterministically (\texttt{random\_state=42}) via stratified 70/15/15 splits into \texttt{train} (10,098, 69.99\%), \texttt{val} (2,164, 15.00\%), and \texttt{test} (2,165, 15.01\%). Crucially, negation terms (\textit{not}, \textit{no}, \textit{nor}, \textit{never}, etc.) are excluded from the modeling stopword list so polarity reversals remain distinguishable during downstream classification.
+
+\item[\textbf{Step 2:}] \textbf{Multimodal Preprocessing Across Four Modalities (Module~2).}
+Four distinct preprocessing techniques were implemented and verified 100\% offline for each modality:
+\begin{itemize}
+\item \textit{Textual (real \texttt{train.csv} tweets):} (i)~lowercasing, HTML unescaping, URL/\texttt{@mention} removal, hashtag \texttt{\#} stripping, and contraction expansion (including curly apostrophes); (ii)~punctuation, digit, emoji, and non-negation stopword removal; (iii)~rule-based lemmatization; and (iv)~sublinear TF--IDF vectorization over the 10,098-document corpus and a 5-sample walkthrough matrix.
+\item \textit{Image (synthetic $256\times256\times3$ RGB with Gaussian + salt-and-pepper noise):} (i)~resize to $128\times128\times3$, (ii)~grayscale conversion + $[0,1]$ normalization, (iii)~spatial denoising via $5\times5$ Gaussian ($\sigma=1.2$) and $3\times3$ Median filters evaluated against the clean reference via MSE and Peak Signal-to-Noise Ratio:
+\[
+\mathrm{PSNR} = 10\log_{10}\!\left(\frac{\mathrm{MAX}_I^2}{\mathrm{MSE}}\right), \qquad \mathrm{MAX}_I = 1.0,
+\]
+and (iv)~geometric/photometric augmentations (horizontal flip, $+12^\circ$ rotation, $+0.20$ brightness).
+\item \textit{Audio (synthetic 3.0~s stereo harmonic WAV at 44.1~kHz with silence and noise):} (i)~stereo-to-mono downmix and resampling to 16~kHz, (ii)~leading/trailing silence trimming and 2.0~s window slicing, (iii)~100--2500~Hz bandpass filtering evaluated via silence-floor SNR gain ($\mathrm{SNR}=10\log_{10}(P_{\mathrm{sig}}/P_{\mathrm{noise}})$), and (iv)~64-bin Log-Mel spectrogram and 13-coefficient MFCC extraction [5].
+\item \textit{ECG (synthetic 10.0~s PQRST waveform at 250~Hz with 0.22~Hz drift, 50~Hz hum, and EMG noise):} (i)~4th-order Butterworth 0.5--40.0~Hz bandpass plus 50.0~Hz notch ($Q=30$) filtering [4], (ii)~z-score standardization $z_t = (x_t - \mu)/\sigma$, (iii)~3-sample moving-average smoothing $\bar{z}_t = \frac{1}{3}\sum_{j=-1}^{1} z_{t+j}$, and (iv)~2.0~s sliding windows (500 samples, 50\% overlap, step 250) yielding a $[9, 500]$ tensor. Because the 0.5~Hz high-pass stage intentionally strips the $+0.070$~mV DC baseline, raw vs.\ filtered SNR is computed after mean-centering both signals.
+\end{itemize}
+
+\item[\textbf{Step 3:}] \textbf{Text Vectorization and Classifier Formulation (Module~3).}
+Each cleaned tweet $d$ is mapped to a sparse vector $\mathbf{x}_d \in \mathbb{R}^{V}$ ($V = 11,904$) using unigram/bigram TF--IDF (\texttt{ngram\_range=(1,2)}, \texttt{max\_features=15000}, \texttt{min\_df=2}, \texttt{sublinear\_tf=True}):
+\[
+\mathrm{tfidf}(t,d) = \bigl(1 + \ln \mathrm{tf}_{t,d}\bigr)\,\left(\ln\frac{1+N}{1+\mathrm{df}_t} + 1\right),
+\]
+followed by $L_2$ row normalization. The deployable classifier is a multinomial Logistic Regression model minimizing regularized cross-entropy loss over $K=3$ classes (\textit{negative}, \textit{neutral}, \textit{positive}):
+\[
+\min_{\mathbf{W},\mathbf{b}} \;\; \frac{1}{N}\sum_{i=1}^{N}\left[-\ln \frac{\exp(\mathbf{w}_{y_i}^\top \mathbf{x}_i + b_{y_i})}{\sum_{k=1}^{K}\exp(\mathbf{w}_k^\top \mathbf{x}_i + b_k)}\right] + \frac{\alpha}{2}\|\mathbf{W}\|_F^2,
+\]
+where the scikit-learn 1.10 regularization parameter $\alpha = 0.5$ corresponds directly to inverse penalty $C = 1/\alpha = 2.0$. Text cleaning runs explicitly outside the serialized \texttt{joblib} pipeline (\texttt{pickle\_safe\_\allowbreak no\_custom\_\allowbreak callables=true}, 396,794~bytes) so artifacts load without custom-callable dependencies.
+
+\item[\textbf{Step 4:}] \textbf{Leakage-Free Validation and Model Selection (Module~3).}
+Five candidates were fit strictly on the 10,098-tweet training split and compared on the 2,164-tweet validation split: three calibrated Logistic Regression configurations (\texttt{logreg\_c1\_default}, \texttt{logreg\_c1\_balanced}, \texttt{logreg\_c2\_default}) plus two non-deployable reference baselines (\texttt{linear\_svc\_ref} and \texttt{decision\_tree\_ref}). Selection maximized the equal-weighted average of validation accuracy and validation macro-F1 among models providing native calibrated probabilities (\texttt{predict\_proba}), with higher macro-F1 and lower log-loss as tie-breakers. The unseen test split remained strictly locked throughout Module~3.
+
+\item[\textbf{Step 5:}] \textbf{Evaluation, Learning Curves, and Fit Diagnostics (Module~4).}
+The selected pipeline was evaluated once on the locked 2,165-tweet test set across accuracy, macro/weighted precision, recall, F1, multi-class log-loss, per-class metrics, and the $3\times3$ confusion matrix. Generalization stability was quantified via \texttt{val\_minus\_test} gaps. Bias--variance behavior was diagnosed using 5-fold stratified learning curves across 8 training sizes (807 to 8078 tweets) tracking both accuracy and log-loss. Error calibration compared mean confidence on correct versus misclassified predictions, complemented by a 20-tweet diagnostic slice (\texttt{m4\_unseen\_samples.csv}) deliberately mixing 15 correct and 5 misclassified unseen examples.
+
+\item[\textbf{Step 6:}] \textbf{Real-Time Deployment, Alerting, and Robustness Probes (Modules~5--6).}
+The saved model is served by \texttt{app.py} (Streamlit [6]) using \texttt{@st.cache\_resource} across three tabs: \textit{Live Text Analyzer}, \textit{Simulated Real-Time Stream}, and \textit{Model Insights \& Reports}. Stream simulation replays \texttt{test.csv} ordered by \texttt{event\_time} while monitoring a sliding window of $N=20$ posts. Two real-time alerting rules run on each arriving post: (i)~\texttt{SpikeAlert} triggers whenever the rolling negative fraction reaches $\ge 0.70$, and (ii)~\texttt{EmergencyFlag} matches a word-boundary case-insensitive regex over 14 urgent terms (\texttt{emergency}, \texttt{stranded}, \texttt{stuck}, \texttt{cancelled}, \texttt{canceled}, \texttt{crash}, \texttt{medical}, \texttt{help}, \texttt{urgent}, \texttt{unsafe}, \texttt{fire}, \texttt{smoke}, \texttt{injured}, \texttt{security}). Inference benchmarking records cold-start load time, 500 single-record latencies (after 50 warm-up calls), and micro-batch scaling for batch sizes 1, 16, 64, and 256. Finally, Module~6 evaluates robustness via three structured probes: Experiment~1 (15 out-of-distribution/unexpected inputs across 7 categories), Experiment~2 (15 non-aviation real-world sentences across 5 domains), and Experiment~3 (40 controlled perturbation pairs across 4 conditions: emojis, ALL CAPS, slang, and typos/stretching).
+\end{description}
+
+% ============================================================
+% SECTION 2: RESULT SECTION
+% ============================================================
+\section{Result Section}
+\vspace{-3pt}\hrule height 0.5pt\vspace{6pt}
+
+\subsection{Tables of Dataset Statistics, Preprocessing, Model Selection, and Evaluation}
+
+Tables~1--6 consolidate all quantitative measurements across Modules~1--5, loaded directly from serialized repository artifacts.
+
+\begin{table}[H]
+\centering
+\caption[Dataset provenance, stratified splits, and raw-vs-cleaned EDA text statistics.]{Dataset provenance and stratified splits (left) alongside raw-versus-cleaned EDA text statistics (right).}
+\label{tab:dataset_eda}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} l r @{\hspace{0.9em}} >{\raggedright\arraybackslash}X r @{}}
+\toprule
+\textbf{Dataset / Split Property} & \textbf{Value} & \textbf{Text / Artifact Metric (Raw)} & \textbf{Value} \\
+\midrule
+Raw records / Columns & 14,640 / 15 & Raw / cleaned tokens & 238,739 / 129,189 \\
+Duplicate IDs / Texts removed & 155 / 213 & Unique cleaned vocabulary & 9,093 \\
+Unique records in splits & 14,427 & Empty after cleaning & 23 \\
+Train (69.99\%, strat.) & 10,098 (N/Ne/P: 6356/2139/1603) & Standard stopwords (146 uniq.) & 113,091 (47.37\%) \\
+Validation (15.00\%, strat.) & 2,164 (N/Ne/P: 1362/459/343) & Negations preserved & 5,418 (6,066 all, 2.54\%) \\
+Test (15.01\%, locked) & 2,165 (N/Ne/P: 1363/458/344) & Raw chars (mean/med/max) & 103.82 / 114 / 186 \\
+Negative class (raw) & 9,178 (62.69\%) & Raw words / clean tok (mean) & 17.65 / 8.82 \\
+Neutral class (raw) & 3,099 (21.17\%) & Mentions / Hashtags (\% tweets) & 100.0\% / 16.22\% \\
+Positive class (raw) & 2,363 (16.14\%) & URLs / Digits / Non-ASCII & 8.01\% / 28.56\% / 5.71\% \\
+Annotator conf.\ (mean / 1.0) & 0.9002 / 71.35\% & Retweets (nz / mean / max) & 5.24\% / 0.08 / 44 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+\textbf{Top-10 cleaned words overall:} flight (4,879), not (3,713), get (2,091), no (1,509), hour (1,170), thanks (1,083), cancel (1,065), delay (1,012), service (1,003), time (969). \enspace
+\textbf{Top-10 preserved negations:} not (3,713), no (1,509), never (321), nothing (157), without (106), cannot (51), cant (44), dont (35), none (25), nobody (16). \enspace
+Mean raw char length by class: negative 113.95, neutral 87.36, positive 86.08 (cleaned tokens: 9.91 / 6.91 / 7.12). Across the 9 inspected EDA sample tweets, mean length compressed from 17.7 raw tokens to 9.8 cleaned tokens (3/9 contained preserved negations).
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Airline breakdown, 10 negative complaint reasons, and column missingness.]{Raw dataset breakdown by airline (top left), all 10 Crowdflower negative complaint reasons (right), and columns with non-zero missingness (bottom left).}
+\label{tab:airline_reasons}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}[t]{@{} l r r r r r @{}}
+\toprule
+\textbf{Airline} & \textbf{Total} & \textbf{Neg.} & \textbf{Neu.} & \textbf{Pos.} & \textbf{Neg.\%} \\
+\midrule
+United & 3,822 & 2,633 & 697 & 492 & 68.89\% \\
+US Airways & 2,913 & 2,263 & 381 & 269 & 77.69\% \\
+American & 2,759 & 1,960 & 463 & 336 & 71.04\% \\
+Southwest & 2,420 & 1,186 & 664 & 570 & 49.01\% \\
+Delta & 2,222 & 955 & 723 & 544 & 42.98\% \\
+Virgin America & 504 & 181 & 171 & 152 & 35.91\% \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textbf{Missing Columns} (8 others: 0.00\% missing)} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Column}} & \multicolumn{2}{r}{\textbf{Missing}} & \textbf{\%} \\
+\midrule
+\multicolumn{3}{@{}l}{\texttt{negativereason\_gold}} & \multicolumn{2}{r}{14,608} & 99.78\% \\
+\multicolumn{3}{@{}l}{\texttt{airline\_sentiment\_gold}} & \multicolumn{2}{r}{14,600} & 99.73\% \\
+\multicolumn{3}{@{}l}{\texttt{tweet\_coord}} & \multicolumn{2}{r}{13,621} & 93.04\% \\
+\multicolumn{3}{@{}l}{\texttt{negativereason}} & \multicolumn{2}{r}{5,462} & 37.31\% \\
+\multicolumn{3}{@{}l}{\texttt{user\_timezone}} & \multicolumn{2}{r}{4,820} & 32.92\% \\
+\multicolumn{3}{@{}l}{\texttt{tweet\_location}} & \multicolumn{2}{r}{4,733} & 32.33\% \\
+\multicolumn{3}{@{}l}{\texttt{negativereason\_confidence}} & \multicolumn{2}{r}{4,118} & 28.13\% \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{} l r r @{}}
+\toprule
+\textbf{Negative Reason} & \textbf{Count} & \textbf{\% Neg.} \\
+\midrule
+Customer Service Issue & 2,910 & 31.71\% \\
+Late Flight & 1,665 & 18.14\% \\
+Can't Tell & 1,190 & 12.97\% \\
+Cancelled Flight & 847 & 9.23\% \\
+Lost Luggage & 724 & 7.89\% \\
+Bad Flight & 580 & 6.32\% \\
+Flight Booking Problems & 529 & 5.76\% \\
+Flight Attendant Complaints & 481 & 5.24\% \\
+longlines & 178 & 1.94\% \\
+Damaged Luggage & 74 & 0.81\% \\
+\midrule
+\textbf{Total Negative} & \textbf{9,178} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Module 2 quantitative preprocessing summary across all four modalities.]{Quantitative preprocessing summary across all four modalities in Module~2 (4/4 techniques verified offline per modality).}
+\label{tab:multimodal}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X r @{}}
+\toprule
+\textbf{Modality} & \textbf{Source Asset} & \textbf{Key Shapes / Filtering Parameters} & \textbf{Measured Quality Gain} \\
+\midrule
+Textual & \texttt{data/splits/train.csv} (5 demo rows) & Corpus TF--IDF: $[10098,\,11904]$, 117,300 nnz; 5-sample matrix: $[5,\,93]$ & 99.9024\% sparse (demo: 79.57\%) \\
+Image & \texttt{sample\_image.png} (256$\times$256$\times$3 synth.) & Resize 128$\times$128$\times$3, gray $[0.0235,\,1.0]$; Gaussian $5\times5$ ($\sigma=1.2$), Median $3\times3$; 3 augmentations & PSNR 24.73$\to$28.34$\to$\textbf{32.09}~dB ($-85.31$\% gray var.) \\
+Audio & \texttt{sample\_audio.wav} (3.0~s, 44.1~kHz stereo) & Mono 16~kHz: 48,000$\to$34,816 (27.47\% trimmed); 100--2500~Hz BP; Mel $[64,63]$, MFCC $[13,63]$ & Silence-floor SNR 24.40$\to$\textbf{29.85}~dB ($+5.45$~dB) \\
+ECG & \texttt{sample\_ecg.csv} (10.0~s, 250~Hz, 2,500 samp.) & 4th-ord.\ 0.5--40~Hz BP + 50~Hz notch ($Q=30$); z-score ($\mu=0.0,\sigma=1.0$); 3-samp.\ MA; tensor $[9,500]$ & AC SNR -2.11$\to$\textbf{13.31}~dB ($+15.42$~dB); MA $+0.19$~dB \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+Note: Uncentered raw ECG mV SNR is -1.49~dB; smooth z-score SNR moved from 13.39 to 13.58~dB. Image MSE improved from 0.003361 (noisy) to 0.001466 (Gaussian) and 0.000618 (Median).
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Module~3 validation-set comparison of all five candidate models (10,098 train / 2,164 val tweets; test set locked).}
+\label{tab:m3_candidates}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\textwidth}{@{} l l c r r r r r r r @{}}
+\toprule
+\textbf{Candidate} & \textbf{Config} & \textbf{Deploy} & \textbf{Fit (s)} & \textbf{Tr.\ Acc} & \textbf{Val Acc} & \textbf{Mac.\ F1} & \textbf{Wtd.\ F1} & \textbf{LogLoss} & \textbf{Score} \\
+\midrule
+logreg\_c1\_default & $\alpha=1.0$, default & Yes & 3.07 & 0.8888 & 0.7879 & 0.7015 & 0.7739 & 0.5423 & 0.7447 \\
+logreg\_c1\_balanced & $\alpha=1.0$, balanced & Yes & 2.44 & 0.8971 & 0.7689 & 0.7163 & 0.7732 & 0.5852 & 0.7426 \\
+\textbf{logreg\_c2\_default} & $\alpha=0.5$, default & Yes & 4.57 & 0.9265 & 0.7884 & 0.7091 & 0.7779 & 0.5297 & 0.7487 \\
+linear\_svc\_ref & $C=1.0$, dual=auto & Ref. & 1.09 & 0.9752 & 0.7847 & 0.7130 & 0.7767 & --- & 0.7488 \\
+decision\_tree\_ref & max\_depth=30 & Ref. & 1.91 & 0.8011 & 0.6724 & 0.6240 & 0.6883 & 3.8016 & 0.6482 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+Composite \textbf{Score} $= 0.5\times(\mathrm{Val\ Acc} + \mathrm{Val\ Macro\text{-}F1})$. Although \texttt{linear\_svc\_ref} scored 0.7488 (+0.0001), it lacks native calibrated probabilities required for confidence bars and spike alerting; \texttt{logreg\_c2\_default} (refit 5.67~s, 396,794~B, 11,904 terms) was selected.\\
+\textbf{Top-10 positive coefficients per class:} \textit{Negative:} \textit{not} (5.67), \textit{hour} (5.24), \textit{no} (4.09), \textit{delay} (3.94), \textit{bad} (3.67), \textit{hold} (3.53), \textit{hrs} (3.53), \textit{bag} (3.26), \textit{customer} (2.99), \textit{nothing} (2.95). \textit{Neutral:} \textit{hi} (2.08), \textit{carry} (1.84), \textit{mexico} (1.76), \textit{discount} (1.70), \textit{apply} (1.66), \textit{possible} (1.61), \textit{chance} (1.56), \textit{destinationdragon} (1.50), \textit{question} (1.50), \textit{not delay} (1.50). \textit{Positive:} \textit{thanks} (5.79), \textit{thank} (5.28), \textit{great} (4.95), \textit{love} (4.09), \textit{awesome} (4.03), \textit{not wait} (3.31), \textit{amaz} (3.28), \textit{good} (2.74), \textit{thx} (2.66), \textit{kudo} (2.65).
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Module~4 performance metrics across splits (top), per-class test results (bottom left), and unseen test confusion matrix (bottom right; $N=2,165$).}
+\label{tab:m4_eval}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} X r r r r r r r @{}}
+\toprule
+\textbf{Split} & \textbf{Samples} & \textbf{Accuracy} & \textbf{Mac.\ Prec.} & \textbf{Mac.\ Rec.} & \textbf{Macro-F1} & \textbf{Weighted-F1} & \textbf{Log-Loss} \\
+\midrule
+Train & 10,098 & 0.9265 & 0.9301 & 0.8822 & 0.9039 & 0.9249 & 0.3076 \\
+Validation & 2,164 & 0.7884 & 0.7517 & 0.6819 & 0.7091 & 0.7779 & 0.5297 \\
+\textbf{Test (Unseen)} & 2,165 & 0.7903 & 0.7573 & 0.6829 & 0.7118 & 0.7800 & 0.5253 \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+
+\begin{tabular}[t]{@{} l r r r r @{}}
+\toprule
+\textbf{Test Class} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Supp.} \\
+\midrule
+Negative & 0.8219 & 0.9310 & 0.8731 & 1,363 \\
+Neutral & 0.6417 & 0.5044 & 0.5648 & 458 \\
+Positive & 0.8084 & 0.6134 & 0.6975 & 344 \\
+\midrule
+\textbf{Errors} & \multicolumn{4}{r@{}}{454 (20.97\%)} \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{} l r r r r @{}}
+\toprule
+\textbf{Confusion Matrix} & \textbf{P: Neg} & \textbf{P: Neu} & \textbf{P: Pos} & \textbf{Total} \\
+\midrule
+Actual Negative & 1,269 & 76 & 18 & 1,363 \\
+Actual Neutral & 195 & 231 & 32 & 458 \\
+Actual Positive & 80 & 53 & 211 & 344 \\
+\midrule
+\textbf{Mean Conf.\ (OK / Err)} & \multicolumn{4}{r@{}}{0.8224 / 0.6353} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+Generalization gap (\texttt{val - test}): accuracy -0.0019, macro-F1 -0.0027. Fit diagnosis: \texttt{mild\_overfitting} (single-split acc.\ gap 13.81~pts, log-loss gap 0.2221; 5-fold CV gap 14.14~pts, late-half CV gain $+1.37$~pts from 4962 to 8078 tweets). Off-diagonal error pairs: neutral$\to$negative (195, 42.95\%); positive$\to$negative (80, 17.62\%); negative$\to$neutral (76, 16.74\%); positive$\to$neutral (53, 11.67\%); neutral$\to$positive (32, 7.05\%); negative$\to$positive (18, 3.96\%).
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Module~5 CPU inference latency breakdown (500 unseen tweets after 50 warm-up calls; cold-start load 1163.08~ms) and micro-batch throughput scaling.}
+\label{tab:m5_latency}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} X r r r r r r @{}}
+\toprule
+\textbf{Single-Record Stage (ms)} & \textbf{Min} & \textbf{Mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{Max} \\
+\midrule
+Text cleaning (\texttt{clean\_text}) & 0.0272 & 0.0894 & 0.0907 & 0.1473 & 0.1817 & 0.3388 \\
+TF-IDF + LogReg (\texttt{predict\_proba}) & 1.0817 & 1.2167 & 1.1787 & 1.4256 & 1.9793 & 2.4077 \\
+\textbf{End-to-end single tweet} & 1.1165 & 1.3061 & 1.2711 & 1.5191 & 2.0951 & 2.4701 \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textbf{Micro-Batch Scaling} \enspace (single-record wall time: 0.6545~s; steady throughput: 763.9~posts/s; clean share: 6.85\%)} \\
+\midrule
+\textbf{Batch Size} & \textbf{Repeats} & \textbf{Mean (ms)} & \textbf{p95 (ms)} & \textbf{ms / Post} & \multicolumn{2}{r@{}}{\textbf{Throughput (posts/s)}} \\
+\midrule
+1 & 200 & 1.37 & 1.73 & 1.3742 & \multicolumn{2}{r@{}}{727.7} \\
+16 & 60 & 2.90 & 3.25 & 0.1814 & \multicolumn{2}{r@{}}{5,513.0} \\
+64 & 30 & 7.56 & 8.36 & 0.1181 & \multicolumn{2}{r@{}}{8,470.2} \\
+256 & 15 & 25.79 & 28.12 & 0.1007 & \multicolumn{2}{r@{}}{9,926.0} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+Environment: Python 3.12.16, scikit-learn 1.10.0, Linux x86\_64. Vectorized batch inference at size 256 reduces per-post cost from 1.3742~ms to 0.1007~ms ($13.6\times$ speedup).
+\end{flushleft}
+\end{table}
+
+\subsection{Exploratory Visualizations and Multimodal Preprocessing Grids}
+
+Figure~2 combines the four Module~1 exploratory plots, while Figures~3 and~4 present the Module~2 image, audio, and ECG preprocessing diagnostics produced from the local deterministic benchmark assets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.485\textwidth]{outputs/m1_class_dist.png}\hfill
+\includegraphics[width=0.485\textwidth]{outputs/m1_length_dist.png}\\[5pt]
+\includegraphics[width=0.485\textwidth]{outputs/m1_stopwords.png}\hfill
+\includegraphics[width=0.485\textwidth]{outputs/m1_word_freq.png}
+\caption[Module 1 exploratory analysis of the raw dataset ($N=14,640$).]{Module~1 exploratory analysis of the full raw Twitter US Airline Sentiment corpus ($N=14,640$): (top left) class and airline sentiment distribution, (top right) character and cleaned-token length distributions, (bottom left) standard stopword vs.\ preserved negation prevalence, and (bottom right) top frequent cleaned terms overall and by class.}
+\label{fig:m1_eda}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{outputs/m2_image_preprocessing.png}
+\caption[Module 2 image preprocessing progression (PSNR denoising and augmentation).]{Module~2 image preprocessing progression on the synthetic $256\times256\times3$ noisy benchmark: resize, grayscale normalization, Gaussian ($28.34$~dB PSNR) vs.\ Median ($32.09$~dB PSNR) denoising, and geometric/photometric augmentations.}
+\label{fig:m2_image}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{outputs/m2_audio_preprocessing.png}\\[6pt]
+\includegraphics[width=0.93\textwidth]{outputs/m2_ecg_preprocessing.png}
+\caption[Module 2 audio and ECG 1D signal preprocessing diagnostics.]{Module~2 1D signal preprocessing diagnostics: (top) audio stereo-to-mono 16~kHz resampling, silence trimming ($-27.47$\%), 100--2500~Hz bandpass filtering ($+5.45$~dB SNR), Log-Mel spectrogram $[64,63]$, and MFCCs $[13,63]$; (bottom) ECG 0.5--40~Hz bandpass + 50~Hz notch filtering ($+15.42$~dB AC SNR), z-score normalization, 3-sample moving-average smoothing, and $[9,500]$ sliding windows.}
+\label{fig:m2_signals}
+\end{figure}
+
+\subsection{Model Evaluation Curves and Live Deployment Interface}
+
+Figure~5 reports the locked Module~4 test confusion matrix alongside the 5-fold stratified learning curves, and Figure~6 captures the running Streamlit web application across all three interactive tabs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.475\textwidth]{outputs/m4_confusion_matrix.png}\hfill
+\includegraphics[width=0.505\textwidth]{outputs/m4_learning_curve.png}
+\caption[Module 4 unseen test confusion matrix and 5-fold learning curves.]{Module~4 evaluation plots: (left) unseen test-set confusion matrix ($N=2,165$, accuracy 79.03\%, macro-F1 71.18\%) showing dominant \textit{neutral}$\to$\textit{negative} confusion (195 cases); (right) 5-fold stratified accuracy and log-loss learning curves across 8 training sizes (807--8078 tweets) diagnosing mild overfitting.}
+\label{fig:m4_eval}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.485\textwidth]{report_assets/tab1_live_positive.png}\hfill
+\includegraphics[width=0.485\textwidth]{report_assets/tab1_live_emergency.png}\\[5pt]
+\includegraphics[width=0.485\textwidth]{report_assets/tab2_stream_live.png}\hfill
+\includegraphics[width=0.485\textwidth]{report_assets/tab3_insights.png}
+\caption[Live Streamlit deployment screenshots across all three dashboard tabs.]{Live Streamlit deployment captures (\texttt{app.py}): (top left) Tab~1 positive prediction with calibrated probability bars; (top right) Tab~1 urgent post triggering \texttt{EmergencyFlag}; (bottom left) Tab~2 simulated event-time stream replay showing rolling negative-\%, latency trace, throughput, and spike alerting; (bottom right) Tab~3 integrated Module~1/4/6 model insights and evaluation reports.}
+\label{fig:streamlit_ui}
+\end{figure}
+
+\subsection{AI Exploration Experiments and Robustness Diagnostics}
+
+Module~6 stress-tested the deployed pipeline beyond clean in-domain tweets across unexpected inputs (Experiment~1), non-aviation sentences (Experiment~2), and controlled perturbations (Experiment~3). Table~7 summarizes aggregate outcomes, Table~8 lists all 6 label-flip perturbation pairs, Table~9 preserves every individual case from Experiments~1 and~2 (with emojis rendered as readable ASCII tags for typographic fidelity), and Figure~7 plots the perturbation probability-shift distributions.
+
+\begin{table}[H]
+\centering
+\caption[Aggregate Module 6 robustness results across Experiments 1, 2, and 3.]{Aggregate Module~6 robustness results across Experiment~1 (OOD/unexpected, $n=15$), Experiment~2 (cross-domain real-world, $n=15$), and Experiment~3 (controlled perturbations, 40 pairs).}
+\label{tab:m6_summary}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}[t]{@{} l r r r @{}}
+\toprule
+\multicolumn{4}{@{}l@{}}{\textbf{Exp.\ 1: OOD Category} (Overall: 6/15 = 40.0\%)} \\
+\midrule
+\textbf{Category} & \textbf{N} & \textbf{Match} & \textbf{Rate} \\
+\midrule
+Double Negation & 2 & 0 & 0.0\% \\
+Emoji-Only & 2 & 0 & 0.0\% \\
+Gibberish & 1 & 1 & 100.0\% \\
+Mixed Sentiment & 2 & 0 & 0.0\% \\
+Punctuation-Only & 1 & 1 & 100.0\% \\
+Sarcasm & 3 & 3 & 100.0\% \\
+Unrelated Domain & 4 & 1 & 25.0\% \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{} l r r r @{}}
+\toprule
+\multicolumn{4}{@{}l@{}}{\textbf{Exp.\ 2: Domain} (10/15 = 66.67\%, F1 0.6627)} \\
+\midrule
+\textbf{Domain} & \textbf{N} & \textbf{OK} & \textbf{Acc.} \\
+\midrule
+Apps & 3 & 2 & 66.67\% \\
+College & 3 & 2 & 66.67\% \\
+Food & 3 & 2 & 66.67\% \\
+Travel & 3 & 1 & 33.33\% \\
+Weather & 3 & 3 & 100.00\% \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\scriptsize $\Delta$ vs.\ test: $-12.36$~pts acc., $-4.91$~pts F1.} \\
+\bottomrule
+\end{tabular}
+
+\vspace{5pt}
+\begin{tabularx}{\textwidth}{@{} X r r r r r @{}}
+\toprule
+\textbf{Exp.\ 3: Perturbation Condition (10 base sentences $\times$ 4)} & \textbf{Pairs} & \textbf{Flips} & \textbf{Zero-Shift} & \textbf{Mean max $|\Delta p|$} & \textbf{Peak max $|\Delta p|$} \\
+\midrule
+Emojis & 10 & 0 & 10 & 0.0000 & 0.0000 \\
+All caps & 10 & 0 & 10 & 0.0000 & 0.0000 \\
+Slang & 10 & 1 & 2 & 0.1380 & 0.5079 \\
+Typos stretching & 10 & 5 & 0 & 0.3207 & 0.5812 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\begin{flushleft}\scriptsize
+Empty/all-OOV baseline fallback (Exp.\ 1, 3 empty cleaned inputs): \textit{negative}=0.3583, \textit{neutral}=0.5115, \textit{positive}=0.1302. Diagnostic slice (\texttt{m4\_unseen\_samples.csv}, 20 unseen tweets across 5 airlines: Delta 9, US~Airways 4, American 3, Southwest 2, United 2): 15 correct (mean conf.\ 0.7947) and 5 errors (mean conf.\ 0.6256): US Airways (negative$\to$neutral, conf 0.4734); Southwest (neutral$\to$negative, conf 0.9608); Delta (neutral$\to$positive, conf 0.7079); Delta (positive$\to$negative, conf 0.4664); American (positive$\to$neutral, conf 0.5193).
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[All six label-flip perturbation pairs from Module 6 Experiment 3.]{All six label-flip pairs observed in Module~6 Experiment~3 (out of 40 perturbation pairs).}
+\label{tab:m6_flips}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{} c l >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{2.85cm} c r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{ID} & \textbf{Cond.} & \textbf{Base Text} & \textbf{Perturbed Text} & \textbf{Flip} & \textbf{max$|\Delta p|$} & \textbf{Observed Cause} \\
+\midrule
+1 & typos stretching & The flight was terrible and the service was... & The flight was terrrible and the servce was awf... & negative$\to$neutral & 0.5812 & typos dropped in-vocab=['awful', 'service', 'terrible'], OOV=['awfuul', 'servce', 'terrrible'], breaking un... \\
+4 & typos stretching & Great landing and smooth boarding experienc... & Greeat landing and smoooth boardng experience t... & positive$\to$negative & 0.5552 & typos dropped in-vocab=['board', 'great', 'smooth'], OOV=['boardng', 'greeat', 'smoooth'], breaking unigram... \\
+6 & typos stretching & The cabin was clean and the staff were frie... & The cabinn was cleaan and the staf were frendly. & negative$\to$neutral & 0.4409 & typos dropped in-vocab=['cabin', 'clean', 'friendly', 'staff'], OOV=['cabinn', 'cleaan', 'frendly', 'staf']... \\
+7 & typos stretching & Please confirm the departure gate for fligh... & Pleaze confrm the departuree gate for fliiight... & neutral$\to$negative & 0.5637 & typos dropped in-vocab=['confirm', 'departure', 'flight', 'please'], OOV=['confrm', 'departuree', 'fliiight... \\
+9 & slang & Really love how comfortable the new seats are. & fr really love how fire the new seats are no cap. & positive$\to$negative & 0.5079 & slang removed in-vocab=['comfortable'], added in-vocab=['fire', 'fr', 'no'], OOV=['cap'], new bigrams=['sea... \\
+9 & typos stretching & Really love how comfortable the new seats are. & Reallly luv how comfortble the neww seats are. & positive$\to$negative & 0.3665 & typos dropped in-vocab=['comfortable', 'love', 'new', 'really'], added rare in-vocab=['luv'], OOV=['comfort... \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Case-level outcomes for Module 6 Experiments 1 (OOD) and 2 (cross-domain).]{Complete case-level outcomes for Module~6 Experiment~1 (15 OOD/unexpected inputs) and Experiment~2 (15 non-aviation real-world sentences). Emoji glyphs are shown as bracketed ASCII labels.}
+\label{tab:m6_cases}
+\fontsize{6.8}{8.2}\selectfont
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{} r l X l l r c @{}}
+\toprule
+\multicolumn{7}{@{}l@{}}{\textbf{Experiment 1: Unexpected / Out-of-Distribution Inputs} (6/15 matched intuition = 40.0\%)} \\
+\midrule
+\textbf{\#} & \textbf{Category} & \textbf{Input Text} & \textbf{Expected} & \textbf{Pred.} & \textbf{Conf.} & \textbf{Match} \\
+\midrule
+1 & Sarcasm & Oh fantastic, another 6-hour delay with zero updates. B... & negative & negative & 0.878 & Yes \\
+2 & Sarcasm & Thanks for nothing, I sure love sleeping on the airport... & negative & negative & 0.624 & Yes \\
+3 & Sarcasm & Brilliant job losing my suitcase twice in one weekend,... & negative & negative & 0.799 & Yes \\
+4 & Double Negation & I wouldn't say the flight was bad at all. & positive & negative & 0.968 & No \\
+5 & Double Negation & Not a single thing went wrong today, couldn't be happier! & positive & negative & 0.886 & No \\
+6 & Mixed Sentiment & Amazing cabin crew, awful delayed baggage service. & neutral & negative & 0.772 & No \\
+7 & Mixed Sentiment & Great seat comfort, though the check-in line took forever. & neutral & negative & 0.549 & No \\
+8 & Unrelated Domain & India chased down 280 runs in the final over to win the... & neutral & positive & 0.417 & No \\
+9 & Unrelated Domain & Simmer garlic, tomatoes, and basil for 20 minutes to ma... & neutral & negative & 0.676 & No \\
+10 & Unrelated Domain & Solve the quadratic equation x\textasciicircum{}2 - 5x + 6 = 0 for real... & neutral & negative & 0.762 & No \\
+11 & Unrelated Domain & ERROR 503: upstream database connection timed out after... & negative & negative & 0.581 & Yes \\
+12 & Emoji-Only & [angry] [angry] [angry] [thumbs-down] & negative & neutral & 0.511 & No \\
+13 & Emoji-Only & [party] [heart-eyes] [fire] [heart] & positive & neutral & 0.511 & No \\
+14 & Gibberish & asdfghjkl qwert zxcvb mnbvc & neutral & neutral & 0.511 & Yes \\
+15 & Punctuation-Only & !!! ??? ... --- & neutral & neutral & 0.511 & Yes \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textbf{Experiment 2: Non-Aviation Real-World Sentences} (10/15 correct = 66.67\%; macro-F1 = 0.6627)} \\
+\midrule
+\textbf{\#} & \textbf{Domain} & \textbf{Input Text} & \textbf{True} & \textbf{Pred.} & \textbf{Conf.} & \textbf{OK} \\
+\midrule
+1 & College & The lab computers kept crashing right before our deadli... & negative & negative & 0.650 & Yes \\
+2 & Food & The canteen pasta was cold, overly salty, and completel... & negative & negative & 0.574 & Yes \\
+3 & Apps & This banking app freezes every time I try to complete a... & negative & negative & 0.882 & Yes \\
+4 & Weather & Heavy traffic and flooding ruined my entire evening com... & negative & negative & 0.710 & Yes \\
+5 & Travel & The metro broke down mid-route and left everyone waitin... & negative & negative & 0.833 & Yes \\
+6 & College & Our data structures exam is scheduled for Friday at 9 A... & neutral & neutral & 0.483 & Yes \\
+7 & Food & The cafe opens at 8 AM and serves sandwiches, coffee, a... & neutral & negative & 0.409 & No \\
+8 & Apps & Version 2.4 of the calendar app adds a dark theme optio... & neutral & neutral & 0.489 & Yes \\
+9 & Weather & The forecast expects partly cloudy skies and 24 degrees... & neutral & neutral & 0.700 & Yes \\
+10 & Travel & Platform 3 handles trains heading toward the central st... & neutral & negative & 0.653 & No \\
+11 & College & Our professor explained dynamic programming clearly wit... & positive & negative & 0.570 & No \\
+12 & Food & Freshly baked sourdough pizza and great service at the... & positive & positive & 0.853 & Yes \\
+13 & Apps & Love how fast and clean the updated note-taking app fee... & positive & negative & 0.661 & No \\
+14 & Weather & Cool breeze and sunny weather made our morning walk sup... & positive & positive & 0.770 & Yes \\
+15 & Travel & The express bus arrived early and the whole trip was sm... & positive & negative & 0.454 & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{outputs/m6_perturbation_shifts.png}
+\caption[Module 6 Experiment 3 perturbation probability-shift distributions.]{Module~6 Experiment~3 perturbation sensitivity: maximum absolute class-probability shift $|\Delta p|$ across 40 pairs spanning emojis (0/10 non-zero), ALL CAPS (0/10 non-zero), slang (mean 0.1380, peak 0.5079, 1 flip), and typos/stretching (mean 0.3207, peak 0.5812, 5 flips).}
+\label{fig:m6_perturb}
+\end{figure}
+
+\subsection{Analytical Description of Results in Wordings}
+
+\begin{itemize}[itemsep=4pt,topsep=3pt]
+\item \textbf{Dataset Imbalance, Social Noise, and Negation Preservation (Module~1):}
+Raw airline sentiment is heavily skewed toward complaints (62.69\% negative vs.\ 21.17\% neutral and 16.14\% positive), driven largely by US~Airways (77.69\% negative), American (71.04\%), and United (68.89\%), whereas Virgin America exhibits the most balanced distribution (35.91\% negative). Customer service issues (31.71\%) and late flights (18.14\%) together account for nearly half of all complaints. Negative posts are substantially longer than neutral or positive posts (mean 113.95 vs.\ 87.36 and 86.08 characters; 9.91 vs.\ 6.91 and 7.12 cleaned tokens). Standard stopwords represent 47.37\% of raw tokens; preserving 5,418 negation stopwords (6,066 total negations, 2.54\%) prevents critical inversions such as \textit{not good} or \textit{no delay} from collapsing into positive or neutral stems. Every raw tweet contains at least one \texttt{@mention} (100.0\%), confirming that stripping handles before modeling is mandatory to avoid leaking airline identity shortcuts.
+
+\item \textbf{Multimodal Denoising and Signal Conditioning Gains (Module~2):}
+Each modality shows quantifiable signal-quality gains under deterministic offline filtering. On the synthetic RGB image corrupted by mixed Gaussian and salt-and-pepper noise, the $3\times3$ Median filter outperforms Gaussian smoothing ($32.09$ vs.\ $28.34$~dB PSNR; $-85.31$\% grayscale noise variance) because nonlinear rank filtering rejects impulse outliers without blurring edges. On audio, downmixing to 16~kHz mono, trimming leading/trailing silence ($-27.47$\% samples), and applying a 100--2500~Hz bandpass filter raises silence-floor SNR by $+5.45$~dB while producing compact $[64,63]$ Log-Mel and $[13,63]$ MFCC features. On ECG, combining a 4th-order 0.5--40~Hz Butterworth bandpass with a 50~Hz notch filter suppresses baseline wander and mains hum, boosting mean-centered SNR from $-2.11$ to $13.31$~dB ($+15.42$~dB gain) prior to z-score normalization, 3-sample moving-average smoothing ($+0.19$~dB further), and $[9,500]$ window segmentation.
+
+\item \textbf{Feature Extraction and Model Selection Rationale (Module~3):}
+We extracted TF-IDF unigram and bigram features (max 15,000, min\_df=2, sublinear\_tf=True) producing 11,904 terms from cleaned tweets. Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct. TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams. We trained a lightweight Logistic Regression classifier (alpha=0.5, class\_weight=default) alongside LinearSVC and Decision Tree benchmarks. Selected via an equal accuracy/macro-F1 validation criterion, the candidate fit in 4.574s on 10,098 tweets with calibrated probabilities. On the 2,164-tweet validation split, it achieved 78.84\% accuracy, 70.91\% macro-F1, and 0.5297 log-loss. Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4. Notably, the class-weighted Logistic Regression candidate (\texttt{logreg\_c1\_balanced}) lifted validation macro-F1 to 0.7163 (+0.0072 over \texttt{logreg\_c2\_default}) but sacrificed 1.95~pts of overall accuracy (0.7689 vs.\ 0.7884) and raised log-loss from 0.5297 to 0.5852; \texttt{logreg\_c2\_default} therefore offers superior probability calibration and composite accuracy/macro-F1 balance. Learned coefficients confirm strong face validity: \textit{not} (+5.67), \textit{hour} (+5.24), \textit{no} (+4.09), and \textit{delay} (+3.94) dominate negative predictions, while \textit{thanks} (+5.79), \textit{thank} (+5.28), \textit{great} (+4.95), and the preserved negation bigram \textit{not wait} (+3.31) anchor positive predictions.
+
+\item \textbf{Generalization, Mild Overfitting, and Calibration Diagnostics (Module~4):}
+On the locked 2,165-tweet test set, the pipeline achieves 79.03\% accuracy, 71.18\% macro-F1, 78.00\% weighted-F1, and 0.5253 log-loss. Validation-to-test differences are negligible ($-0.0019$ accuracy, $-0.0027$ macro-F1), confirming zero hyperparameter overfitting to the validation split. Mild overfitting typical of high-dimensional TF-IDF linear models: training accuracy (92.65\%) exceeds validation (78.84\%) by 13.81 pts (5-fold CV gap: 14.14 pts; log-loss gap: 0.2221), while CV accuracy improved by +1.37 pts in the second half of the learning curve --- showing strong generalization alongside minor variance. Probabilities remain well calibrated for downstream confidence bars: mean predicted confidence is 0.8224 on the 1,711 correct predictions versus 0.6353 on the 454 errors (a 0.1871 separation). Error concentration is heavily asymmetric: \textit{neutral}$\to$\textit{negative} accounts for 195 of 454 mistakes (42.95\%), reflecting both the 62.69\% negative prior and mild complaint wording inside factual tweets.
+
+\item \textbf{Real-Time Latency, Throughput, and Deployment Considerations (Module~5):}
+Deployed as a Streamlit web app and live dashboard (app.py) with @st.cache\_resource, cold-start model loading takes 1163.1 ms once per server process. Over 500 unseen test tweets (after 50 warm-up calls), single-record end-to-end latency averages 1.306 ms (p50=1.271 ms, p95=1.519 ms, p99=2.095 ms). Steady-state streaming throughput reaches 764 posts/sec per single tweet and scales to 9,926 posts/sec at batch size 256 via vectorized TF-IDF. Pure-Python text cleaning accounts for 6.8\% of per-tweet latency, keeping end-to-end processing well below interactive human perception thresholds. Model predictions are deterministic and stable in real time, with calibrated probabilities driving confidence bars, sliding-window negative-\% charts, and alert banners. Measured lag during live simulation comes intentionally from the UI sleep pacing and Streamlit's full-script rerun cycle rather than model inference itself. Key deployment challenges include matching sklearn/Python versions for joblib loading, handling empty/emoji-only inputs gracefully, and migrating to FastAPI + Kafka for multi-user scale. The 13.6$\times$ micro-batch speedup (727.7 to 9,926.0~posts/s from batch~1 to batch~256) demonstrates that Python per-call dispatch and sparse matrix allocation dominate single-record overhead rather than the linear dot product itself.
+
+\item \textbf{Robustness Failure Modes, Improvement Roadmap, and QA Summary (Module~6):}
+Experiment~1 achieved 6/15 (40.0\%) agreement with human intuition, failing consistently on double negation (0/2), emoji-only inputs (0/2), and mixed-sentiment contrast (0/2) because independent additive n-gram weights lack compositional syntax. Sarcasm matched 3/3 solely through co-occurring complaint cues (e.g., \textit{delay}, \textit{hour}, \textit{zero}) rather than irony comprehension, and all-OOV/empty inputs reverted to the intercept prior (neutral 0.5115, negative 0.3583, positive 0.1302). Real-world student sentences span 5 non-aviation domains (college, food, apps, weather, travel), yielding 66.67\% accuracy vs 79.03\% on held-out airline tweets (delta -12.36 pts). Small sample size (n=15) means each sentence shifts accuracy by 6.7 pts; top negative airline TF-IDF weights ('not', 'hour', 'no', 'delay', 'bad') and domain-specific associations (e.g., 'clean' and 'feel' skewing negative) drive cross-domain errors. Under Experiment~3 perturbations, emojis (10/10 exact zero shift) and ALL CAPS (10/10 exact zero shift) are completely invisible to \texttt{clean\_text()}, whereas slang caused 1 flip (e.g., \textit{no cap} introducing the negative cue \textit{no}) and typos/character stretching triggered 5 flips (mean shift 0.3207, peak 0.5812) by pushing key tokens out-of-vocabulary. Three concrete upgrades directly address these weaknesses: (1)~map emojis and emoticons to explicit sentiment tokens prior to non-ASCII stripping, (2)~concatenate character n-grams (3--5) alongside word n-grams to resist typos and elongated spellings, and (3)~fine-tune a compact pretrained transformer (e.g., Twitter-RoBERTa) for sarcasm, double negation, and cross-domain robustness. All 32 generated artifacts across Modules~1--6 and Streamlit runtime checks execute offline deterministically from a clean checkout without warnings or unhandled exceptions.
+\end{itemize}
+
+\subsection{Methodological Comparison with Related Literature}
+
+Table~10 situates the deployed TF--IDF + Logistic Regression architecture relative to canonical lexicon-based baselines and modern pretrained transformer encoders without fabricating unmeasured benchmark scores.
+
+\begin{table}[H]
+\centering
+\caption[Methodological positioning relative to classical and neural sentiment paradigms.]{Architectural and methodological positioning of our deployed analyzer against classical and neural sentiment-analysis paradigms.}
+\label{tab:lit_comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Dimension} & \textbf{Lexicon / Rule Baseline} & \textbf{TF--IDF + LogReg (This Work)} & \textbf{Pretrained Transformer (e.g., RoBERTa)} \\
+\midrule
+Representation & Static polarity dictionary lookup & Sublinear 1--2 word n-grams (11,904 terms) [3] & Contextual subword self-attention embeddings \\
+Training Cost & Zero (manual rules) & 4.57~s fit / 5.67~s refit on CPU [2] & GPU fine-tuning required \\
+Inference Latency & Sub-millisecond & 1.31~ms single / 0.10~ms batch-256 (CPU) & Tens of ms CPU; GPU needed for high QPS \\
+Probabilities & Heuristic score & Native calibrated $p_c$ (log-loss 0.5253) & Softmax (often temperature-scaled) \\
+Interpretability & Explicit word rules & Direct linear feature weights per class & Post-hoc attribution required \\
+Negation / Irony & Shallow window rules & Preserved negation bigrams; weak on irony & Strong contextual irony/negation handling \\
+Typo / Emoji Robustness & Manual emoji map & Fragile to typos/OOV; strips emojis & Subword + emoji-aware pretraining \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Discussion:} Grounded in established information-retrieval weighting [3] and convex linear modeling [2], our deployed TF--IDF + Logistic Regression pipeline occupies a practical engineering sweet spot for CPU-constrained real-time brand monitoring: it trains in seconds, serves calibrated probabilities at 764~posts/s single-record (9,926~posts/s batched), exposes transparent per-class coefficients for auditability, and reproduces 100\% offline. Simultaneously, our Module~6 diagnostics pinpoint exactly where bag-of-n-grams representations saturate---sarcasm, double negation, cross-domain lexical drift, emojis, and typos---motivating hybrid character n-gram features or a fine-tuned transformer encoder as the principled next iteration when GPU budgets and higher contextual accuracy justify the added latency.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\vspace{-3pt}\hrule height 0.5pt\vspace{6pt}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=3pt,topsep=2pt]
+\item Crowdflower, ``Twitter US Airline Sentiment Dataset,'' Kaggle / public archival mirror (\texttt{data/Tweets.csv}, SHA-256 prefix \texttt{ea94b23f41892b29}),\\ \url{https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment}.
+\item F.~Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+\item C.~D.~Manning, P.~Raghavan, and H.~Sch\"utze, \textit{Introduction to Information Retrieval}, Cambridge University Press, 2008.
+\item P.~Virtanen et al., ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \textit{Nature Methods}, vol.~17, pp.~261--272, 2020.
+\item B.~McFee et al., ``librosa: Audio and music signal analysis in Python,'' in \textit{Proceedings of the 14th Python in Science Conference (SciPy)}, pp.~18--25, 2015.
+\item Streamlit Inc., ``Streamlit Documentation: Build and share data apps,'' \url{https://docs.streamlit.io}.
+\end{enumerate}
+
+\end{document}
