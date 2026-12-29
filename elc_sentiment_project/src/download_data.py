@@ -426,6 +426,9 @@ def generate_sample_ecg() -> Dict[str, object]:
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="Phase 1 dataset download & preparation.")
     parser.add_argument(
         "--fetch-only",

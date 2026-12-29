@@ -81,7 +81,10 @@ EXPECTED_ARTIFACTS: Tuple[Path, ...] = (
 
 
 def _needs_phase1() -> bool:
-    has_raw = RAW_DATA_PATH.exists() or FALLBACK_DATA_PATH.exists()
+    has_raw = any(
+        p.exists() and p.stat().st_size > 100_000
+        for p in (RAW_DATA_PATH, FALLBACK_DATA_PATH)
+    )
     required_local = (
         METADATA_PATH,
         TRAIN_PATH,
