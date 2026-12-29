@@ -9,31 +9,31 @@
   ],
   "train_metrics": {
     "samples": 10098,
-    "accuracy": 0.9272,
-    "macro_precision": 0.9306,
-    "macro_recall": 0.8835,
-    "macro_f1": 0.9048,
-    "weighted_precision": 0.9274,
-    "weighted_recall": 0.9272,
-    "weighted_f1": 0.9257,
-    "log_loss": 0.3071,
+    "accuracy": 0.9273,
+    "macro_precision": 0.9307,
+    "macro_recall": 0.8838,
+    "macro_f1": 0.905,
+    "weighted_precision": 0.9275,
+    "weighted_recall": 0.9273,
+    "weighted_f1": 0.9258,
+    "log_loss": 0.3063,
     "per_class": {
       "negative": {
-        "precision": 0.9253,
+        "precision": 0.9254,
         "recall": 0.9843,
         "f1_score": 0.9539,
         "support": 6356
       },
       "neutral": {
-        "precision": 0.9173,
-        "recall": 0.8139,
-        "f1_score": 0.8625,
+        "precision": 0.9172,
+        "recall": 0.813,
+        "f1_score": 0.862,
         "support": 2139
       },
       "positive": {
-        "precision": 0.9493,
-        "recall": 0.8522,
-        "f1_score": 0.8981,
+        "precision": 0.9494,
+        "recall": 0.854,
+        "f1_score": 0.8992,
         "support": 1603
       }
     },
@@ -49,44 +49,44 @@
         18
       ],
       [
-        343,
-        1741,
+        345,
+        1739,
         55
       ],
       [
-        162,
+        159,
         75,
-        1366
+        1369
       ]
     ]
   },
   "val_metrics": {
     "samples": 2164,
-    "accuracy": 0.7902,
-    "macro_precision": 0.755,
-    "macro_recall": 0.6827,
-    "macro_f1": 0.7105,
-    "weighted_precision": 0.7808,
-    "weighted_recall": 0.7902,
-    "weighted_f1": 0.7792,
-    "log_loss": 0.5292,
+    "accuracy": 0.7888,
+    "macro_precision": 0.7529,
+    "macro_recall": 0.6812,
+    "macro_f1": 0.7089,
+    "weighted_precision": 0.7793,
+    "weighted_recall": 0.7888,
+    "weighted_f1": 0.7779,
+    "log_loss": 0.5288,
     "per_class": {
       "negative": {
-        "precision": 0.8198,
-        "recall": 0.9317,
-        "f1_score": 0.8722,
+        "precision": 0.819,
+        "recall": 0.9302,
+        "f1_score": 0.8711,
         "support": 1362
       },
       "neutral": {
-        "precision": 0.6667,
+        "precision": 0.6647,
         "recall": 0.5011,
-        "f1_score": 0.5721,
+        "f1_score": 0.5714,
         "support": 459
       },
       "positive": {
-        "precision": 0.7786,
-        "recall": 0.6152,
-        "f1_score": 0.6873,
+        "precision": 0.7749,
+        "recall": 0.6122,
+        "f1_score": 0.684,
         "support": 343
       }
     },
@@ -97,9 +97,9 @@
     ],
     "confusion_matrix_counts": [
       [
-        1269,
-        61,
-        32
+        1267,
+        62,
+        33
       ],
       [
         201,
@@ -107,27 +107,27 @@
         28
       ],
       [
-        78,
+        79,
         54,
-        211
+        210
       ]
     ]
   },
   "test_metrics": {
     "samples": 2165,
-    "accuracy": 0.7917,
-    "macro_precision": 0.7594,
-    "macro_recall": 0.6858,
-    "macro_f1": 0.7145,
-    "weighted_precision": 0.7831,
-    "weighted_recall": 0.7917,
-    "weighted_f1": 0.7815,
-    "log_loss": 0.5245,
+    "accuracy": 0.7912,
+    "macro_precision": 0.7592,
+    "macro_recall": 0.6856,
+    "macro_f1": 0.7143,
+    "weighted_precision": 0.7827,
+    "weighted_recall": 0.7912,
+    "weighted_f1": 0.7811,
+    "log_loss": 0.5241,
     "per_class": {
       "negative": {
-        "precision": 0.823,
-        "recall": 0.931,
-        "f1_score": 0.8737,
+        "precision": 0.8223,
+        "recall": 0.9303,
+        "f1_score": 0.873,
         "support": 1363
       },
       "neutral": {
@@ -150,8 +150,8 @@
     ],
     "confusion_matrix_counts": [
       [
-        1269,
-        76,
+        1268,
+        77,
         18
       ],
       [
@@ -160,30 +160,30 @@
         31
       ],
       [
-        77,
-        53,
+        78,
+        52,
         214
       ]
     ]
   },
   "generalization_gap": {
-    "val_minus_test_accuracy": -0.0015,
-    "val_minus_test_macro_f1": -0.004,
+    "val_minus_test_accuracy": -0.0024,
+    "val_minus_test_macro_f1": -0.0054,
     "note": "Small val-to-test gap confirms the selected hyperparameters did not overfit the validation split."
   },
   "fit_diagnosis": {
     "status": "mild_overfitting",
-    "single_split_train_acc": 0.9272,
-    "single_split_val_acc": 0.7902,
-    "single_split_acc_gap": 0.137,
-    "single_split_train_log_loss": 0.3071,
-    "single_split_val_log_loss": 0.5292,
-    "single_split_log_loss_gap": 0.2221,
-    "cv_final_train_acc": 0.928,
-    "cv_final_val_acc": 0.7875,
-    "cv_final_acc_gap": 0.1405,
-    "cv_val_acc_gain_last_half": 0.0133,
-    "interpretation": "Mild overfitting typical of high-dimensional TF-IDF linear models: training accuracy (92.72%) exceeds validation (79.02%) by 13.70 pts (5-fold CV gap: 14.05 pts; log-loss gap: 0.2221), while CV accuracy improved by +1.33 pts in the second half of the learning curve — showing strong generalization alongside minor variance."
+    "single_split_train_acc": 0.9273,
+    "single_split_val_acc": 0.7888,
+    "single_split_acc_gap": 0.1385,
+    "single_split_train_log_loss": 0.3063,
+    "single_split_val_log_loss": 0.5288,
+    "single_split_log_loss_gap": 0.2225,
+    "cv_final_train_acc": 0.9282,
+    "cv_final_val_acc": 0.7871,
+    "cv_final_acc_gap": 0.1412,
+    "cv_val_acc_gain_last_half": 0.013,
+    "interpretation": "Mild overfitting typical of high-dimensional TF-IDF linear models: training accuracy (92.73%) exceeds validation (78.88%) by 13.85 pts (5-fold CV gap: 14.12 pts; log-loss gap: 0.2225), while CV accuracy improved by +1.30 pts in the second half of the learning curve — showing strong generalization alongside minor variance."
   },
   "learning_curve": {
     "cv_folds": 5,
@@ -202,10 +202,10 @@
       0.9274,
       0.9296,
       0.9312,
-      0.9315,
-      0.9313,
-      0.9285,
-      0.928
+      0.9316,
+      0.9311,
+      0.9286,
+      0.9282
     ],
     "train_acc_std": [
       0.0026,
@@ -213,8 +213,8 @@
       0.0023,
       0.0023,
       0.0018,
-      0.0012,
       0.001,
+      0.0008,
       0.0015
     ],
     "cv_val_acc_mean": [
@@ -222,103 +222,103 @@
       0.7421,
       0.7583,
       0.7687,
-      0.7742,
-      0.7762,
+      0.7741,
+      0.7754,
       0.7805,
-      0.7875
+      0.7871
     ],
     "cv_val_acc_std": [
       0.0057,
       0.0074,
       0.0071,
       0.0078,
-      0.0052,
-      0.0044,
-      0.0068,
-      0.0095
+      0.005,
+      0.004,
+      0.0063,
+      0.0092
     ],
     "train_log_loss_mean": [
       0.3579,
       0.3355,
       0.3254,
       0.3156,
-      0.3133,
-      0.3114,
-      0.3129,
-      0.3108
+      0.3132,
+      0.311,
+      0.3128,
+      0.3103
     ],
     "train_log_loss_std": [
       0.0046,
       0.0045,
       0.004,
       0.0038,
-      0.0034,
-      0.0029,
-      0.0024,
-      0.003
+      0.0035,
+      0.0025,
+      0.0035,
+      0.0025
     ],
     "cv_val_log_loss_mean": [
       0.664,
-      0.6143,
+      0.6142,
       0.5884,
       0.5711,
-      0.5564,
+      0.5565,
       0.5466,
-      0.5392,
-      0.532
+      0.5395,
+      0.5319
     ],
     "cv_val_log_loss_std": [
       0.0121,
       0.0154,
       0.0142,
-      0.0133,
+      0.0132,
       0.0131,
-      0.0133,
-      0.0145,
+      0.0131,
+      0.014,
       0.0158
     ]
   },
   "test_error_analysis": {
-    "total_errors": 451,
-    "error_rate_pct": 20.83,
-    "mean_confidence_correct": 0.8217,
-    "mean_confidence_wrong": 0.6359,
+    "total_errors": 452,
+    "error_rate_pct": 20.88,
+    "mean_confidence_correct": 0.8222,
+    "mean_confidence_wrong": 0.6356,
     "confusion_pairs": [
       {
         "actual": "neutral",
         "predicted": "negative",
         "count": 196,
-        "pct_of_errors": 43.46
+        "pct_of_errors": 43.36
       },
       {
         "actual": "positive",
         "predicted": "negative",
-        "count": 77,
-        "pct_of_errors": 17.07
+        "count": 78,
+        "pct_of_errors": 17.26
       },
       {
         "actual": "negative",
         "predicted": "neutral",
-        "count": 76,
-        "pct_of_errors": 16.85
+        "count": 77,
+        "pct_of_errors": 17.04
       },
       {
         "actual": "positive",
         "predicted": "neutral",
-        "count": 53,
-        "pct_of_errors": 11.75
+        "count": 52,
+        "pct_of_errors": 11.5
       },
       {
         "actual": "neutral",
         "predicted": "positive",
         "count": 31,
-        "pct_of_errors": 6.87
+        "pct_of_errors": 6.86
       },
       {
         "actual": "negative",
         "predicted": "positive",
         "count": 18,
-        "pct_of_errors": 3.99
+        "pct_of_errors": 3.98
       }
     ]
   },

@@ -2,8 +2,8 @@
   "modality": "Textual Data",
   "records_analyzed": 14640,
   "word_frequency": {
-    "total_cleaned_tokens": 129190,
-    "unique_cleaned_vocab_size": 9101,
+    "total_cleaned_tokens": 129189,
+    "unique_cleaned_vocab_size": 9094,
     "empty_after_cleaning_count": 23,
     "top_20_overall": [
       {
@@ -13,7 +13,7 @@
       },
       {
         "word": "not",
-        "count": 3714,
+        "count": 3713,
         "pct_of_cleaned_tokens": 2.87
       },
       {
@@ -240,8 +240,8 @@
         },
         {
           "word": "not",
-          "count": 196,
-          "pct_of_class_tokens": 1.17
+          "count": 195,
+          "pct_of_class_tokens": 1.16
         },
         {
           "word": "service",
@@ -267,8 +267,8 @@
     }
   },
   "stopword_analysis": {
-    "total_raw_tokens": 238749,
-    "total_standard_stopwords": 113094,
+    "total_raw_tokens": 238739,
+    "total_standard_stopwords": 113091,
     "stopword_pct_of_raw_tokens": 47.37,
     "unique_stopwords_found": 146,
     "negation_stopwords_preserved_total": 5418,
@@ -285,7 +285,7 @@
       },
       {
         "word": "i",
-        "count": 6703,
+        "count": 6702,
         "pct_of_all_tokens": 2.81,
         "pct_of_stopwords": 5.93,
         "kept_in_model_cleaner": false
@@ -299,7 +299,7 @@
       },
       {
         "word": "a",
-        "count": 4590,
+        "count": 4589,
         "pct_of_all_tokens": 1.92,
         "pct_of_stopwords": 4.06,
         "kept_in_model_cleaner": false

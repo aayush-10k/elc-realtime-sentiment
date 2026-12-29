@@ -932,9 +932,11 @@ def plot_length_distributions(df: pd.DataFrame, out_path: Path) -> None:
             color="#2B3440",
             bbox={"boxstyle": "round,pad=0.24", "facecolor": "white", "edgecolor": "#CFD6DF", "alpha": 0.95},
         )
+    max_group_w = max(float(np.max(g)) for g in word_groups)
     ax_word_b.axhline(0, color="#CFD6DF", linewidth=0.8, linestyle="--")
-    ax_word_b.set_ylim(-5.8, max(float(np.max(g)) for g in word_groups) + 3.0)
-    ax_word_b.set_yticks([0, 5, 10, 15, 20, 25, 30, 35])
+    ax_word_b.set_ylim(-5.8, max_group_w + 3.0)
+    tick_step = 5 if max_group_w <= 60 else 10
+    ax_word_b.set_yticks(list(range(0, int(max_group_w) + 1, tick_step)))
     ax_word_b.set_ylabel("Words per Raw Tweet")
     ax_word_b.set_title("Word Count by Sentiment (Outliers Hidden)")
 

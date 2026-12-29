@@ -518,7 +518,7 @@ def run_ecg_modality() -> Dict[str, Any]:
     t_win = np.arange(win_len) / fs
     win_colors = [BLUE, ORANGE, GREEN]
     offsets = [7.0, 0.0, -7.0]
-    for i in range(3):
+    for i in range(min(3, len(windows))):
         start_s = (i * step) / fs
         end_s = start_s + win_len / fs
         ax_win.plot(
@@ -574,7 +574,7 @@ def run_ecg_modality() -> Dict[str, Any]:
         "snr_gain_smooth_z_db": round(snr_smooth_z_db - snr_filt_z_db, 2),
         "snr_note": (
             "DC offset is removed before comparing raw vs filtered ECG because a 0.5 Hz "
-            "high-pass stage intentionally removes baseline/DC (+0.070 mV in clean_ecg_mv)."
+            f"high-pass stage intentionally removes baseline/DC ({float(np.mean(clean_ref)):+.3f} mV in clean_ecg_mv)."
         ),
         "output_png": out_png.relative_to(PROJECT_ROOT).as_posix(),
     }

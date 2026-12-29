@@ -227,9 +227,15 @@ def load_and_normalize(raw_path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]
     df = df.reset_index(drop=True)
     removed_duplicates = raw_row_count - dropped_invalid - int(len(df))
 
+    resolved_raw = raw_path.resolve()
+    try:
+        raw_file_rel = resolved_raw.relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        raw_file_rel = raw_path.name
+
     meta = {
         **info,
-        "raw_file": raw_path.relative_to(PROJECT_ROOT).as_posix(),
+        "raw_file": raw_file_rel,
         "raw_row_count": raw_row_count,
         "raw_columns": raw_columns,
         "dropped_invalid_rows": dropped_invalid,

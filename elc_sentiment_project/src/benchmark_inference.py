@@ -53,7 +53,7 @@ def _latency_stats_ms(samples_ms: np.ndarray) -> Dict[str, float]:
 def _build_data_flow(feature_count: int | None) -> List[str]:
     feat_txt = f"{feature_count:,}-feature" if isinstance(feature_count, int) else "high-dimensional"
     return [
-        "1. Ingestion: User text input (Tab 1) or event-time replay from data/splits/test.csv sorted by tweet_created (Tab 2).",
+        "1. Ingestion: User text input (Tab 1) or event-time replay from data/splits/test.csv sorted by event_time (mapped from raw tweet_created) (Tab 2).",
         "2. Filtering & Cleaning: src.preprocessing.clean_text() strips URLs, @mentions, punctuation, and non-negation stopwords, expands contractions (incl. curly apostrophes), and applies rule-based lemmatization.",
         f"3. Transformation: Serialized TfidfVectorizer transforms cleaned text into a sparse {feat_txt} unigram/bigram vector.",
         "4. Classification: Serialized LogisticRegression computes calibrated probabilities for negative, neutral, and positive classes.",
@@ -66,7 +66,8 @@ def _build_module5_note(
     load_ms: float,
     single_total: Dict[str, float],
     single_tps: float,
-    batch_256_tps: float,
+    batch_max_size: int,
+    batch_max_tps: float,
     clean_share_pct: float,
     n_test: int,
 ) -> List[str]:
@@ -74,7 +75,7 @@ def _build_module5_note(
     return [
         f"Deployed as a Streamlit web app and live dashboard (app.py) with @st.cache_resource, cold-start model loading takes {load_ms:.1f} ms once per server process.",
         f"Over {n_test} unseen test tweets (after 50 warm-up calls), single-record end-to-end latency averages {single_total['mean']:.3f} ms (p50={single_total['p50']:.3f} ms, p95={single_total['p95']:.3f} ms, p99={single_total['p99']:.3f} ms).",
-        f"Steady-state streaming throughput reaches {single_tps:,.0f} posts/sec per single tweet and scales to {batch_256_tps:,.0f} posts/sec at batch size 256 via vectorized TF-IDF.",
+        f"Steady-state streaming throughput reaches {single_tps:,.0f} posts/sec per single tweet and scales to {batch_max_tps:,.0f} posts/sec at batch size {batch_max_size} via vectorized TF-IDF.",
         f"Pure-Python text cleaning accounts for {clean_share_pct:.1f}% of per-tweet latency, keeping end-to-end processing well below interactive human perception thresholds.",
         "Model predictions are deterministic and stable in real time, with calibrated probabilities driving confidence bars, sliding-window negative-% charts, and alert banners.",
         "Measured lag during live simulation comes intentionally from the UI sleep pacing and Streamlit's full-script rerun cycle rather than model inference itself.",
@@ -132,7 +133,8 @@ def main() -> None:
     clean_stats = _latency_stats_ms(clean_ms)
     model_stats = _latency_stats_ms(model_ms)
     total_stats = _latency_stats_ms(total_ms)
-    clean_share_pct = round(100.0 * float(np.sum(clean_ms)) / float(np.sum(total_ms)), 2)
+    total_sum_ms = float(np.sum(total_ms))
+    clean_share_pct = round(100.0 * float(np.sum(clean_ms)) / total_sum_ms, 2) if total_sum_ms > 0 else 0.0
     model_share_pct = round(100.0 - clean_share_pct, 2)
 
     # 4. Micro-batch latency & throughput scaling (batch sizes 1, 16, 64, 256)
@@ -171,7 +173,8 @@ def main() -> None:
             }
         )
 
-    batch_256_tps = batch_results[-1]["throughput_posts_per_sec"]
+    batch_max_size = batch_results[-1]["batch_size"]
+    batch_max_tps = batch_results[-1]["throughput_posts_per_sec"]
     meta_info = json.loads(MODEL_META_PATH.read_text(encoding="utf-8")) if MODEL_META_PATH.exists() else {}
     feature_count = meta_info.get("feature_count")
     if feature_count is None and hasattr(pipe, "named_steps") and "tfidf" in pipe.named_steps:
@@ -180,7 +183,8 @@ def main() -> None:
         load_ms=cold_start_load_ms,
         single_total=total_stats,
         single_tps=single_tps,
-        batch_256_tps=batch_256_tps,
+        batch_max_size=batch_max_size,
+        batch_max_tps=batch_max_tps,
         clean_share_pct=clean_share_pct,
         n_test=len(bench_texts),
     )
@@ -194,7 +198,7 @@ def main() -> None:
             "platform": platform.platform(),
         },
         "model_path": MODEL_PATH.relative_to(PROJECT_ROOT).as_posix(),
-        "feature_count": meta_info.get("feature_count"),
+        "feature_count": feature_count,
         "cold_start_load_ms": round(cold_start_load_ms, 2),
         "warmup_calls": warmup_n,
         "single_record_benchmark": {

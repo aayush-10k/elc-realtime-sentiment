@@ -9,8 +9,8 @@
   ],
   "corpus_tfidf_stats": {
     "documents": 10098,
-    "vocabulary_size": 11914,
-    "nonzero_entries": 117166,
+    "vocabulary_size": 11913,
+    "nonzero_entries": 117171,
     "sparsity_pct": 99.9026
   },
   "demo_5_matrix_stats": {
@@ -77,7 +77,7 @@
       ],
       "step4_cleaned_text": "flight delay hour no reason given sure love fly airline whatajoke",
       "step5_tfidf": {
-        "vector_length": 11914,
+        "vector_length": 11913,
         "nonzero_features": 17,
         "top_weighted_terms": [
           {
@@ -188,40 +188,40 @@
       ],
       "step4_cleaned_text": "wtf pay direct flight purpose not stop fuel exhaust frequent flier nothing inconvenience",
       "step5_tfidf": {
-        "vector_length": 11914,
+        "vector_length": 11913,
         "nonzero_features": 18,
         "top_weighted_terms": [
           {
             "term": "nothing inconvenience",
-            "tfidf_weight": 0.3014
+            "tfidf_weight": 0.3015
           },
           {
             "term": "pay direct",
-            "tfidf_weight": 0.3014
+            "tfidf_weight": 0.3015
           },
           {
             "term": "not stop",
-            "tfidf_weight": 0.2918
+            "tfidf_weight": 0.292
           },
           {
             "term": "frequent flier",
-            "tfidf_weight": 0.2845
+            "tfidf_weight": 0.2846
           },
           {
             "term": "exhaust",
-            "tfidf_weight": 0.2845
+            "tfidf_weight": 0.2846
           },
           {
             "term": "purpose",
-            "tfidf_weight": 0.269
+            "tfidf_weight": 0.2691
           },
           {
             "term": "fuel",
-            "tfidf_weight": 0.2556
+            "tfidf_weight": 0.2557
           },
           {
             "term": "flier",
-            "tfidf_weight": 0.2482
+            "tfidf_weight": 0.2483
           }
         ]
       }
@@ -284,7 +284,7 @@
       ],
       "step4_cleaned_text": "airport snow removal method keep good work folk cessnas become",
       "step5_tfidf": {
-        "vector_length": 11914,
+        "vector_length": 11913,
         "nonzero_features": 19,
         "top_weighted_terms": [
           {
@@ -379,7 +379,7 @@
       ],
       "step4_cleaned_text": "got right safety demonstration corporate funny reserv not corny",
       "step5_tfidf": {
-        "vector_length": 11914,
+        "vector_length": 11913,
         "nonzero_features": 8,
         "top_weighted_terms": [
           {
@@ -464,7 +464,7 @@
       ],
       "step4_cleaned_text": "thanks send kid destinationdragon concert vegas awesome",
       "step5_tfidf": {
-        "vector_length": 11914,
+        "vector_length": 11913,
         "nonzero_features": 8,
         "top_weighted_terms": [
           {

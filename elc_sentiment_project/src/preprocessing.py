@@ -20,18 +20,19 @@ ALPHA_TOKEN_RE = re.compile(r"[a-z']+")
 MULTI_SPACE_RE = re.compile(r"\s+")
 APOSTROPHE_RE = re.compile(r"[\u2018\u2019\u02bc\u2032]")
 
-# Common English contraction expansions (applied before stripping punctuation)
+# Word-boundary contraction expansions (applied before stripping punctuation;
+# prevents corrupting single-quoted words like 'request' or terms like C'mon/A'dam)
 CONTRACTIONS: Dict[str, str] = {
-    "ain't": "is not",
-    "can't": "can not",
-    "won't": "will not",
-    "shan't": "shall not",
-    "n't": " not",
-    "'re": " are",
-    "'ve": " have",
-    "'ll": " will",
-    "'m": " am",
-    "'d": " would",
+    r"\bain't\b": "is not",
+    r"\bcan't\b": "can not",
+    r"\bwon't\b": "will not",
+    r"\bshan't\b": "shall not",
+    r"([a-z])n't\b": r"\1 not",
+    r"([a-z])'re\b": r"\1 are",
+    r"([a-z])'ve\b": r"\1 have",
+    r"([a-z])'ll\b": r"\1 will",
+    r"([a-z])'m\b": r"\1 am",
+    r"([a-z])'d\b": r"\1 would",
 }
 
 # Standard English stopword list (used for Module 1 EDA stopword reporting)
@@ -153,10 +154,15 @@ PROTECTED_WORDS = frozenset(
 )
 
 
+_CONTRACTION_PATTERNS = tuple(
+    (re.compile(pattern), replacement) for pattern, replacement in CONTRACTIONS.items()
+)
+
+
 def _expand_contractions(text: str) -> str:
     text = APOSTROPHE_RE.sub("'", text)
-    for pattern, replacement in CONTRACTIONS.items():
-        text = text.replace(pattern, replacement)
+    for pattern, replacement in _CONTRACTION_PATTERNS:
+        text = pattern.sub(replacement, text)
     return text
 
 

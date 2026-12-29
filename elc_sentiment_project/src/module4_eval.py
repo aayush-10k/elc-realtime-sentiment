@@ -13,6 +13,7 @@ exports:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -260,8 +261,18 @@ def _explain_prediction(
 
     # Error diagnosis heuristics grounded in the actual TF-IDF + LogisticRegression behavior
     lower = raw_text.lower()
-    has_emoticon = any(em in raw_text for em in (":(", ":-(", ":)", ":-)", ";)", ":D", ":/", ":'("))
-    has_emoji = any(ord(ch) > 0x2000 for ch in raw_text)
+    raw_no_urls = re.sub(r"https?://\S+|www\.\S+", " ", raw_text, flags=re.IGNORECASE)
+    has_emoticon = bool(
+        re.search(r"(?<!\w)(?:[:;=][\-^']?[)D(PpOo/\\|]|:\'\()", raw_no_urls)
+    )
+    has_emoji = any(
+        (0x2190 <= ord(ch) <= 0x21FF)
+        or (0x2300 <= ord(ch) <= 0x23FF)
+        or (0x2600 <= ord(ch) <= 0x27BF)
+        or (0x2B00 <= ord(ch) <= 0x2BFF)
+        or (ord(ch) >= 0x1F000)
+        for ch in raw_text
+    )
     dropped_cue = ""
     if has_emoji and has_emoticon:
         dropped_cue = " (emoji/emoticon stripped)"

@@ -186,7 +186,8 @@ def load_stream_data() -> pd.DataFrame:
 
 def _escape_md(text: str) -> str:
     """Escape Markdown/LaTeX metacharacters when interpolating untrusted/raw text."""
-    return re.sub(r"([\\`*_{}\[\]()#+\-!|$])", r"\\\1", text)
+    collapsed = re.sub(r"[\r\n]+", " ", text)
+    return re.sub(r"([\\`*_{}\[\]()#+\-!|$~><])", r"\\\1", collapsed)
 
 
 def compute_rolling_series(
@@ -319,7 +320,9 @@ def _render_sidebar(
         if acc is not None and macro_f1 is not None:
             st.write(f"{split_lbl} Accuracy: **{acc * 100:.2f}%**")
             st.write(f"{split_lbl} Macro-F1: **{macro_f1 * 100:.2f}%**")
-        st.write(f"Features: **{model_meta.get('feature_count', '—'):,}** TF-IDF n-grams")
+        fc = model_meta.get("feature_count")
+        fc_txt = f"**{fc:,}**" if isinstance(fc, int) and not isinstance(fc, bool) else "**—**"
+        st.write(f"Features: {fc_txt} TF-IDF n-grams")
         st.write(f"Runtime: `sklearn {model_meta.get('sklearn_version', '—')}`")
 
     st.sidebar.divider()
@@ -438,7 +441,8 @@ def _render_live_tab(pipe: Any) -> None:
             if res["is_empty_cleaned"]:
                 st.warning(
                     "No alphabetic tokens remained after cleaning (e.g., emoji-only or URL-only input), "
-                    "so TF-IDF produced an all-zero vector and predictions reflect the model's class priors."
+                    "so TF-IDF produced an all-zero vector and the prediction falls back to the model's "
+                    "fitted intercept baseline (neutral-leaning rather than overall training class priors)."
                 )
 
     with right_col:
@@ -499,8 +503,8 @@ def _render_stream_tab(
 ) -> None:
     st.subheader("Simulated Real-Time Tweet Stream Dashboard")
     st.caption(
-        "Replays the unseen held-out test split sorted chronologically by `tweet_created` "
-        "(**event-time**) while recording live inference timestamps (**processing-time**)."
+        "Replays the unseen held-out test split sorted chronologically by `event_time` "
+        "(mapped from raw `tweet_created`; **event-time**) while recording live inference timestamps (**processing-time**)."
     )
 
     total_stream = len(stream_df)
@@ -686,7 +690,7 @@ def _render_insights_tab() -> None:
         b3.metric("Single Throughput", f"{sr.get('throughput_posts_per_sec', 0):,.0f} posts/s")
         mb = bench.get("micro_batch_benchmark", [])
         if mb:
-            b4.metric("Batch-256 Throughput", f"{mb[-1]['throughput_posts_per_sec']:,.0f} posts/s")
+            b4.metric(f"Batch-{mb[-1]['batch_size']} Throughput", f"{mb[-1]['throughput_posts_per_sec']:,.0f} posts/s")
 
         if mb:
             mb_df = pd.DataFrame(mb)

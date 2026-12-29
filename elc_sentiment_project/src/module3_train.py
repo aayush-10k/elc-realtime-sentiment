@@ -179,7 +179,7 @@ def _build_module3_note(
         "Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct.",
         "TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams.",
         f"We trained a lightweight Logistic Regression classifier ({reg_label}, class_weight={cw_label}) alongside LinearSVC and Decision Tree benchmarks.",
-        f"Selected via an equal accuracy/macro-F1 validation criterion, the model trained in {best_entry['train_time_s']:.3f}s on {train_rows:,} tweets with calibrated probabilities.",
+        f"Selected via an equal accuracy/macro-F1 validation criterion, the candidate fit in {best_entry['train_time_s']:.3f}s on {train_rows:,} tweets with calibrated probabilities.",
         f"On the {val_rows:,}-tweet validation split, it achieved {best_entry['val_accuracy'] * 100:.2f}% accuracy, {best_entry['val_macro_f1'] * 100:.2f}% macro-F1, and {best_entry['val_log_loss']:.4f} log-loss.",
         "Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4.",
     ]

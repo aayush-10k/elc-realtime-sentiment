@@ -2,7 +2,7 @@
   "module": "Module 3 — Feature Extraction & Model Building (Option A: ML)",
   "selection_criterion": "Highest equal-weighted average of validation accuracy and validation macro-F1 among deployable LogisticRegression models (calibrated predict_proba required for dashboard confidence bars and spike alerting). Tie-breakers: higher macro-F1, lower log-loss.",
   "selected_model": "logreg_c2_default",
-  "selection_rationale": "Selected logreg_c2_default because it achieved the highest composite score (0.7504: val_accuracy=0.7902, val_macro_f1=0.7105, val_log_loss=0.5292) among calibrated LogisticRegression configs.",
+  "selection_rationale": "Selected logreg_c2_default because it achieved the highest composite score (0.7488: val_accuracy=0.7888, val_macro_f1=0.7089, val_log_loss=0.5288) among calibrated LogisticRegression configs.",
   "tfidf_params": {
     "ngram_range": [
       1,
@@ -27,22 +27,22 @@
         "random_state": 42,
         "alpha": 1.0
       },
-      "tfidf_vocab_size": 11914,
-      "train_time_s": 4.8779,
-      "train_accuracy": 0.8897,
-      "val_accuracy": 0.786,
-      "train_val_acc_gap": 0.1036,
-      "val_macro_precision": 0.7577,
-      "val_macro_recall": 0.6667,
-      "val_macro_f1": 0.6995,
-      "val_weighted_f1": 0.7722,
-      "val_log_loss": 0.5418,
+      "tfidf_vocab_size": 11913,
+      "train_time_s": 2.7775,
+      "train_accuracy": 0.8876,
+      "val_accuracy": 0.787,
+      "train_val_acc_gap": 0.1006,
+      "val_macro_precision": 0.7595,
+      "val_macro_recall": 0.6674,
+      "val_macro_f1": 0.7005,
+      "val_weighted_f1": 0.773,
+      "val_log_loss": 0.5417,
       "val_per_class_f1": {
-        "negative": 0.8692,
-        "neutral": 0.5659,
-        "positive": 0.6633
+        "negative": 0.8699,
+        "neutral": 0.5648,
+        "positive": 0.6667
       },
-      "selection_score_acc_macro_f1_avg": 0.7428
+      "selection_score_acc_macro_f1_avg": 0.7437
     },
     {
       "name": "logreg_c1_balanced",
@@ -55,22 +55,22 @@
         "random_state": 42,
         "alpha": 1.0
       },
-      "tfidf_vocab_size": 11914,
-      "train_time_s": 2.9497,
-      "train_accuracy": 0.8987,
-      "val_accuracy": 0.7694,
-      "train_val_acc_gap": 0.1293,
-      "val_macro_precision": 0.7062,
-      "val_macro_recall": 0.7306,
-      "val_macro_f1": 0.717,
-      "val_weighted_f1": 0.7737,
-      "val_log_loss": 0.5851,
+      "tfidf_vocab_size": 11913,
+      "train_time_s": 2.5479,
+      "train_accuracy": 0.8977,
+      "val_accuracy": 0.7703,
+      "train_val_acc_gap": 0.1274,
+      "val_macro_precision": 0.7069,
+      "val_macro_recall": 0.7311,
+      "val_macro_f1": 0.7177,
+      "val_weighted_f1": 0.7744,
+      "val_log_loss": 0.5847,
       "val_per_class_f1": {
-        "negative": 0.8506,
-        "neutral": 0.6002,
-        "positive": 0.7001
+        "negative": 0.8512,
+        "neutral": 0.6027,
+        "positive": 0.6992
       },
-      "selection_score_acc_macro_f1_avg": 0.7432
+      "selection_score_acc_macro_f1_avg": 0.744
     },
     {
       "name": "logreg_c2_default",
@@ -83,22 +83,22 @@
         "random_state": 42,
         "alpha": 0.5
       },
-      "tfidf_vocab_size": 11914,
-      "train_time_s": 2.8817,
-      "train_accuracy": 0.9272,
-      "val_accuracy": 0.7902,
-      "train_val_acc_gap": 0.137,
-      "val_macro_precision": 0.755,
-      "val_macro_recall": 0.6827,
-      "val_macro_f1": 0.7105,
-      "val_weighted_f1": 0.7792,
-      "val_log_loss": 0.5292,
+      "tfidf_vocab_size": 11913,
+      "train_time_s": 6.0116,
+      "train_accuracy": 0.9273,
+      "val_accuracy": 0.7888,
+      "train_val_acc_gap": 0.1385,
+      "val_macro_precision": 0.7529,
+      "val_macro_recall": 0.6812,
+      "val_macro_f1": 0.7089,
+      "val_weighted_f1": 0.7779,
+      "val_log_loss": 0.5288,
       "val_per_class_f1": {
-        "negative": 0.8722,
-        "neutral": 0.5721,
-        "positive": 0.6873
+        "negative": 0.8711,
+        "neutral": 0.5714,
+        "positive": 0.684
       },
-      "selection_score_acc_macro_f1_avg": 0.7504
+      "selection_score_acc_macro_f1_avg": 0.7488
     },
     {
       "name": "linear_svc_ref",
@@ -110,22 +110,22 @@
         "dual": "auto",
         "random_state": 42
       },
-      "tfidf_vocab_size": 11914,
-      "train_time_s": 0.5734,
-      "train_accuracy": 0.9759,
-      "val_accuracy": 0.7847,
-      "train_val_acc_gap": 0.1913,
-      "val_macro_precision": 0.7369,
-      "val_macro_recall": 0.6926,
-      "val_macro_f1": 0.7106,
-      "val_weighted_f1": 0.7762,
+      "tfidf_vocab_size": 11913,
+      "train_time_s": 0.5693,
+      "train_accuracy": 0.976,
+      "val_accuracy": 0.7851,
+      "train_val_acc_gap": 0.1909,
+      "val_macro_precision": 0.7378,
+      "val_macro_recall": 0.6928,
+      "val_macro_f1": 0.7111,
+      "val_weighted_f1": 0.7766,
       "val_log_loss": null,
       "val_per_class_f1": {
-        "negative": 0.8674,
+        "negative": 0.8678,
         "neutral": 0.5568,
-        "positive": 0.7077
+        "positive": 0.7088
       },
-      "selection_score_acc_macro_f1_avg": 0.7476
+      "selection_score_acc_macro_f1_avg": 0.7481
     },
     {
       "name": "decision_tree_ref",
@@ -136,32 +136,32 @@
         "max_depth": 30,
         "random_state": 42
       },
-      "tfidf_vocab_size": 11914,
-      "train_time_s": 1.1386,
-      "train_accuracy": 0.8076,
-      "val_accuracy": 0.6733,
-      "train_val_acc_gap": 0.1343,
-      "val_macro_precision": 0.6409,
-      "val_macro_recall": 0.6391,
-      "val_macro_f1": 0.6247,
-      "val_weighted_f1": 0.6881,
-      "val_log_loss": 3.8845,
+      "tfidf_vocab_size": 11913,
+      "train_time_s": 1.1309,
+      "train_accuracy": 0.8075,
+      "val_accuracy": 0.6742,
+      "train_val_acc_gap": 0.1333,
+      "val_macro_precision": 0.6429,
+      "val_macro_recall": 0.6447,
+      "val_macro_f1": 0.6289,
+      "val_weighted_f1": 0.6895,
+      "val_log_loss": 3.8452,
       "val_per_class_f1": {
-        "negative": 0.7719,
+        "negative": 0.7707,
         "neutral": 0.514,
-        "positive": 0.588
+        "positive": 0.6019
       },
-      "selection_score_acc_macro_f1_avg": 0.649
+      "selection_score_acc_macro_f1_avg": 0.6515
     }
   ],
   "module3_note_line_count": 7,
   "module3_note_lines": [
-    "We extracted TF-IDF unigram and bigram features (max 15,000, min_df=2, sublinear_tf=True) producing 11,914 terms from cleaned tweets.",
+    "We extracted TF-IDF unigram and bigram features (max 15,000, min_df=2, sublinear_tf=True) producing 11,913 terms from cleaned tweets.",
     "Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct.",
     "TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams.",
     "We trained a lightweight Logistic Regression classifier (alpha=0.5, class_weight=default) alongside LinearSVC and Decision Tree benchmarks.",
-    "Selected via an equal accuracy/macro-F1 validation criterion, the model trained in 2.882s on 10,098 tweets with calibrated probabilities.",
-    "On the 2,164-tweet validation split, it achieved 79.02% accuracy, 71.05% macro-F1, and 0.5292 log-loss.",
+    "Selected via an equal accuracy/macro-F1 validation criterion, the candidate fit in 6.012s on 10,098 tweets with calibrated probabilities.",
+    "On the 2,164-tweet validation split, it achieved 78.88% accuracy, 70.89% macro-F1, and 0.5288 log-loss.",
     "Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4."
   ]
 }

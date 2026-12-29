@@ -6,9 +6,9 @@
     "samples_demonstrated": 5,
     "corpus_tfidf_shape": [
       10098,
-      11914
+      11913
     ],
-    "corpus_tfidf_nonzero": 117166,
+    "corpus_tfidf_nonzero": 117171,
     "corpus_tfidf_sparsity_pct": 99.9026,
     "demo_5_tfidf_shape": [
       5,
