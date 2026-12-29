@@ -7,7 +7,7 @@ End-to-end **Real-Time Data Analysis** project implementing all 6 modules of `As
 3. **Module 3 (Feature Extraction & ML Model):** Pure scikit-learn `TfidfVectorizer` (unigrams + bigrams, `sublinear_tf=True`) + `LogisticRegression` pipeline (`models/sentiment_pipeline.joblib`, zero custom callables for pickle safety).
 4. **Module 4 (Evaluation & Analysis):** Held-out validation/test metrics, confusion matrix, 5-fold stratified learning curves (accuracy & log-loss), fit diagnosis, and a 20-tweet unseen error-analysis slice.
 5. **Module 5 (Real-Time Deployment & Dashboard):** Streamlit 3-tab app (`app.py`) with live single-text analyzer, event-time stream replay dashboard, sliding-window negative spike & emergency keyword alerts, latency/throughput tracking, and report gallery.
-6. **Module 6 (AI Exploration Experiments):** Unexpected/OOD stress tests (`15`), student-authored real-world domain-shift tests (`15`), and controlled single-condition perturbations (`10 × 4 = 40` pairs) with probability-shift heatmap.
+6. **Module 6 (AI Exploration Experiments):** Unexpected/OOD stress tests (`15`), everyday real-world domain-shift tests (`15`), and controlled single-condition perturbations (`10 × 4 = 40` pairs) with probability-shift heatmap.
 
 > **Primary Modality:** `Textual Data` (real tweets from [Twitter US Airline Sentiment](https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment)).  
 > **Module 2 Image / Audio / ECG Samples:** Deterministic synthetic benchmark files stored locally in `data/samples/` so the entire project runs **100% offline** after Phase 1.

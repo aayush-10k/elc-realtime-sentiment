@@ -180,10 +180,10 @@ def _should_restore_e(base: str, endings: tuple[str, ...]) -> bool:
 
 def lemmatize_token(token: str) -> str:
     """Lightweight rule-based lemmatizer safe for social media English text."""
-    if len(token) <= 3 or token in PROTECTED_WORDS:
-        return token
     if token in IRREGULAR_LEMMAS:
         return IRREGULAR_LEMMAS[token]
+    if len(token) <= 3 or token in PROTECTED_WORDS:
+        return token
 
     # Plurals ending in -ies -> -y (e.g., stories -> story)
     if len(token) > 4 and token.endswith("ies"):

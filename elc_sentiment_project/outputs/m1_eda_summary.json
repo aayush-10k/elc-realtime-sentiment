@@ -3,7 +3,7 @@
   "records_analyzed": 14640,
   "word_frequency": {
     "total_cleaned_tokens": 129189,
-    "unique_cleaned_vocab_size": 9094,
+    "unique_cleaned_vocab_size": 9093,
     "empty_after_cleaning_count": 23,
     "top_20_overall": [
       {
@@ -18,8 +18,8 @@
       },
       {
         "word": "get",
-        "count": 1623,
-        "pct_of_cleaned_tokens": 1.26
+        "count": 2091,
+        "pct_of_cleaned_tokens": 1.62
       },
       {
         "word": "no",
@@ -120,14 +120,14 @@
           "pct_of_class_tokens": 3.48
         },
         {
+          "word": "get",
+          "count": 1498,
+          "pct_of_class_tokens": 1.65
+        },
+        {
           "word": "no",
           "count": 1327,
           "pct_of_class_tokens": 1.46
-        },
-        {
-          "word": "get",
-          "count": 1199,
-          "pct_of_class_tokens": 1.32
         },
         {
           "word": "hour",
@@ -173,8 +173,8 @@
         },
         {
           "word": "get",
-          "count": 272,
-          "pct_of_class_tokens": 1.27
+          "count": 341,
+          "pct_of_class_tokens": 1.59
         },
         {
           "word": "need",
@@ -234,6 +234,11 @@
           "pct_of_class_tokens": 1.5
         },
         {
+          "word": "get",
+          "count": 252,
+          "pct_of_class_tokens": 1.5
+        },
+        {
           "word": "great",
           "count": 236,
           "pct_of_class_tokens": 1.4
@@ -257,11 +262,6 @@
           "word": "make",
           "count": 154,
           "pct_of_class_tokens": 0.92
-        },
-        {
-          "word": "love",
-          "count": 153,
-          "pct_of_class_tokens": 0.91
         }
       ]
     }
@@ -489,7 +489,7 @@
         "digits": 1,
         "non_ascii_chars": 0
       },
-      "cleaned_text": "used call back feature operator regard flight got call hour late flightr got hung pleasehelp"
+      "cleaned_text": "used call back feature operator regard flight get call hour late flightr get hung pleasehelp"
     },
     {
       "record_id": "569969447764566016",
@@ -667,7 +667,7 @@
         "digits": 0,
         "non_ascii_chars": 1
       },
-      "cleaned_text": "got right safety demonstration corporate funny reserv not corny"
+      "cleaned_text": "get right safety demonstration corporate funny reserv not corny"
     },
     {
       "record_id": "569962709057298432",
@@ -726,7 +726,7 @@
         "digits": 0,
         "non_ascii_chars": 0
       },
-      "cleaned_text": "well got comp multiple bag make day"
+      "cleaned_text": "well get comp multiple bag make day"
     }
   ],
   "text_length_distribution": {

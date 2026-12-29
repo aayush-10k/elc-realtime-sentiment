@@ -1,10 +1,10 @@
 {
-  "trained_at_utc": "2026-12-29T05:24:28.850272+00:00",
+  "trained_at_utc": "2026-12-29T06:20:46.144397+00:00",
   "python_version": "3.12.16",
   "sklearn_version": "1.10.0",
   "joblib_version": "1.6.0",
   "model_path": "models/sentiment_pipeline.joblib",
-  "model_size_bytes": 397104,
+  "model_size_bytes": 396794,
   "selected_model_name": "logreg_c2_default",
   "model_family": "TfidfVectorizer + LogisticRegression",
   "pickle_safe_no_custom_callables": true,
@@ -24,7 +24,7 @@
     "random_state": 42,
     "alpha": 0.5
   },
-  "feature_count": 11913,
+  "feature_count": 11904,
   "label_order": [
     "negative",
     "neutral",
@@ -32,144 +32,144 @@
   ],
   "train_rows": 10098,
   "val_rows": 2164,
-  "train_time_s": 4.0108,
-  "train_accuracy": 0.9273,
-  "val_accuracy": 0.7888,
-  "val_macro_precision": 0.7529,
-  "val_macro_recall": 0.6812,
-  "val_macro_f1": 0.7089,
+  "train_time_s": 5.6711,
+  "train_accuracy": 0.9265,
+  "val_accuracy": 0.7884,
+  "val_macro_precision": 0.7517,
+  "val_macro_recall": 0.6819,
+  "val_macro_f1": 0.7091,
   "val_weighted_f1": 0.7779,
-  "val_log_loss": 0.5288,
+  "val_log_loss": 0.5297,
   "val_per_class_f1": {
-    "negative": 0.8711,
+    "negative": 0.8708,
     "neutral": 0.5714,
-    "positive": 0.684
+    "positive": 0.6852
   },
   "top_ngrams_per_class": {
     "negative": [
       {
         "term": "not",
-        "coef": 5.613
+        "coef": 5.6686
       },
       {
         "term": "hour",
-        "coef": 5.2737
+        "coef": 5.2425
       },
       {
         "term": "no",
-        "coef": 4.0909
+        "coef": 4.0906
       },
       {
         "term": "delay",
-        "coef": 3.9274
+        "coef": 3.9378
       },
       {
         "term": "bad",
-        "coef": 3.6677
-      },
-      {
-        "term": "hrs",
-        "coef": 3.531
+        "coef": 3.6691
       },
       {
         "term": "hold",
-        "coef": 3.5224
+        "coef": 3.5315
+      },
+      {
+        "term": "hrs",
+        "coef": 3.5264
       },
       {
         "term": "bag",
-        "coef": 3.2946
+        "coef": 3.2648
       },
       {
         "term": "customer",
-        "coef": 2.9748
+        "coef": 2.989
       },
       {
         "term": "nothing",
-        "coef": 2.9596
+        "coef": 2.9478
       }
     ],
     "neutral": [
       {
         "term": "hi",
-        "coef": 2.066
+        "coef": 2.0808
       },
       {
         "term": "carry",
-        "coef": 1.849
+        "coef": 1.8443
       },
       {
         "term": "mexico",
-        "coef": 1.7684
+        "coef": 1.7622
       },
       {
         "term": "discount",
-        "coef": 1.691
+        "coef": 1.6961
       },
       {
         "term": "apply",
-        "coef": 1.6669
+        "coef": 1.664
       },
       {
         "term": "possible",
-        "coef": 1.6053
+        "coef": 1.6051
       },
       {
         "term": "chance",
-        "coef": 1.5321
+        "coef": 1.5582
       },
       {
         "term": "destinationdragon",
-        "coef": 1.5055
+        "coef": 1.5017
       },
       {
         "term": "question",
-        "coef": 1.5003
+        "coef": 1.5016
       },
       {
         "term": "not delay",
-        "coef": 1.495
+        "coef": 1.4956
       }
     ],
     "positive": [
       {
         "term": "thanks",
-        "coef": 5.7054
+        "coef": 5.7857
       },
       {
         "term": "thank",
-        "coef": 5.2422
+        "coef": 5.2803
       },
       {
         "term": "great",
-        "coef": 4.9646
+        "coef": 4.9479
       },
       {
         "term": "love",
-        "coef": 4.1144
+        "coef": 4.0868
       },
       {
         "term": "awesome",
-        "coef": 4.0342
+        "coef": 4.0281
       },
       {
         "term": "not wait",
-        "coef": 3.3418
+        "coef": 3.3109
       },
       {
         "term": "amaz",
-        "coef": 3.2679
+        "coef": 3.2797
       },
       {
         "term": "good",
-        "coef": 2.7131
+        "coef": 2.738
+      },
+      {
+        "term": "thx",
+        "coef": 2.6565
       },
       {
         "term": "kudo",
-        "coef": 2.6549
-      },
-      {
-        "term": "wonderful",
-        "coef": 2.6446
+        "coef": 2.6503
       }
     ]
   },

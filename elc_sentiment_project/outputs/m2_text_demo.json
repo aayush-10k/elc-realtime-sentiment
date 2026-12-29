@@ -9,9 +9,9 @@
   ],
   "corpus_tfidf_stats": {
     "documents": 10098,
-    "vocabulary_size": 11913,
-    "nonzero_entries": 117171,
-    "sparsity_pct": 99.9026
+    "vocabulary_size": 11904,
+    "nonzero_entries": 117300,
+    "sparsity_pct": 99.9024
   },
   "demo_5_matrix_stats": {
     "shape": [
@@ -77,7 +77,7 @@
       ],
       "step4_cleaned_text": "flight delay hour no reason given sure love fly airline whatajoke",
       "step5_tfidf": {
-        "vector_length": 11913,
+        "vector_length": 11904,
         "nonzero_features": 17,
         "top_weighted_terms": [
           {
@@ -188,7 +188,7 @@
       ],
       "step4_cleaned_text": "wtf pay direct flight purpose not stop fuel exhaust frequent flier nothing inconvenience",
       "step5_tfidf": {
-        "vector_length": 11913,
+        "vector_length": 11904,
         "nonzero_features": 18,
         "top_weighted_terms": [
           {
@@ -284,7 +284,7 @@
       ],
       "step4_cleaned_text": "airport snow removal method keep good work folk cessnas become",
       "step5_tfidf": {
-        "vector_length": 11913,
+        "vector_length": 11904,
         "nonzero_features": 19,
         "top_weighted_terms": [
           {
@@ -367,7 +367,7 @@
         "corny"
       ],
       "step3d_lemmatized_tokens": [
-        "got",
+        "get",
         "right",
         "safety",
         "demonstration",
@@ -377,42 +377,42 @@
         "not",
         "corny"
       ],
-      "step4_cleaned_text": "got right safety demonstration corporate funny reserv not corny",
+      "step4_cleaned_text": "get right safety demonstration corporate funny reserv not corny",
       "step5_tfidf": {
-        "vector_length": 11913,
+        "vector_length": 11904,
         "nonzero_features": 8,
         "top_weighted_terms": [
           {
-            "term": "got right",
-            "tfidf_weight": 0.4772
+            "term": "get right",
+            "tfidf_weight": 0.449
           },
           {
             "term": "reserv",
-            "tfidf_weight": 0.4259
+            "tfidf_weight": 0.4418
           },
           {
             "term": "corporate",
-            "tfidf_weight": 0.4093
+            "tfidf_weight": 0.4245
           },
           {
             "term": "funny",
-            "tfidf_weight": 0.3897
+            "tfidf_weight": 0.4042
           },
           {
             "term": "safety",
-            "tfidf_weight": 0.3518
+            "tfidf_weight": 0.3649
           },
           {
             "term": "right",
-            "tfidf_weight": 0.2754
+            "tfidf_weight": 0.2857
           },
           {
-            "term": "got",
-            "tfidf_weight": 0.2346
+            "term": "get",
+            "tfidf_weight": 0.1635
           },
           {
             "term": "not",
-            "tfidf_weight": 0.1298
+            "tfidf_weight": 0.1347
           }
         ]
       }
@@ -464,7 +464,7 @@
       ],
       "step4_cleaned_text": "thanks send kid destinationdragon concert vegas awesome",
       "step5_tfidf": {
-        "vector_length": 11913,
+        "vector_length": 11904,
         "nonzero_features": 8,
         "top_weighted_terms": [
           {

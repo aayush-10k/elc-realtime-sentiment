@@ -45,9 +45,9 @@
       }
     },
     "empty_vector_baseline_probs": {
-      "negative": 0.3576,
-      "neutral": 0.5127,
-      "positive": 0.1297
+      "negative": 0.3583,
+      "neutral": 0.5115,
+      "positive": 0.1302
     }
   },
   "exp2_realworld": {
@@ -56,10 +56,10 @@
     "correct": 10,
     "realworld_accuracy": 0.6667,
     "realworld_macro_f1": 0.6627,
-    "heldout_test_accuracy": 0.7912,
-    "heldout_test_macro_f1": 0.7143,
-    "accuracy_delta_vs_test": -0.1245,
-    "macro_f1_delta_vs_test": -0.0516,
+    "heldout_test_accuracy": 0.7903,
+    "heldout_test_macro_f1": 0.7118,
+    "accuracy_delta_vs_test": -0.1236,
+    "macro_f1_delta_vs_test": -0.0491,
     "by_domain": {
       "Apps": {
         "total": 3,
@@ -87,7 +87,7 @@
         "accuracy_pct": 100.0
       }
     },
-    "domain_shift_note": "Real-world student sentences span 5 non-aviation domains (college, food, apps, weather, travel), yielding 66.67% accuracy vs 79.12% on held-out airline tweets (delta -12.45 pts). Small sample size (n=15) means each sentence shifts accuracy by 6.7 pts; top negative airline TF-IDF weights ('not', 'hour', 'no', 'delay', 'bad') and domain-specific associations (e.g., 'clean' and 'feel' skewing negative) drive cross-domain errors."
+    "domain_shift_note": "Real-world student sentences span 5 non-aviation domains (college, food, apps, weather, travel), yielding 66.67% accuracy vs 79.03% on held-out airline tweets (delta -12.36 pts). Small sample size (n=15) means each sentence shifts accuracy by 6.7 pts; top negative airline TF-IDF weights ('not', 'hour', 'no', 'delay', 'bad') and domain-specific associations (e.g., 'clean' and 'feel' skewing negative) drive cross-domain errors."
   },
   "exp3_perturbations": {
     "file": "outputs/m6_exp3_perturbations.csv",
@@ -114,21 +114,21 @@
         "pairs": 10,
         "label_flips": 1,
         "zero_shift_count": 2,
-        "mean_max_abs_shift": 0.1377,
-        "peak_max_abs_shift": 0.5073
+        "mean_max_abs_shift": 0.138,
+        "peak_max_abs_shift": 0.5079
       },
       "typos_stretching": {
         "pairs": 10,
         "label_flips": 5,
         "zero_shift_count": 0,
-        "mean_max_abs_shift": 0.3188,
-        "peak_max_abs_shift": 0.5663
+        "mean_max_abs_shift": 0.3207,
+        "peak_max_abs_shift": 0.5812
       }
     }
   },
   "key_takeaways": [
     "Experiment 1 (OOD/Unexpected): 6/15 (40.0%) matched human intuition; misses clustered in Double Negation (0/2), Emoji-Only (0/2), Mixed Sentiment (0/2), Unrelated Domain (1/4). Sarcasm matched 3/3 via negative complaint cues rather than irony understanding, and empty/all-OOV inputs fell back to the neutral-leaning fitted intercept.",
-    "Experiment 2 (Real-world domain shift): 10/15 (66.67%) vs held-out airline test accuracy 79.12% (delta -12.45 pts).",
+    "Experiment 2 (Real-world domain shift): 10/15 (66.67%) vs held-out airline test accuracy 79.03% (delta -12.36 pts).",
     "Experiment 3 (Perturbations): emojis (10/10 exact zero shift) and ALL CAPS (10/10 exact zero shift) are completely ignored by clean_text(), whereas slang (1 flip) and typos/stretching (5 flips) shift predictions via vocabulary replacement, OOV loss, and unintended cue tokens (e.g., 'no' in 'no cap').",
     "Concrete upgrades: (1) map emojis/emoticons to sentiment tokens before stripping, (2) add character n-grams (3-5) to handle typos and stretched words, (3) fine-tune a compact transformer (e.g., Twitter-RoBERTa) for sarcasm and cross-domain generalization."
   ]
