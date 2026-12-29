@@ -478,7 +478,7 @@ def _render_live_tab(pipe: Any) -> None:
 
     with st.expander("Inspect Text Preprocessing Steps"):
         steps = res["steps"]
-        kept_negs = [t for t in steps["tokens"] if t in NEGATION_WORDS]
+        kept_negs = [t for t in steps["lemmatized"] if t in NEGATION_WORDS]
         st.markdown("**1. Raw:**")
         st.code(steps["raw"], language=None)
         st.markdown("**2. Noise removed & lowercased:**")

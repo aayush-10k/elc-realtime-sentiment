@@ -7,6 +7,7 @@ corpus downloads on any machine.
 from __future__ import annotations
 
 import html
+import math
 import re
 from typing import Dict, List
 
@@ -217,9 +218,23 @@ def lemmatize_token(token: str) -> str:
     return token
 
 
+def _coerce_text(text: object) -> str:
+    """Coerce optional/non-string input to str, treating None and NaN as empty."""
+    if isinstance(text, str):
+        return text
+    if text is None:
+        return ""
+    try:
+        if math.isnan(text):
+            return ""
+    except TypeError:
+        pass
+    return str(text)
+
+
 def count_social_artifacts(text: str) -> Dict[str, int]:
     """Count URLs, mentions, hashtags, standalone numbers, and non-ASCII chars."""
-    raw = "" if text is None else str(text)
+    raw = _coerce_text(text)
     return {
         "urls": len(URL_RE.findall(raw)),
         "mentions": len(MENTION_RE.findall(raw)),
@@ -231,8 +246,7 @@ def count_social_artifacts(text: str) -> Dict[str, int]:
 
 def tokenize_raw(text: str) -> List[str]:
     """Lowercase alphabetic tokens (with contraction expansion) for EDA."""
-    if not isinstance(text, str):
-        text = "" if text is None else str(text)
+    text = _coerce_text(text)
     text = html.unescape(text)
     text = URL_RE.sub(" ", text)
     text = MENTION_RE.sub(" ", text)
@@ -258,8 +272,7 @@ def clean_text(
     Single source of truth called explicitly before TF-IDF vectorization so
     the serialized scikit-learn pipeline stays free of custom callables.
     """
-    if not isinstance(text, str):
-        text = "" if text is None else str(text)
+    text = _coerce_text(text)
 
     text = html.unescape(text)
     text = URL_RE.sub(" ", text)
@@ -289,7 +302,7 @@ def clean_text(
 
 def preprocess_steps(text: str) -> Dict[str, object]:
     """Return step-by-step transformation trace for Module 2 and the live UI."""
-    raw = "" if text is None else str(text)
+    raw = _coerce_text(text)
     unescaped = html.unescape(raw)
     no_noise = MULTI_SPACE_RE.sub(
         " ",

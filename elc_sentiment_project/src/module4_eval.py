@@ -263,7 +263,7 @@ def _explain_prediction(
     lower = raw_text.lower()
     raw_no_urls = re.sub(r"https?://\S+|www\.\S+", " ", raw_text, flags=re.IGNORECASE)
     has_emoticon = bool(
-        re.search(r"(?<!\w)(?:[:;=][\-^']?[)D(PpOo/\\|]|:\'\()", raw_no_urls)
+        re.search(r"(?<!\w)[:;=][\-^']?[)D(PpOo/\\|]|:'\(", raw_no_urls)
     )
     has_emoji = any(
         (0x2190 <= ord(ch) <= 0x21FF)
@@ -325,9 +325,23 @@ def _build_unseen_slice(
     n_err = min(target_errors, len(wrong_df))
     n_ok = min(total_rows - n_err, len(correct_df))
 
-    # Pick correct tweets proportionally across classes (e.g., 7 neg, 4 neu, 4 pos)
-    ok_quotas = {"negative": max(1, round(n_ok * 0.46)), "neutral": max(1, round(n_ok * 0.27))}
-    ok_quotas["positive"] = max(1, n_ok - ok_quotas["negative"] - ok_quotas["neutral"])
+    # Pick correct tweets proportionally across classes (e.g., 7 neg, 4 neu, 4 pos for n_ok=15)
+    if n_ok == 0:
+        ok_quotas = {"negative": 0, "neutral": 0, "positive": 0}
+    elif n_ok < 3:
+        ok_quotas = {
+            "negative": 1 if n_ok >= 1 else 0,
+            "neutral": 1 if n_ok >= 2 else 0,
+            "positive": 0,
+        }
+    else:
+        q_neg = max(1, round(n_ok * 0.46))
+        q_neu = max(1, round(n_ok * 0.27))
+        q_pos = n_ok - q_neg - q_neu
+        if q_pos < 1:
+            q_neg = max(1, q_neg - (1 - q_pos))
+            q_pos = n_ok - q_neg - q_neu
+        ok_quotas = {"negative": q_neg, "neutral": q_neu, "positive": max(0, q_pos)}
 
     chosen_idx: List[int] = []
     for lbl, quota in ok_quotas.items():
