@@ -1,0 +1,177 @@
+{
+  "trained_at_utc": "2026-12-29T01:29:18.675848+00:00",
+  "python_version": "3.12.16",
+  "sklearn_version": "1.10.0",
+  "joblib_version": "1.6.0",
+  "model_path": "models/sentiment_pipeline.joblib",
+  "model_size_bytes": 397169,
+  "selected_model_name": "logreg_c2_default",
+  "model_family": "TfidfVectorizer + LogisticRegression",
+  "pickle_safe_no_custom_callables": true,
+  "preprocessing_note": "Call src.preprocessing.clean_text(text) explicitly before pipeline.predict()/predict_proba().",
+  "tfidf_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "classifier_params": {
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42,
+    "alpha": 0.5
+  },
+  "feature_count": 11914,
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "train_rows": 10098,
+  "val_rows": 2164,
+  "train_time_s": 4.0817,
+  "train_accuracy": 0.9272,
+  "val_accuracy": 0.7902,
+  "val_macro_precision": 0.755,
+  "val_macro_recall": 0.6827,
+  "val_macro_f1": 0.7105,
+  "val_weighted_f1": 0.7792,
+  "val_log_loss": 0.5292,
+  "val_per_class_f1": {
+    "negative": 0.8722,
+    "neutral": 0.5721,
+    "positive": 0.6873
+  },
+  "top_ngrams_per_class": {
+    "negative": [
+      {
+        "term": "not",
+        "coef": 5.6453
+      },
+      {
+        "term": "hour",
+        "coef": 5.3016
+      },
+      {
+        "term": "no",
+        "coef": 4.0642
+      },
+      {
+        "term": "delay",
+        "coef": 3.954
+      },
+      {
+        "term": "bad",
+        "coef": 3.6719
+      },
+      {
+        "term": "hold",
+        "coef": 3.5275
+      },
+      {
+        "term": "hrs",
+        "coef": 3.5045
+      },
+      {
+        "term": "bag",
+        "coef": 3.3203
+      },
+      {
+        "term": "customer",
+        "coef": 2.963
+      },
+      {
+        "term": "suck",
+        "coef": 2.9057
+      }
+    ],
+    "neutral": [
+      {
+        "term": "hi",
+        "coef": 2.0413
+      },
+      {
+        "term": "carry",
+        "coef": 1.8334
+      },
+      {
+        "term": "mexico",
+        "coef": 1.7693
+      },
+      {
+        "term": "discount",
+        "coef": 1.6887
+      },
+      {
+        "term": "apply",
+        "coef": 1.6562
+      },
+      {
+        "term": "possible",
+        "coef": 1.5874
+      },
+      {
+        "term": "chance",
+        "coef": 1.5349
+      },
+      {
+        "term": "destinationdragon",
+        "coef": 1.5301
+      },
+      {
+        "term": "question",
+        "coef": 1.4976
+      },
+      {
+        "term": "avgeek",
+        "coef": 1.4892
+      }
+    ],
+    "positive": [
+      {
+        "term": "thanks",
+        "coef": 5.7532
+      },
+      {
+        "term": "thank",
+        "coef": 5.2789
+      },
+      {
+        "term": "great",
+        "coef": 4.973
+      },
+      {
+        "term": "love",
+        "coef": 4.1479
+      },
+      {
+        "term": "awesome",
+        "coef": 4.0342
+      },
+      {
+        "term": "not wait",
+        "coef": 3.3059
+      },
+      {
+        "term": "amaz",
+        "coef": 3.2462
+      },
+      {
+        "term": "thx",
+        "coef": 2.7006
+      },
+      {
+        "term": "good",
+        "coef": 2.6639
+      },
+      {
+        "term": "wonderful",
+        "coef": 2.6399
+      }
+    ]
+  },
+  "compatibility_note": "If running on another Python/scikit-learn version (e.g., Windows Python 3.10 with sklearn 1.5.1), re-run src/module3_train.py locally to match runtime versions."
+}

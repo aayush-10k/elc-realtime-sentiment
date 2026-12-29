@@ -1,0 +1,332 @@
+{
+  "module": "Module 4 — Model Evaluation & Performance Analysis",
+  "model_path": "models/sentiment_pipeline.joblib",
+  "selected_model_name": "logreg_c2_default",
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "train_metrics": {
+    "samples": 10098,
+    "accuracy": 0.9272,
+    "macro_precision": 0.9306,
+    "macro_recall": 0.8835,
+    "macro_f1": 0.9048,
+    "weighted_precision": 0.9274,
+    "weighted_recall": 0.9272,
+    "weighted_f1": 0.9257,
+    "log_loss": 0.3071,
+    "per_class": {
+      "negative": {
+        "precision": 0.9253,
+        "recall": 0.9843,
+        "f1_score": 0.9539,
+        "support": 6356
+      },
+      "neutral": {
+        "precision": 0.9173,
+        "recall": 0.8139,
+        "f1_score": 0.8625,
+        "support": 2139
+      },
+      "positive": {
+        "precision": 0.9493,
+        "recall": 0.8522,
+        "f1_score": 0.8981,
+        "support": 1603
+      }
+    },
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix_counts": [
+      [
+        6256,
+        82,
+        18
+      ],
+      [
+        343,
+        1741,
+        55
+      ],
+      [
+        162,
+        75,
+        1366
+      ]
+    ]
+  },
+  "val_metrics": {
+    "samples": 2164,
+    "accuracy": 0.7902,
+    "macro_precision": 0.755,
+    "macro_recall": 0.6827,
+    "macro_f1": 0.7105,
+    "weighted_precision": 0.7808,
+    "weighted_recall": 0.7902,
+    "weighted_f1": 0.7792,
+    "log_loss": 0.5292,
+    "per_class": {
+      "negative": {
+        "precision": 0.8198,
+        "recall": 0.9317,
+        "f1_score": 0.8722,
+        "support": 1362
+      },
+      "neutral": {
+        "precision": 0.6667,
+        "recall": 0.5011,
+        "f1_score": 0.5721,
+        "support": 459
+      },
+      "positive": {
+        "precision": 0.7786,
+        "recall": 0.6152,
+        "f1_score": 0.6873,
+        "support": 343
+      }
+    },
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix_counts": [
+      [
+        1269,
+        61,
+        32
+      ],
+      [
+        201,
+        230,
+        28
+      ],
+      [
+        78,
+        54,
+        211
+      ]
+    ]
+  },
+  "test_metrics": {
+    "samples": 2165,
+    "accuracy": 0.7917,
+    "macro_precision": 0.7594,
+    "macro_recall": 0.6858,
+    "macro_f1": 0.7145,
+    "weighted_precision": 0.7831,
+    "weighted_recall": 0.7917,
+    "weighted_f1": 0.7815,
+    "log_loss": 0.5245,
+    "per_class": {
+      "negative": {
+        "precision": 0.823,
+        "recall": 0.931,
+        "f1_score": 0.8737,
+        "support": 1363
+      },
+      "neutral": {
+        "precision": 0.6417,
+        "recall": 0.5044,
+        "f1_score": 0.5648,
+        "support": 458
+      },
+      "positive": {
+        "precision": 0.8137,
+        "recall": 0.6221,
+        "f1_score": 0.7051,
+        "support": 344
+      }
+    },
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix_counts": [
+      [
+        1269,
+        76,
+        18
+      ],
+      [
+        196,
+        231,
+        31
+      ],
+      [
+        77,
+        53,
+        214
+      ]
+    ]
+  },
+  "generalization_gap": {
+    "val_minus_test_accuracy": -0.0015,
+    "val_minus_test_macro_f1": -0.004,
+    "note": "Small val-to-test gap confirms the selected hyperparameters did not overfit the validation split."
+  },
+  "fit_diagnosis": {
+    "status": "mild_overfitting",
+    "single_split_train_acc": 0.9272,
+    "single_split_val_acc": 0.7902,
+    "single_split_acc_gap": 0.137,
+    "single_split_train_log_loss": 0.3071,
+    "single_split_val_log_loss": 0.5292,
+    "single_split_log_loss_gap": 0.2221,
+    "cv_final_train_acc": 0.928,
+    "cv_final_val_acc": 0.7875,
+    "cv_final_acc_gap": 0.1405,
+    "cv_val_acc_gain_last_half": 0.0133,
+    "interpretation": "Mild overfitting typical of high-dimensional TF-IDF linear models: training accuracy (92.72%) exceeds validation (79.02%) by 13.70 pts (5-fold CV gap: 14.05 pts; log-loss gap: 0.2221), while CV accuracy improved by +1.33 pts in the second half of the learning curve — showing strong generalization alongside minor variance."
+  },
+  "learning_curve": {
+    "cv_folds": 5,
+    "train_sizes": [
+      807,
+      1846,
+      2885,
+      3923,
+      4962,
+      6000,
+      7039,
+      8078
+    ],
+    "train_acc_mean": [
+      0.9279,
+      0.9274,
+      0.9296,
+      0.9312,
+      0.9315,
+      0.9313,
+      0.9285,
+      0.928
+    ],
+    "train_acc_std": [
+      0.0026,
+      0.0011,
+      0.0023,
+      0.0023,
+      0.0018,
+      0.0012,
+      0.001,
+      0.0015
+    ],
+    "cv_val_acc_mean": [
+      0.7187,
+      0.7421,
+      0.7583,
+      0.7687,
+      0.7742,
+      0.7762,
+      0.7805,
+      0.7875
+    ],
+    "cv_val_acc_std": [
+      0.0057,
+      0.0074,
+      0.0071,
+      0.0078,
+      0.0052,
+      0.0044,
+      0.0068,
+      0.0095
+    ],
+    "train_log_loss_mean": [
+      0.3579,
+      0.3355,
+      0.3254,
+      0.3156,
+      0.3133,
+      0.3114,
+      0.3129,
+      0.3108
+    ],
+    "train_log_loss_std": [
+      0.0046,
+      0.0045,
+      0.004,
+      0.0038,
+      0.0034,
+      0.0029,
+      0.0024,
+      0.003
+    ],
+    "cv_val_log_loss_mean": [
+      0.664,
+      0.6143,
+      0.5884,
+      0.5711,
+      0.5564,
+      0.5466,
+      0.5392,
+      0.532
+    ],
+    "cv_val_log_loss_std": [
+      0.0121,
+      0.0154,
+      0.0142,
+      0.0133,
+      0.0131,
+      0.0133,
+      0.0145,
+      0.0158
+    ]
+  },
+  "test_error_analysis": {
+    "total_errors": 451,
+    "error_rate_pct": 20.83,
+    "mean_confidence_correct": 0.8217,
+    "mean_confidence_wrong": 0.6359,
+    "confusion_pairs": [
+      {
+        "actual": "neutral",
+        "predicted": "negative",
+        "count": 196,
+        "pct_of_errors": 43.46
+      },
+      {
+        "actual": "positive",
+        "predicted": "negative",
+        "count": 77,
+        "pct_of_errors": 17.07
+      },
+      {
+        "actual": "negative",
+        "predicted": "neutral",
+        "count": 76,
+        "pct_of_errors": 16.85
+      },
+      {
+        "actual": "positive",
+        "predicted": "neutral",
+        "count": 53,
+        "pct_of_errors": 11.75
+      },
+      {
+        "actual": "neutral",
+        "predicted": "positive",
+        "count": 31,
+        "pct_of_errors": 6.87
+      },
+      {
+        "actual": "negative",
+        "predicted": "positive",
+        "count": 18,
+        "pct_of_errors": 3.99
+      }
+    ]
+  },
+  "unseen_slice_summary": {
+    "file": "outputs/m4_unseen_samples.csv",
+    "rows": 20,
+    "correct_rows": 15,
+    "error_rows": 5,
+    "note": "Diagnostic slice deliberately mixes 15 correct and 5 misclassified unseen tweets; full generalization metrics come from all 2,165 test.csv tweets."
+  }
+}

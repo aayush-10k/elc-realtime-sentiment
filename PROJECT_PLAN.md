@@ -12,13 +12,13 @@
 ## 1. Current Status Snapshot
 
 - **Last Updated:** 2026-12-29
-- **Overall Completion:** **37.5% implemented (3 of 8 build phases done — Phase 0, Phase 1, Phase 2 & Phase 3 complete)**
+- **Overall Completion:** **62.5% implemented (5 of 8 build phases done — Phases 0–5 complete)**
 - **Workspace Root:** `f:\Work\ELC\5th SEM`
 - **Existing Files in Workspace:**
   - `Assessment Module ELC.pdf` (9 pages — assignment specification; **keep untouched**)
   - `PROJECT_PLAN.md` (this file)
-  - `elc_sentiment_project\` (`data/`, `src/` Phase 1–3 files, and `outputs/m1_*`, `outputs/m2_*` generated)
-- **Next Phase:** **Phase 4 — Module 3 (Feature Extraction & Model Training)** (`src/module3_train.py`)
+  - `elc_sentiment_project\` (`data/`, `src/` Phase 1–5 files, `models/`, and `outputs/m1_*`–`m4_*` generated)
+- **Next Phase:** **Phase 6 — Module 5 (Deployment, Benchmarking & Real-Time Dashboard)** (`src/benchmark_inference.py`, `app.py`)
 
 ### Phase Progress Tracker
 
@@ -28,8 +28,8 @@
 | **1** | Project Scaffold & Dataset Acquisition | Overview, M1 (Task 2), M2 samples | `[x] DONE` | 100% | `src/{__init__,config,preprocessing,download_data}.py`, `data/Tweets.csv`, `data/dataset_metadata.json`, `data/splits/{train,val,test}.csv`, `data/samples/*` |
 | **2** | Module 1 — Exploration & EDA | Module 1 (Tasks 1–4) | `[x] DONE` | 100% | `src/module1_eda.py`, `outputs/m1_{dataset,eda}_summary.json`, `outputs/m1_{class_dist,word_freq,stopwords,length_dist}.png` |
 | **3** | Module 2 — Preprocessing (All 4 Modalities) | Module 2 (Tasks 1–4) | `[x] DONE` | 100% | `src/module2_all_modalities.py`, `outputs/m2_{text_demo,summary}.json`, `outputs/m2_{image,audio,ecg}_preprocessing.png` |
-| **4** | Module 3 — Feature Extraction & Model Training | Module 3 (Option A: ML) | `[ ] NOT STARTED` | 0% | — |
-| **5** | Module 4 — Evaluation & Performance Analysis | Module 4 (Tasks 1–3) | `[ ] NOT STARTED` | 0% | — |
+| **4** | Module 3 — Feature Extraction & Model Training | Module 3 (Option A: ML) | `[x] DONE` | 100% | `src/module3_train.py`, `models/{sentiment_pipeline.joblib,model_metadata.json}`, `outputs/m3_model_comparison.json` |
+| **5** | Module 4 — Evaluation & Performance Analysis | Module 4 (Tasks 1–3) | `[x] DONE` | 100% | `src/module4_eval.py`, `outputs/m4_{metrics.json,confusion_matrix.png,learning_curve.png,unseen_samples.csv}` |
 | **6** | Module 5 — Deployment & Real-Time Dashboard | Module 5 (Tasks 1–4) + p.1 Concepts | `[ ] NOT STARTED` | 0% | — |
 | **7** | Module 6 — AI Exploration Experiments | Module 6 (Tasks 1–3) | `[ ] NOT STARTED` | 0% | — |
 | **8** | Final Report, Runner, README & Verification | Full Submission | `[ ] NOT STARTED` | 0% | — |
@@ -297,24 +297,24 @@ f:\Work\ELC\5th SEM\
 **Goal:** Fulfill Module 3 Option A (PDF p. 6) and produce the serialized model used by Modules 4, 5, and 6.
 
 - **Tasks:**
-  - [ ] Write `src/module3_train.py` loading `data/splits/train.csv` and `data/splits/val.csv`.
-  - [ ] Preprocess `text` using `src.preprocessing.clean_text()`.
-  - [ ] Define pure scikit-learn `Pipeline`:
+  - [x] Write `src/module3_train.py` loading `data/splits/train.csv` and `data/splits/val.csv`.
+  - [x] Preprocess `text` using `src.preprocessing.clean_text()`.
+  - [x] Define pure scikit-learn `Pipeline`:
     - `("tfidf", TfidfVectorizer(ngram_range=(1, 2), max_features=15000, min_df=2, sublinear_tf=True))`
     - `("clf", LogisticRegression(max_iter=1000, random_state=42, ...))`
-  - [ ] Run a compact, fair comparison on `val.csv` (logging train time, val accuracy, val macro-F1, val log-loss):
+  - [x] Run a compact, fair comparison on `val.csv` (logging train time, val accuracy, val macro-F1, val log-loss):
     - `LogisticRegression(C=1.0, class_weight=None)`
     - `LogisticRegression(C=1.0, class_weight="balanced")`
     - `LogisticRegression(C=2.0, class_weight=None)`
     - Optional benchmark references (NOT deployed): `LinearSVC`, `DecisionTreeClassifier` (max_depth=30) so the report shows why Logistic Regression was selected.
-  - [ ] Select best Logistic Regression config by validation score (prefer high accuracy while maintaining healthy macro-F1 so `neutral` and `positive` aren't collapsed; document the rationale).
-  - [ ] Extract top 10 highest-weight TF-IDF n-grams per class (great interpretability insight for `REPORT.md`!).
-  - [ ] **Refit** chosen `Pipeline` on `train.csv` (keep `val.csv` separate during learning curve / validation checks in M4, and keep `test.csv` strictly untouched until final evaluation!).
-  - [ ] Save:
+  - [x] Select best Logistic Regression config by validation score (prefer high accuracy while maintaining healthy macro-F1 so `neutral` and `positive` aren't collapsed; document the rationale).
+  - [x] Extract top 10 highest-weight TF-IDF n-grams per class (great interpretability insight for `REPORT.md`!).
+  - [x] **Refit** chosen `Pipeline` on `train.csv` (keep `val.csv` separate during learning curve / validation checks in M4, and keep `test.csv` strictly untouched until final evaluation!).
+  - [x] Save:
     - `models/sentiment_pipeline.joblib`
     - `models/model_metadata.json` (Python version, sklearn version, chosen hyperparams, feature count, label order, top n-grams per class, training time in seconds)
     - `outputs/m3_model_comparison.json`
-  - [ ] Draft exact **6–8 line Module 3 note** (saved for Phase 8 `REPORT.md`) covering:
+  - [x] Draft exact **6–8 line Module 3 note** (saved for Phase 8 `REPORT.md`) covering:
     1. Features extracted (`TF-IDF` unigrams + bigrams).
     2. Why they help learning (downweights common words, highlights sentiment-bearing terms & negation bigrams like `"not good"`).
     3. Result/accuracy of the basic model (using exact measured numbers!).
@@ -328,21 +328,21 @@ f:\Work\ELC\5th SEM\
 **Goal:** Fulfill all 3 tasks of Module 4 (PDF p. 7) strictly on held-out data.
 
 - **Tasks:**
-  - [ ] Write `src/module4_eval.py` loading `models/sentiment_pipeline.joblib`, `train.csv`, `val.csv`, and `test.csv`.
-  - [ ] **Task 1 — Standard Classification Metrics** (on `val.csv` and `test.csv`):
+  - [x] Write `src/module4_eval.py` loading `models/sentiment_pipeline.joblib`, `train.csv`, `val.csv`, and `test.csv`.
+  - [x] **Task 1 — Standard Classification Metrics** (on `val.csv` and `test.csv`):
     - Accuracy, Precision (macro & weighted), Recall (macro & weighted), F1-Score (macro & weighted), plus per-class classification report.
     - Save confusion matrix heatmap PNG (both raw counts and row-normalized %) → `outputs/m4_confusion_matrix.png`.
-  - [ ] **Task 2 — Training vs. Validation Performance Plot:**
+  - [x] **Task 2 — Training vs. Validation Performance Plot:**
     - Use `sklearn.model_selection.learning_curve` (e.g., 8 fractions from `10%` to `100%` of `train.csv`, 5-fold stratified CV) to compute **both** Training vs. Validation **Accuracy** AND **Log-Loss** (using `neg_log_loss`).
     - Also compute single-point `train_acc` vs. `val_acc` gap of the final fitted model.
     - Save 2-panel plot → `outputs/m4_learning_curve.png`.
     - Automatically classify fit status in `outputs/m4_metrics.json`:
       - Compare `train_acc - val_acc` gap and absolute scores → clearly diagnose **overfitting**, **underfitting**, or **well-balanced** (note: linear bag-of-words models with `C=1–2` often show a modest ~7–12% train-val gap — interpret honestly!).
-  - [ ] **Task 3 — Unseen Test Set Analysis:**
+  - [x] **Task 3 — Unseen Test Set Analysis:**
     - Evaluate full `test.csv` for generalization metrics.
     - Select a **20-tweet unseen slice** (stratified mix of correct predictions and misclassifications, fixed seed) → save `outputs/m4_unseen_samples.csv` with columns: `tweet_id`, `event_time`, `airline`, `text`, `actual_label`, `predicted_label`, `prob_negative`, `prob_neutral`, `prob_positive`, `confidence`, `is_correct`, `error_note`.
     - Compute generalization gap (`val_acc - test_acc`) and summarize the most frequent confusion pairs (e.g., `neutral ↔ negative`, sarcasm, ambiguous short tweets).
-  - [ ] Save all numbers → `outputs/m4_metrics.json`.
+  - [x] Save all numbers → `outputs/m4_metrics.json`.
 - **Exit Criteria:**
   - Script exits `0`; `m4_metrics.json`, `m4_confusion_matrix.png`, `m4_learning_curve.png`, and `m4_unseen_samples.csv` exist; train/val/test metrics are plausible and leakage-free.
 
@@ -477,4 +477,5 @@ When the user says **"start building"** (or asks to build a specific phase):
 | 2026-12-29 | 0 | Read all 9 pages of `Assessment Module ELC.pdf`; inspected local Python 3.9/3.10/3.12 runtimes; locked topic, dataset, model, and Streamlit architecture; created `PROJECT_PLAN.md`. No project code or data created yet. | Python 3.10.11 + `streamlit 1.61.1`, `flask 3.1.3`, `sklearn 1.5.1`, `cv2`, `librosa`, `scipy`, `seaborn` verified. |
 | 2026-12-29 | 1 | Created `elc_sentiment_project/` scaffold and `src/{__init__,config,preprocessing,download_data}.py`; downloaded `Tweets.csv` (3,421,431 bytes, SHA256 `ea94b23f...`, mirror `satyajeetkrjha/kaggle-Twitter-US-Airline-Sentiment-`, succeeded inside sandbox!); detected & removed 213 duplicate rows (155 duplicate `tweet_id`s + exact duplicate texts, keeping highest `sentiment_confidence`) to yield 14,427 clean unique tweets; built stratified splits (`train`: 10,098, `val`: 2,164, `test`: 2,165) and offline M2 synthetic benchmark samples (`sample_image.png`, `sample_image_clean_ref.png`, `sample_audio.wav`, `sample_ecg.csv`). | Exit code `0`; 0 NaNs, 0 shared texts & 0 shared `record_id`s across `train`/`val`/`test`; sample files readable; `preprocessing.py` smoke test passed (negation preserved). |
 | 2026-12-29 | 2 | Implemented `src/module1_eda.py` running 100% offline on full raw `Tweets.csv` (14,640 records, 15 columns; fallback CSV supported). Generated `outputs/m1_{dataset,eda}_summary.json` and 4 colorblind-friendly 200 DPI charts (`m1_class_dist.png`, `m1_word_freq.png`, `m1_stopwords.png`, `m1_length_dist.png`). Refined US Airways bar label threshold (8%), donut small-slice label clutter, boxplot annotation placement, `negation_stopwords_preserved_total` vs `preserved_negation_tokens_total` docs, fixed lemmatizer collisions (`noted`/`noting`→`note`, `willing`/`canned`/`boeing`/`spring`, `hope`/`care`/`face`/`hire`, `themed`→`theme`), and fixed pandas 3/4 `fillna("")` on all-NaN `float64` columns in `download_data.py` & `module1_eda.py`. | Exit code `0` with `-W error` (Python 3.12 `.venv`); all 6 outputs regenerated and visually inspected; `download_data.py` offline pipeline (normalize, NaN/all-NaN handling, disjoint splits, image/audio/ECG generation, cached fallback) passed with `-W error`. |
-| 2026-12-29 | 3 | Implemented `src/module2_all_modalities.py` running 100% offline on `train.csv` + `data/samples/`. Text: 5 real tweets step-by-step + corpus TF-IDF `[10098, 11914]` (sparsity `99.9026%`). Image: resize/norm `128×128`, grayscale, Gaussian (`28.34 dB`) & Median (`32.09 dB`, var reduction `85.31%`), flip+rot+brightness augmentations. Audio: 44.1 kHz stereo → 16 kHz mono, bandpass `100–2500 Hz` applied before trim/slice (eliminated boundary transient), trimmed `-27.47%`, SNR `24.4→29.85 dB`, Mel `[64, 63]` & MFCC `[13, 63]`. ECG: `0.5–40 Hz` bandpass + `50 Hz` notch (`-1.49→7.80 dB`, `+9.29 dB`), z-score (`μ=0.0, σ=1.0`), moving avg (`k=5`, `12.56 dB` z-scale), windows `[9, 500]`. | Exit code `0` with `-W error` (`librosa 1.0.1`, `opencv-python-headless 5.1.0`, `scipy 1.18.1`); all 5 outputs (`m2_{text_demo,summary}.json`, `m2_{image,audio,ecg}_preprocessing.png`) verified and visually inspected; `py_compile` passed on all 6 `src/*.py` files. |
+| 2026-12-29 | 3 | Implemented `src/module2_all_modalities.py` running 100% offline on `train.csv` + `data/samples/`. Text: 5 real tweets step-by-step + corpus TF-IDF `[10098, 11914]` (sparsity `99.9026%`). Image: resize/norm `128×128`, grayscale, Gaussian (`28.34 dB`) & Median (`32.09 dB`, var reduction `85.31%`), flip+rot+brightness augmentations. Audio: 44.1 kHz stereo → 16 kHz mono, bandpass `100–2500 Hz` applied before trim/slice (eliminated boundary transient), trimmed `-27.47%`, SNR `24.4→29.85 dB`, Mel `[64, 63]` & MFCC `[13, 63]`. ECG: `0.5–40 Hz` bandpass + `50 Hz` notch (DC-removed AC SNR `-2.11→13.31 dB`, `+15.42 dB`), z-score (`μ=0.0, σ=1.0`), moving avg (`k=3`, z-scale `13.39→13.58 dB`, `+0.19 dB`), windows `[9, 500]`. Also fixed read-only `RangeIndex` `ValueError` in `rng.permutation` + added full-class fallback in `module1_eda.py` & `module2_all_modalities.py`. | Exit code `0` with `-W error` (`librosa 1.0.1`, `opencv-python-headless 5.1.0`, `scipy 1.18.1`); all 5 outputs verified & visually inspected; read-only/tiny-data tests, strict JSON/PIL checks, and `py_compile` passed on all 6 `src/*.py` files. |
+| 2026-12-29 | 4 | Implemented `src/module3_train.py` with cross-version `LogisticRegression` helper (`alpha=1/C` on sklearn 1.10+, `C` on older versions like 1.5.1). Compared 3 LogisticRegression configs + `LinearSVC` & `DecisionTreeClassifier` references on `val.csv` (`test.csv` untouched). Selected `logreg_c2_default` (`alpha=0.5`, `class_weight=None`): `val_acc=0.7902`, `macro_f1=0.7105`, `weighted_f1=0.7792`, `log_loss=0.5292`, `11,914` TF-IDF features. Saved pickle-safe `models/sentiment_pipeline.joblib` (397 KB, zero custom callables), `models/model_metadata.json`, and `outputs/m3_model_comparison.json` (incl. 7-line Module 3 note). | Exit code `0` with `-W error` (`sklearn 1.10.0`, Python 3.12); fresh-process load from `/tmp` without importing `module3_train` passed `predict_proba` checks on positive, negative, neutral, negation, curly-apostrophe, emoji-only, and empty inputs. |

@@ -359,9 +359,11 @@ def select_representative_samples(df: pd.DataFrame, per_class: int = 3) -> List[
         ]
         if len(candidates) < per_class:
             candidates = subset.loc[subset["clean"].str.len().ge(10)]
+        if len(candidates) < per_class:
+            candidates = subset
 
         # Score to ensure variety (at least one tweet with negation or URL/hashtag)
-        indices = candidates.index.to_numpy()
+        indices = candidates.index.to_numpy(copy=True)
         chosen: List[int] = []
         shuffled = rng.permutation(indices)
         for idx in shuffled:

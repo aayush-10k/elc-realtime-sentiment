@@ -108,7 +108,7 @@
     },
     "zscore_mean": 0.0,
     "zscore_std": 1.0,
-    "moving_average_samples": 5,
+    "moving_average_samples": 3,
     "windowing": {
       "window_duration_s": 2.0,
       "window_samples": 500,
@@ -120,10 +120,14 @@
         500
       ]
     },
-    "snr_raw_db": -1.49,
-    "snr_after_filter_db": 7.8,
-    "snr_gain_filter_db": 9.29,
-    "snr_after_smooth_z_db": 12.56,
+    "snr_raw_db": -2.11,
+    "snr_raw_mv_uncentered_db": -1.49,
+    "snr_after_filter_db": 13.31,
+    "snr_gain_filter_db": 15.42,
+    "snr_before_smooth_z_db": 13.39,
+    "snr_after_smooth_z_db": 13.58,
+    "snr_gain_smooth_z_db": 0.19,
+    "snr_note": "DC offset is removed before comparing raw vs filtered ECG because a 0.5 Hz high-pass stage intentionally removes baseline/DC (+0.070 mV in clean_ecg_mv).",
     "output_png": "outputs/m2_ecg_preprocessing.png"
   }
 }

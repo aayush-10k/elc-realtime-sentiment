@@ -1,0 +1,167 @@
+{
+  "module": "Module 3 — Feature Extraction & Model Building (Option A: ML)",
+  "selection_criterion": "Highest equal-weighted average of validation accuracy and validation macro-F1 among deployable LogisticRegression models (calibrated predict_proba required for dashboard confidence bars and spike alerting). Tie-breakers: higher macro-F1, lower log-loss.",
+  "selected_model": "logreg_c2_default",
+  "selection_rationale": "Selected logreg_c2_default because it achieved the highest composite score (0.7504: val_accuracy=0.7902, val_macro_f1=0.7105, val_log_loss=0.5292) among calibrated LogisticRegression configs.",
+  "tfidf_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "train_rows": 10098,
+  "val_rows": 2164,
+  "test_set_used": false,
+  "candidates": [
+    {
+      "name": "logreg_c1_default",
+      "model_family": "LogisticRegression",
+      "deployable_candidate": true,
+      "supports_probabilities": true,
+      "hyperparams": {
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42,
+        "alpha": 1.0
+      },
+      "tfidf_vocab_size": 11914,
+      "train_time_s": 4.8779,
+      "train_accuracy": 0.8897,
+      "val_accuracy": 0.786,
+      "train_val_acc_gap": 0.1036,
+      "val_macro_precision": 0.7577,
+      "val_macro_recall": 0.6667,
+      "val_macro_f1": 0.6995,
+      "val_weighted_f1": 0.7722,
+      "val_log_loss": 0.5418,
+      "val_per_class_f1": {
+        "negative": 0.8692,
+        "neutral": 0.5659,
+        "positive": 0.6633
+      },
+      "selection_score_acc_macro_f1_avg": 0.7428
+    },
+    {
+      "name": "logreg_c1_balanced",
+      "model_family": "LogisticRegression",
+      "deployable_candidate": true,
+      "supports_probabilities": true,
+      "hyperparams": {
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42,
+        "alpha": 1.0
+      },
+      "tfidf_vocab_size": 11914,
+      "train_time_s": 2.9497,
+      "train_accuracy": 0.8987,
+      "val_accuracy": 0.7694,
+      "train_val_acc_gap": 0.1293,
+      "val_macro_precision": 0.7062,
+      "val_macro_recall": 0.7306,
+      "val_macro_f1": 0.717,
+      "val_weighted_f1": 0.7737,
+      "val_log_loss": 0.5851,
+      "val_per_class_f1": {
+        "negative": 0.8506,
+        "neutral": 0.6002,
+        "positive": 0.7001
+      },
+      "selection_score_acc_macro_f1_avg": 0.7432
+    },
+    {
+      "name": "logreg_c2_default",
+      "model_family": "LogisticRegression",
+      "deployable_candidate": true,
+      "supports_probabilities": true,
+      "hyperparams": {
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42,
+        "alpha": 0.5
+      },
+      "tfidf_vocab_size": 11914,
+      "train_time_s": 2.8817,
+      "train_accuracy": 0.9272,
+      "val_accuracy": 0.7902,
+      "train_val_acc_gap": 0.137,
+      "val_macro_precision": 0.755,
+      "val_macro_recall": 0.6827,
+      "val_macro_f1": 0.7105,
+      "val_weighted_f1": 0.7792,
+      "val_log_loss": 0.5292,
+      "val_per_class_f1": {
+        "negative": 0.8722,
+        "neutral": 0.5721,
+        "positive": 0.6873
+      },
+      "selection_score_acc_macro_f1_avg": 0.7504
+    },
+    {
+      "name": "linear_svc_ref",
+      "model_family": "LinearSVC",
+      "deployable_candidate": false,
+      "supports_probabilities": false,
+      "hyperparams": {
+        "C": 1.0,
+        "dual": "auto",
+        "random_state": 42
+      },
+      "tfidf_vocab_size": 11914,
+      "train_time_s": 0.5734,
+      "train_accuracy": 0.9759,
+      "val_accuracy": 0.7847,
+      "train_val_acc_gap": 0.1913,
+      "val_macro_precision": 0.7369,
+      "val_macro_recall": 0.6926,
+      "val_macro_f1": 0.7106,
+      "val_weighted_f1": 0.7762,
+      "val_log_loss": null,
+      "val_per_class_f1": {
+        "negative": 0.8674,
+        "neutral": 0.5568,
+        "positive": 0.7077
+      },
+      "selection_score_acc_macro_f1_avg": 0.7476
+    },
+    {
+      "name": "decision_tree_ref",
+      "model_family": "DecisionTreeClassifier",
+      "deployable_candidate": false,
+      "supports_probabilities": true,
+      "hyperparams": {
+        "max_depth": 30,
+        "random_state": 42
+      },
+      "tfidf_vocab_size": 11914,
+      "train_time_s": 1.1386,
+      "train_accuracy": 0.8076,
+      "val_accuracy": 0.6733,
+      "train_val_acc_gap": 0.1343,
+      "val_macro_precision": 0.6409,
+      "val_macro_recall": 0.6391,
+      "val_macro_f1": 0.6247,
+      "val_weighted_f1": 0.6881,
+      "val_log_loss": 3.8845,
+      "val_per_class_f1": {
+        "negative": 0.7719,
+        "neutral": 0.514,
+        "positive": 0.588
+      },
+      "selection_score_acc_macro_f1_avg": 0.649
+    }
+  ],
+  "module3_note_line_count": 7,
+  "module3_note_lines": [
+    "We extracted TF-IDF unigram and bigram features (max 15,000, min_df=2, sublinear_tf=True) producing 11,914 terms from cleaned tweets.",
+    "Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct.",
+    "TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams.",
+    "We trained a lightweight Logistic Regression classifier (alpha=0.5, class_weight=default) alongside LinearSVC and Decision Tree benchmarks.",
+    "Selected via an equal accuracy/macro-F1 validation criterion, the model trained in 2.882s on 10,098 tweets with calibrated probabilities.",
+    "On the 2,164-tweet validation split, it achieved 79.02% accuracy, 71.05% macro-F1, and 0.5292 log-loss.",
+    "Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4."
+  ]
+}

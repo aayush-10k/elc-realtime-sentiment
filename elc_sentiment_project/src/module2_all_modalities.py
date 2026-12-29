@@ -111,8 +111,10 @@ def _select_demo_tweets(train_df: pd.DataFrame) -> pd.DataFrame:
         pool = sub.loc[sub["len"].between(60, 145) & (sub["score"] >= 2)]
         if len(pool) < count:
             pool = sub.loc[sub["len"].between(50, 145) & (sub["score"] >= 1)]
+        if len(pool) < count:
+            pool = sub
 
-        order = rng.permutation(pool.index.to_numpy())
+        order = rng.permutation(pool.index.to_numpy(copy=True))
         picked = 0
         for idx in order:
             txt = str(train_df.loc[idx, "text"])
@@ -455,8 +457,8 @@ def run_ecg_modality() -> Dict[str, Any]:
     z_sig = (filtered - filt_mean) / filt_std
     clean_z = (clean_ref - np.mean(clean_ref)) / np.std(clean_ref)
 
-    # 3. Moving-average smoothing (5 samples = 20 ms at 250 Hz)
-    ma_window = 5
+    # 3. Moving-average smoothing (3 samples = 12 ms at 250 Hz, preserves sharp R-peaks)
+    ma_window = 3
     kernel = np.ones(ma_window) / ma_window
     smoothed = np.convolve(z_sig, kernel, mode="same")
 
@@ -468,9 +470,16 @@ def run_ecg_modality() -> Dict[str, Any]:
         axis=0,
     )
 
-    snr_raw_db = round(_snr_db(clean_ref, raw), 2)
-    snr_filt_db = round(_snr_db(clean_ref, filtered), 2)
-    snr_smooth_db = round(_snr_db(clean_z, smoothed), 2)
+    # Remove DC offset when evaluating a 0.5 Hz high-pass/bandpass filter (apples-to-apples AC SNR)
+    clean_ac = clean_ref - np.mean(clean_ref)
+    raw_ac = raw - np.mean(raw)
+    filt_ac = filtered - np.mean(filtered)
+
+    snr_raw_mv_db = round(_snr_db(clean_ref, raw), 2)
+    snr_raw_ac_db = round(_snr_db(clean_ac, raw_ac), 2)
+    snr_filt_ac_db = round(_snr_db(clean_ac, filt_ac), 2)
+    snr_filt_z_db = round(_snr_db(clean_z, z_sig), 2)
+    snr_smooth_z_db = round(_snr_db(clean_z, smoothed), 2)
 
     # Plot 2x2 grid (zoom 0–4 s for first 3 panels to show PQRST morphology clearly)
     zoom = t <= 4.0
@@ -481,16 +490,16 @@ def run_ecg_modality() -> Dict[str, Any]:
     ax_raw.plot(t[zoom], clean_ref[zoom], color="#1A1F26", linestyle="--", linewidth=1.0, alpha=0.85, label="Clean PQRST ref")
     ax_raw.set_xlabel("Time (s)")
     ax_raw.set_ylabel("Amplitude (mV)")
-    ax_raw.set_title(f"1. Raw Noisy ECG Signal (250 Hz, zoomed 0–4 s)\nSNR vs clean ref: {snr_raw_db:.2f} dB")
+    ax_raw.set_title(f"1. Raw Noisy ECG Signal (250 Hz, zoomed 0–4 s)\nAC SNR: {snr_raw_ac_db:.2f} dB (mV raw: {snr_raw_mv_db:.2f} dB)")
     ax_raw.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CFD6DF")
 
-    ax_filt.plot(t[zoom], filtered[zoom], color=BLUE, linewidth=1.0, label="Bandpass (0.5–40 Hz) + 50 Hz Notch")
-    ax_filt.plot(t[zoom], clean_ref[zoom], color="#1A1F26", linestyle="--", linewidth=0.95, alpha=0.75, label="Clean PQRST ref")
+    ax_filt.plot(t[zoom], filt_ac[zoom], color=BLUE, linewidth=1.0, label="Bandpass (0.5–40 Hz) + 50 Hz Notch")
+    ax_filt.plot(t[zoom], clean_ac[zoom], color="#1A1F26", linestyle="--", linewidth=0.95, alpha=0.75, label="Clean PQRST ref (zero-mean)")
     ax_filt.set_xlabel("Time (s)")
-    ax_filt.set_ylabel("Amplitude (mV)")
+    ax_filt.set_ylabel("Amplitude (mV, AC)")
     ax_filt.set_title(
         f"2. Filtered ECG Signal (Drift & Hum Removed)\n"
-        f"SNR vs clean ref: {snr_filt_db:.2f} dB (+{snr_filt_db - snr_raw_db:.2f} dB)"
+        f"AC SNR: {snr_filt_ac_db:.2f} dB (+{snr_filt_ac_db - snr_raw_ac_db:.2f} dB vs raw AC)"
     )
     ax_filt.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CFD6DF")
 
@@ -500,8 +509,8 @@ def run_ecg_modality() -> Dict[str, Any]:
     ax_norm.set_xlabel("Time (s)")
     ax_norm.set_ylabel("Normalized Amplitude (z)")
     ax_norm.set_title(
-        f"3. Z-Score Normalized & Smoothed (μ={np.mean(z_sig):.2e}, σ={np.std(z_sig):.2f})\n"
-        f"Smoothed SNR (z-scale): {snr_smooth_db:.2f} dB"
+        f"3. Z-Score Normalized & Smoothed (μ={0.0 if abs(float(np.mean(z_sig))) < 1e-12 else float(np.mean(z_sig)):.2f}, σ={np.std(z_sig):.2f})\n"
+        f"Z-scale SNR: {snr_filt_z_db:.2f} → {snr_smooth_z_db:.2f} dB (+{snr_smooth_z_db - snr_filt_z_db:.2f} dB)"
     )
     ax_norm.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CFD6DF")
 
@@ -556,10 +565,17 @@ def run_ecg_modality() -> Dict[str, Any]:
             "window_count": int(windows.shape[0]),
             "tensor_shape": [int(windows.shape[0]), int(windows.shape[1])],
         },
-        "snr_raw_db": snr_raw_db,
-        "snr_after_filter_db": snr_filt_db,
-        "snr_gain_filter_db": round(snr_filt_db - snr_raw_db, 2),
-        "snr_after_smooth_z_db": snr_smooth_db,
+        "snr_raw_db": snr_raw_ac_db,
+        "snr_raw_mv_uncentered_db": snr_raw_mv_db,
+        "snr_after_filter_db": snr_filt_ac_db,
+        "snr_gain_filter_db": round(snr_filt_ac_db - snr_raw_ac_db, 2),
+        "snr_before_smooth_z_db": snr_filt_z_db,
+        "snr_after_smooth_z_db": snr_smooth_z_db,
+        "snr_gain_smooth_z_db": round(snr_smooth_z_db - snr_filt_z_db, 2),
+        "snr_note": (
+            "DC offset is removed before comparing raw vs filtered ECG because a 0.5 Hz "
+            "high-pass stage intentionally removes baseline/DC (+0.070 mV in clean_ecg_mv)."
+        ),
         "output_png": out_png.relative_to(PROJECT_ROOT).as_posix(),
     }
 
