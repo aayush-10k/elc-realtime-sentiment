@@ -296,6 +296,7 @@ def _inject_styles() -> None:
             letter-spacing: 0.03em;
         }
         .kpi-note { font-size: 0.85rem; opacity: 0.8; margin-top: -0.4rem; }
+        [data-testid="stMetricValue"] { font-size: 1.55rem; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -423,10 +424,10 @@ def _render_live_tab(pipe: Any) -> None:
                 f'<span class="badge-pill" style="background:{color};">{pred.upper()}</span>',
                 unsafe_allow_html=True,
             )
-            m1, m2, m3 = st.columns(3)
+            m1, m2 = st.columns(2)
             m1.metric("Confidence", f"{res['confidence'] * 100:.1f}%")
             m2.metric("Total Latency", f"{res['total_ms']:.3f} ms")
-            m3.metric("Clean / Model", f"{res['clean_ms']:.2f} / {res['model_ms']:.2f} ms")
+            st.caption(f"Breakdown — Clean: `{res['clean_ms']:.2f} ms` · Model: `{res['model_ms']:.2f} ms`")
 
             if res["is_emergency"]:
                 st.error(
@@ -455,9 +456,14 @@ def _render_live_tab(pipe: Any) -> None:
         )
         bars = (
             alt.Chart(prob_df)
-            .mark_bar(cornerRadiusEnd=4, size=28)
+            .mark_bar(cornerRadiusEnd=4, size=24)
             .encode(
-                y=alt.Y("Sentiment:N", sort=[lbl.title() for lbl in LABEL_ORDER], title=None),
+                y=alt.Y(
+                    "Sentiment:N",
+                    sort=[lbl.title() for lbl in LABEL_ORDER],
+                    title=None,
+                    axis=alt.Axis(labelOverlap=False),
+                ),
                 x=alt.X("Probability:Q", scale=alt.Scale(domain=[0, 100]), title="Probability (%)"),
                 color=alt.Color(
                     "Sentiment:N",
@@ -473,7 +479,7 @@ def _render_live_tab(pipe: Any) -> None:
         labels = bars.mark_text(align="left", baseline="middle", dx=5, fontWeight="bold").encode(
             text=alt.Text("Probability:Q", format=".1f")
         )
-        chart = (bars + labels).properties(height=180, title="Class Probability Distribution (%)")
+        chart = (bars + labels).properties(height=210, title="Class Probability Distribution (%)")
         st.altair_chart(chart, width="stretch")
 
     with st.expander("Inspect Text Preprocessing Steps"):
@@ -694,20 +700,31 @@ def _render_insights_tab() -> None:
 
         if mb:
             mb_df = pd.DataFrame(mb)
-            col_t, col_c = st.columns([1.15, 1.0], gap="medium")
+            mb_disp = mb_df.rename(
+                columns={
+                    "batch_size": "Batch",
+                    "repeats": "Reps",
+                    "mean_batch_ms": "Mean (ms)",
+                    "p95_batch_ms": "P95 (ms)",
+                    "mean_per_record_ms": "ms/Post",
+                    "throughput_posts_per_sec": "Posts/s",
+                }
+            )
+            col_t, col_c = st.columns([1.25, 1.0], gap="medium")
             with col_t:
                 st.markdown("**Micro-Batch Scaling Benchmark (`test.csv`)**")
-                st.dataframe(mb_df, width="stretch", hide_index=True)
+                st.dataframe(mb_disp, width="stretch", hide_index=True)
             with col_c:
+                st.markdown("**Throughput vs. Batch Size**")
                 tp_chart = (
                     alt.Chart(mb_df)
                     .mark_bar(color="#0072B2", cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
                     .encode(
-                        x=alt.X("batch_size:O", title="Batch Size"),
+                        x=alt.X("batch_size:O", title="Batch Size", axis=alt.Axis(labelAngle=0)),
                         y=alt.Y("throughput_posts_per_sec:Q", title="Throughput (posts/sec)"),
                         tooltip=["batch_size:O", "mean_per_record_ms:Q", "throughput_posts_per_sec:Q"],
                     )
-                    .properties(height=220, title="Throughput vs. Batch Size")
+                    .properties(height=210)
                 )
                 st.altair_chart(tp_chart, width="stretch")
 

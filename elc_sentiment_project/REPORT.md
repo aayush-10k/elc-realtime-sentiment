@@ -5,15 +5,13 @@
 **Faculty Facilitators:** Dr. Jinee Goyal, Dr. Vijay Kumari, Dr. Ashish Bajaj  
 **Submission Folder:** `elc_sentiment_project/` · **Runner:** [`src/run_all.py`](src/run_all.py) · **Setup Guide:** [`README.md`](README.md)
 
-### Team Details (Maximum 5 Members)
+### Team Details (3 Members — Max 5 Allowed)
 
-| # | Student Name | Roll Number | Contribution Area |
+| # | Student Name | Roll Number | Branch |
 |---|---|---|---|
-| 1 | _(Fill in name)_ | _(Roll No.)_ | Data pipeline & Module 1 EDA |
-| 2 | _(Fill in name)_ | _(Roll No.)_ | Module 2 multimodal preprocessing |
-| 3 | _(Fill in name)_ | _(Roll No.)_ | Module 3 model training & Module 4 evaluation |
-| 4 | _(Fill in name)_ | _(Roll No.)_ | Module 5 Streamlit dashboard & benchmarking |
-| 5 | _(Fill in name)_ | _(Roll No.)_ | Module 6 AI exploration & report compilation |
+| 1 | Aayushmaan Singh Meyan | `1024240142` | Artificial Intelligence and Machine Learning |
+| 2 | Divyansh Jasrotia | `1024240008` | Artificial Intelligence and Machine Learning |
+| 3 | Prakhar Saxena | `1024240019` | Artificial Intelligence and Machine Learning |
 
 ---
 
