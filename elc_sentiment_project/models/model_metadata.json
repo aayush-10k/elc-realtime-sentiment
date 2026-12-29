@@ -1,5 +1,5 @@
 {
-  "trained_at_utc": "2026-12-29T04:53:30.442278+00:00",
+  "trained_at_utc": "2026-12-29T05:24:28.850272+00:00",
   "python_version": "3.12.16",
   "sklearn_version": "1.10.0",
   "joblib_version": "1.6.0",
@@ -32,7 +32,7 @@
   ],
   "train_rows": 10098,
   "val_rows": 2164,
-  "train_time_s": 5.6903,
+  "train_time_s": 4.0108,
   "train_accuracy": 0.9273,
   "val_accuracy": 0.7888,
   "val_macro_precision": 0.7529,

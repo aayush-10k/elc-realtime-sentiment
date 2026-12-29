@@ -28,7 +28,7 @@
         "alpha": 1.0
       },
       "tfidf_vocab_size": 11913,
-      "train_time_s": 2.7775,
+      "train_time_s": 5.2776,
       "train_accuracy": 0.8876,
       "val_accuracy": 0.787,
       "train_val_acc_gap": 0.1006,
@@ -56,7 +56,7 @@
         "alpha": 1.0
       },
       "tfidf_vocab_size": 11913,
-      "train_time_s": 2.5479,
+      "train_time_s": 2.2482,
       "train_accuracy": 0.8977,
       "val_accuracy": 0.7703,
       "train_val_acc_gap": 0.1274,
@@ -84,7 +84,7 @@
         "alpha": 0.5
       },
       "tfidf_vocab_size": 11913,
-      "train_time_s": 6.0116,
+      "train_time_s": 6.2314,
       "train_accuracy": 0.9273,
       "val_accuracy": 0.7888,
       "train_val_acc_gap": 0.1385,
@@ -111,7 +111,7 @@
         "random_state": 42
       },
       "tfidf_vocab_size": 11913,
-      "train_time_s": 0.5693,
+      "train_time_s": 0.5821,
       "train_accuracy": 0.976,
       "val_accuracy": 0.7851,
       "train_val_acc_gap": 0.1909,
@@ -137,7 +137,7 @@
         "random_state": 42
       },
       "tfidf_vocab_size": 11913,
-      "train_time_s": 1.1309,
+      "train_time_s": 1.2239,
       "train_accuracy": 0.8075,
       "val_accuracy": 0.6742,
       "train_val_acc_gap": 0.1333,
@@ -160,7 +160,7 @@
     "Text cleaning ran outside the serialized pipeline via src/preprocessing.py while preserving negations so phrases like 'not good' remain distinct.",
     "TF-IDF helps learning by downweighting ubiquitous words and amplifying discriminative cues such as 'delay', 'thanks', 'cancel', and negation bigrams.",
     "We trained a lightweight Logistic Regression classifier (alpha=0.5, class_weight=default) alongside LinearSVC and Decision Tree benchmarks.",
-    "Selected via an equal accuracy/macro-F1 validation criterion, the candidate fit in 6.012s on 10,098 tweets with calibrated probabilities.",
+    "Selected via an equal accuracy/macro-F1 validation criterion, the candidate fit in 6.231s on 10,098 tweets with calibrated probabilities.",
     "On the 2,164-tweet validation split, it achieved 78.88% accuracy, 70.89% macro-F1, and 0.5288 log-loss.",
     "Its compact linear design delivers low-latency CPU inference and strong interpretability while keeping the unseen test set untouched for Module 4."
   ]
